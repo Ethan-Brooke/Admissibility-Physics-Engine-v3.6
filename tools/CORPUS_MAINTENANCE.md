@@ -13,3 +13,10 @@ Commit only the intended site files, push to the existing Pages branch, wait for
 The sitemap `lastmod` uses the manifest's reviewed update date. Change that date only when publishing substantive updates. The catalog is complete and navigable without JavaScript; the script only adds filtering.
 
 Preserve the original website typography at the author's request (2026-12-05): the Segoe UI/system sans stack for prose and headings, and the ui-monospace/Cascadia Code/Segoe UI Mono/Consolas stack for the brand, labels, buttons and bibliographic details. The shared stylesheet retains the earlier heading weights, italic hero accent and text proportions. The generator fingerprints the stylesheet URL so a visual update is not hidden behind a cached CSS file.
+
+
+## Reading guide and topic routes
+
+`start-here.html` and `topics.html` use the same shared stylesheet and template as the publication pages. `corpus-routes.json` is the explicit public projection of the wiki generator: paper number, published title, topics and public document records only. Never copy the full internal wiki JSON or vault into this repository.
+
+When the public manifest or topic routes change, run the canonical wiki `gen_corpus_map.py` with the active wiki directory, map output path and this repository's reviewed `corpus.json` as its three arguments. Validate its source snapshot, then copy the generated `corpus-public-routes.json` to this repository as `corpus-routes.json`. The website build rejects a public-manifest hash mismatch or incomplete document coverage. Rebuild and validate as above. The sitemap includes both reader routes.

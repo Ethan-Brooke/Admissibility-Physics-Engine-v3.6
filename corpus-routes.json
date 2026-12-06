@@ -1,0 +1,1166 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-06T05:43:25+00:00",
+  "publication_manifest_reviewed": "2026-12-05",
+  "publication_manifest_sha256": "69386a61ce81fa73eff8d5aafb80abdc9c53051cae06825f7b3c041b9b68bdc0",
+  "scope": "Public document routes only; no internal cards or wiki bodies",
+  "papers": [
+    {
+      "paper": 0,
+      "title": "APF Paper 0 — What Physics Permits: A Constraint-First Framework for Physics",
+      "topics": [
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 0 — What Physics Permits: A Constraint-First Framework for Physics",
+          "version": "6.3.2",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.18439523",
+          "version_doi": "10.5281/zenodo.24151240",
+          "url": "https://admissibilityphysics.com/papers/paper-0/",
+          "landing_page_url": "https://zenodo.org/records/24151240"
+        }
+      ]
+    },
+    {
+      "paper": 1,
+      "title": "APF Paper 1 — The Enforceability of Distinction",
+      "topics": [
+        "foundational",
+        "quantum"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 1 — The Enforceability of Distinction",
+          "version": "5.15",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439200",
+          "version_doi": "10.5281/zenodo.22819512",
+          "url": "https://admissibilityphysics.com/papers/paper-1/",
+          "landing_page_url": "https://zenodo.org/records/22819512"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 1 — The Enforceability of Distinction (Technical Supplement)",
+          "version": "9.27",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714957",
+          "version_doi": "10.5281/zenodo.22819519",
+          "url": "https://admissibilityphysics.com/papers/paper-1-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819519"
+        }
+      ]
+    },
+    {
+      "paper": 2,
+      "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description",
+      "topics": [
+        "gauge",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description",
+          "version": "7.5",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439274",
+          "version_doi": "10.5281/zenodo.22819524",
+          "url": "https://admissibilityphysics.com/papers/paper-2/",
+          "landing_page_url": "https://zenodo.org/records/22819524"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description (Technical Supplement)",
+          "version": "5.5",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714959",
+          "version_doi": "10.5281/zenodo.22819527",
+          "url": "https://admissibilityphysics.com/papers/paper-2-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819527"
+        }
+      ]
+    },
+    {
+      "paper": 3,
+      "title": "APF Paper 3 — Entropy, Time, and Accumulated Cost",
+      "topics": [
+        "thermodynamics",
+        "quantum"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 3 — Entropy, Time, and Accumulated Cost",
+          "version": "3.23",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439363",
+          "version_doi": "10.5281/zenodo.22819535",
+          "url": "https://admissibilityphysics.com/papers/paper-3/",
+          "landing_page_url": "https://zenodo.org/records/22819535"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 3 — Entropy, Time, and Accumulated Cost (Technical Supplement)",
+          "version": "1.15",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714961",
+          "version_doi": "10.5281/zenodo.22819546",
+          "url": "https://admissibilityphysics.com/papers/paper-3-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819546"
+        }
+      ]
+    },
+    {
+      "paper": 4,
+      "title": "APF Paper 4 — Admissibility Constraints and Structural Saturation",
+      "topics": [
+        "gauge",
+        "mass",
+        "flavour"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 4 — Admissibility Constraints and Structural Saturation",
+          "version": "3.9",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.18439397",
+          "version_doi": "10.5281/zenodo.24151211",
+          "url": "https://admissibilityphysics.com/papers/paper-4/",
+          "landing_page_url": "https://zenodo.org/records/24151211"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 4 — Admissibility Constraints and Structural Saturation (Technical Supplement)",
+          "version": "2.16",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714963",
+          "version_doi": "10.5281/zenodo.22819554",
+          "url": "https://admissibilityphysics.com/papers/paper-4-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819554"
+        }
+      ]
+    },
+    {
+      "paper": 5,
+      "title": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+      "topics": [
+        "quantum",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+          "version": "2.29",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439433",
+          "version_doi": "10.5281/zenodo.22819559",
+          "url": "https://admissibilityphysics.com/papers/paper-5/",
+          "landing_page_url": "https://zenodo.org/records/22819559"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 5 — Quantum Structure from Finite Enforceability (Technical Supplement)",
+          "version": "7.33",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19908706",
+          "version_doi": "10.5281/zenodo.22819562",
+          "url": "https://admissibilityphysics.com/papers/paper-5-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819562"
+        }
+      ]
+    },
+    {
+      "paper": 6,
+      "title": "APF Paper 6 — Dynamics and Geometry as Optimal Admissible Reallocation",
+      "topics": [
+        "gravity",
+        "cosmology"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 6 — Dynamics and Geometry as Optimal Admissible Reallocation",
+          "version": "3.20",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439445",
+          "version_doi": "10.5281/zenodo.22819567",
+          "url": "https://admissibilityphysics.com/papers/paper-6/",
+          "landing_page_url": "https://zenodo.org/records/22819567"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 6 — Dynamics and Geometry as Optimal Admissible Reallocation (Technical Supplement)",
+          "version": "2.25",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714967",
+          "version_doi": "10.5281/zenodo.22819575",
+          "url": "https://admissibilityphysics.com/papers/paper-6-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819575"
+        }
+      ]
+    },
+    {
+      "paper": 7,
+      "title": "APF Paper 7 — A Minimal Quantum of Action from Finite Admissibility",
+      "topics": [
+        "foundational",
+        "gauge",
+        "gravity"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 7 — A Minimal Quantum of Action from Finite Admissibility",
+          "version": "2.16",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.18439513",
+          "version_doi": "10.5281/zenodo.22819578",
+          "url": "https://admissibilityphysics.com/papers/paper-7/",
+          "landing_page_url": "https://zenodo.org/records/22819578"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 7 — A Minimal Quantum of Action from Finite Admissibility (Technical Supplement)",
+          "version": "1.11",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714969",
+          "version_doi": "10.5281/zenodo.22819583",
+          "url": "https://admissibilityphysics.com/papers/paper-7-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819583"
+        }
+      ]
+    },
+    {
+      "paper": 8,
+      "title": "APF Paper 8 — The Admissibility-Capacity Ledger",
+      "topics": [
+        "cosmology",
+        "foundational",
+        "gauge"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 8 — The Admissibility-Capacity Ledger",
+          "version": "2.19",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.19721384",
+          "version_doi": "10.5281/zenodo.21793503",
+          "url": "https://admissibilityphysics.com/papers/paper-8/",
+          "landing_page_url": "https://zenodo.org/records/21793503"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 8 — The Admissibility-Capacity Ledger (Technical Supplement)",
+          "version": "2.33",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.19714971",
+          "version_doi": "10.5281/zenodo.22819586",
+          "url": "https://admissibilityphysics.com/papers/paper-8-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819586"
+        }
+      ]
+    },
+    {
+      "paper": 9,
+      "title": "APF Paper 9 — The Geometric Substrate as Cost Structure of Comparison Continuations",
+      "topics": [
+        "geometry",
+        "gravity"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 9 — The Geometric Substrate as Cost Structure of Comparison Continuations",
+          "version": "3.8",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20041675",
+          "version_doi": "10.5281/zenodo.21793511",
+          "url": "https://admissibilityphysics.com/papers/paper-9/",
+          "landing_page_url": "https://zenodo.org/records/21793511"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 9 Technical Supplement — The Geometric Substrate as Cost Structure of Comparison Continuations",
+          "version": "1.1",
+          "publication_date": "2026-07-18",
+          "concept_doi": "10.5281/zenodo.21431673",
+          "version_doi": "10.5281/zenodo.21431674",
+          "url": "https://admissibilityphysics.com/papers/paper-9-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21431674"
+        }
+      ]
+    },
+    {
+      "paper": 10,
+      "title": "APF Paper 10 — The Calculus of Finite Continuability",
+      "topics": [
+        "foundational",
+        "geometry"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 10 — The Calculus of Finite Continuability",
+          "version": "1.26",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20041680",
+          "version_doi": "10.5281/zenodo.22819591",
+          "url": "https://admissibilityphysics.com/papers/paper-10/",
+          "landing_page_url": "https://zenodo.org/records/22819591"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 10 — The Calculus of Finite Continuability (Technical Supplement)",
+          "version": "0.6",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21194182",
+          "version_doi": "10.5281/zenodo.22819594",
+          "url": "https://admissibilityphysics.com/papers/paper-10-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819594"
+        }
+      ]
+    },
+    {
+      "paper": 11,
+      "title": "APF Paper 11 — Forced Universality from Capacity-Bounded Admissibility",
+      "topics": [
+        "foundational",
+        "thermodynamics"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 11 — Forced Universality from Capacity-Bounded Admissibility",
+          "version": "4.3",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.20684198",
+          "version_doi": "10.5281/zenodo.24151215",
+          "url": "https://admissibilityphysics.com/papers/paper-11/",
+          "landing_page_url": "https://zenodo.org/records/24151215"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 11 — Forced Universality from Capacity-Bounded Admissibility (Technical Supplement)",
+          "version": "1.12",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.20684204",
+          "version_doi": "10.5281/zenodo.21199301",
+          "url": "https://admissibilityphysics.com/papers/paper-11-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199301"
+        }
+      ]
+    },
+    {
+      "paper": 12,
+      "title": "APF Paper 12 — The Gauge Sector of Admissibility Physics",
+      "topics": [
+        "gauge",
+        "strong",
+        "quantum"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 12 — The Gauge Sector of Admissibility Physics",
+          "version": "1.8",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.21212521",
+          "version_doi": "10.5281/zenodo.24151225",
+          "url": "https://admissibilityphysics.com/papers/paper-12/",
+          "landing_page_url": "https://zenodo.org/records/24151225"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 12 — The Gauge Sector of Admissibility Physics (Technical Supplement)",
+          "version": "0.13",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.21212523",
+          "version_doi": "10.5281/zenodo.24151216",
+          "url": "https://admissibilityphysics.com/papers/paper-12-supplement/",
+          "landing_page_url": "https://zenodo.org/records/24151216"
+        }
+      ]
+    },
+    {
+      "paper": 13,
+      "title": "APF Paper 13 — The Minimal Admissibility Core",
+      "topics": [
+        "foundational",
+        "engine"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 13 — The Minimal Admissibility Core",
+          "version": "9.0",
+          "publication_date": "2026-12-01",
+          "concept_doi": "10.5281/zenodo.18361446",
+          "version_doi": "10.5281/zenodo.24732709",
+          "url": "https://admissibilityphysics.com/papers/paper-13/",
+          "landing_page_url": "https://zenodo.org/records/24732709"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 13 — The Minimal Admissibility Core (Technical Supplement)",
+          "version": "1.0",
+          "publication_date": "2026-12-01",
+          "concept_doi": "10.5281/zenodo.24732702",
+          "version_doi": "10.5281/zenodo.24732703",
+          "url": "https://admissibilityphysics.com/papers/paper-13-supplement/",
+          "landing_page_url": "https://zenodo.org/records/24732703"
+        }
+      ]
+    },
+    {
+      "paper": 14,
+      "title": "APF Paper 14 — Quantum Mechanics from Beginning to End",
+      "topics": [
+        "quantum",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 14 — Quantum Mechanics from Beginning to End",
+          "version": "1.19",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21212188",
+          "version_doi": "10.5281/zenodo.22819602",
+          "url": "https://admissibilityphysics.com/papers/paper-14/",
+          "landing_page_url": "https://zenodo.org/records/22819602"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 14 — Quantum Mechanics from Beginning to End — Technical Supplement",
+          "version": "0.18",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21212190",
+          "version_doi": "10.5281/zenodo.22819608",
+          "url": "https://admissibilityphysics.com/papers/paper-14-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819608"
+        }
+      ]
+    },
+    {
+      "paper": 16,
+      "title": "APF Paper 16 — Markov Breakdown and the Hard Problems",
+      "topics": [
+        "quantum",
+        "gravity",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 16 — Markov Breakdown and the Hard Problems",
+          "version": "1.7",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20684207",
+          "version_doi": "10.5281/zenodo.21793551",
+          "url": "https://admissibilityphysics.com/papers/paper-16/",
+          "landing_page_url": "https://zenodo.org/records/21793551"
+        }
+      ]
+    },
+    {
+      "paper": 18,
+      "title": "APF Paper 18 — The Electroweak Sector as a Capacity Equilibrium",
+      "topics": [
+        "electroweak",
+        "gauge"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 18 — The Electroweak Sector as a Capacity Equilibrium",
+          "version": "3.23",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684209",
+          "version_doi": "10.5281/zenodo.22819613",
+          "url": "https://admissibilityphysics.com/papers/paper-18/",
+          "landing_page_url": "https://zenodo.org/records/22819613"
+        }
+      ]
+    },
+    {
+      "paper": 19,
+      "title": "APF Paper 19 — Large-Angle CMB Suppression as a Finite-Continuability Constraint",
+      "topics": [
+        "cosmology",
+        "geometry"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 19 — Large-Angle CMB Suppression as a Finite-Continuability Constraint",
+          "version": "0.6",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199218",
+          "version_doi": "10.5281/zenodo.21199219",
+          "url": "https://admissibilityphysics.com/papers/paper-19/",
+          "landing_page_url": "https://zenodo.org/records/21199219"
+        }
+      ]
+    },
+    {
+      "paper": 20,
+      "title": "APF Paper 20 — The Enforcement Crystal",
+      "topics": [
+        "engine",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 20 — The Enforcement Crystal",
+          "version": "5.3",
+          "publication_date": "2026-07-06",
+          "concept_doi": "10.5281/zenodo.18531732",
+          "version_doi": "10.5281/zenodo.21226420",
+          "url": "https://admissibilityphysics.com/papers/paper-20/",
+          "landing_page_url": "https://zenodo.org/records/21226420"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 20 — The Enforcement Crystal (Technical Supplement)",
+          "version": "0.4",
+          "publication_date": "2026-07-06",
+          "concept_doi": "10.5281/zenodo.21226414",
+          "version_doi": "10.5281/zenodo.21226415",
+          "url": "https://admissibilityphysics.com/papers/paper-20-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21226415"
+        }
+      ]
+    },
+    {
+      "paper": 21,
+      "title": "APF Engine — Admissibility Physics: An Executable Constraint Framework and Constants Map",
+      "topics": [
+        "engine"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Engine — Admissibility Physics: An Executable Constraint Framework and Constants Map",
+          "version": "4.5",
+          "publication_date": "2026-07-18",
+          "concept_doi": "10.5281/zenodo.18529115",
+          "version_doi": "10.5281/zenodo.21432012",
+          "url": "https://admissibilityphysics.com/papers/paper-21/",
+          "landing_page_url": "https://zenodo.org/records/21432012"
+        }
+      ]
+    },
+    {
+      "paper": 23,
+      "title": "APF Paper 23 — Magnetically Dark Winding-Class Quantum Processors",
+      "topics": [
+        "engineering"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 23 — Magnetically Dark Winding-Class Quantum Processors",
+          "version": "1.2",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199220",
+          "version_doi": "10.5281/zenodo.21199221",
+          "url": "https://admissibilityphysics.com/papers/paper-23/",
+          "landing_page_url": "https://zenodo.org/records/21199221"
+        }
+      ]
+    },
+    {
+      "paper": 24,
+      "title": "APF Paper 24 — The Recruitment-Radius Extension — Foundations",
+      "topics": [
+        "foundational",
+        "geometry"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 24 — The Recruitment-Radius Extension — Foundations",
+          "version": "1.4",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20684211",
+          "version_doi": "10.5281/zenodo.21793559",
+          "url": "https://admissibilityphysics.com/papers/paper-24/",
+          "landing_page_url": "https://zenodo.org/records/21793559"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 24 — The Recruitment-Radius Extension — Foundations (Technical Supplement)",
+          "version": "1.5",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20684213",
+          "version_doi": "10.5281/zenodo.21793567",
+          "url": "https://admissibilityphysics.com/papers/paper-24-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21793567"
+        }
+      ]
+    },
+    {
+      "paper": 25,
+      "title": "APF Paper 25 — The Recruitment-Radius Extension: Applications",
+      "topics": [
+        "gravity",
+        "geometry"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 25 — The Recruitment-Radius Extension: Applications",
+          "version": "1.1",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199222",
+          "version_doi": "10.5281/zenodo.21199223",
+          "url": "https://admissibilityphysics.com/papers/paper-25/",
+          "landing_page_url": "https://zenodo.org/records/21199223"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 25 — The Recruitment-Radius Extension: Applications (Technical Supplement)",
+          "version": "1.1",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199237",
+          "version_doi": "10.5281/zenodo.21199238",
+          "url": "https://admissibilityphysics.com/papers/paper-25-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199238"
+        }
+      ]
+    },
+    {
+      "paper": 28,
+      "title": "APF Paper 28 — Absolute Mass Scales from Electroweak Capacity Saturation",
+      "topics": [
+        "mass",
+        "electroweak"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 28 — Absolute Mass Scales from Electroweak Capacity Saturation",
+          "version": "1.11",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684215",
+          "version_doi": "10.5281/zenodo.22819619",
+          "url": "https://admissibilityphysics.com/papers/paper-28/",
+          "landing_page_url": "https://zenodo.org/records/22819619"
+        }
+      ]
+    },
+    {
+      "paper": 29,
+      "title": "APF Paper 29 — Plaquette Representation Dominance in SU(2) and SU(3) Lattice Gauge Theory",
+      "topics": [
+        "strong"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 29 — Plaquette Representation Dominance in SU(2) and SU(3) Lattice Gauge Theory",
+          "version": "1.12",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.20684218",
+          "version_doi": "10.5281/zenodo.24151207",
+          "url": "https://admissibilityphysics.com/papers/paper-29/",
+          "landing_page_url": "https://zenodo.org/records/24151207"
+        }
+      ]
+    },
+    {
+      "paper": 30,
+      "title": "APF Paper 30 — A Tube Mechanism for the Lattice Mass Gap",
+      "topics": [
+        "strong"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 30 — A Tube Mechanism for the Lattice Mass Gap",
+          "version": "1.10",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.20684220",
+          "version_doi": "10.5281/zenodo.24151209",
+          "url": "https://admissibilityphysics.com/papers/paper-30/",
+          "landing_page_url": "https://zenodo.org/records/24151209"
+        }
+      ]
+    },
+    {
+      "paper": 31,
+      "title": "APF Paper 31 — Osterwalder–Schrader Structure of Lattice Yang–Mills",
+      "topics": [
+        "strong"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 31 — Osterwalder–Schrader Structure of Lattice Yang–Mills",
+          "version": "1.8",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.20684222",
+          "version_doi": "10.5281/zenodo.24151210",
+          "url": "https://admissibilityphysics.com/papers/paper-31/",
+          "landing_page_url": "https://zenodo.org/records/24151210"
+        }
+      ]
+    },
+    {
+      "paper": 32,
+      "title": "APF Paper 32 — Quark Anchors as APF Trace Masses",
+      "topics": [
+        "mass"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 32 — Quark Anchors as APF Trace Masses",
+          "version": "1.3",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199226",
+          "version_doi": "10.5281/zenodo.21199227",
+          "url": "https://admissibilityphysics.com/papers/paper-32/",
+          "landing_page_url": "https://zenodo.org/records/21199227"
+        }
+      ]
+    },
+    {
+      "paper": 33,
+      "title": "APF Paper 33 — Trace-to-Scheme Export Architecture",
+      "topics": [
+        "mass"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 33 — Trace-to-Scheme Export Architecture",
+          "version": "1.28",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684224",
+          "version_doi": "10.5281/zenodo.22819620",
+          "url": "https://admissibilityphysics.com/papers/paper-33/",
+          "landing_page_url": "https://zenodo.org/records/22819620"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 33 — Trace-to-Scheme Export Architecture (Technical Supplement)",
+          "version": "1.3",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684226",
+          "version_doi": "10.5281/zenodo.22819626",
+          "url": "https://admissibilityphysics.com/papers/paper-33-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819626"
+        }
+      ]
+    },
+    {
+      "paper": 35,
+      "title": "APF Paper 35 — The Dark Sector as a Two-Role Capacity Decomposition",
+      "topics": [
+        "dark",
+        "cosmology"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 35 — The Dark Sector as a Two-Role Capacity Decomposition",
+          "version": "1.12",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684228",
+          "version_doi": "10.5281/zenodo.22819629",
+          "url": "https://admissibilityphysics.com/papers/paper-35/",
+          "landing_page_url": "https://zenodo.org/records/22819629"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 35 — The Dark Sector as a Two-Role Capacity Decomposition (Technical Supplement)",
+          "version": "1.7",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684232",
+          "version_doi": "10.5281/zenodo.22819632",
+          "url": "https://admissibilityphysics.com/papers/paper-35-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819632"
+        }
+      ]
+    },
+    {
+      "paper": 36,
+      "title": "APF Paper 36 — The Missing Floor",
+      "topics": [
+        "thermodynamics",
+        "gravity"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 36 — The Missing Floor",
+          "version": "0.5",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199228",
+          "version_doi": "10.5281/zenodo.21199229",
+          "url": "https://admissibilityphysics.com/papers/paper-36/",
+          "landing_page_url": "https://zenodo.org/records/21199229"
+        }
+      ]
+    },
+    {
+      "paper": 37,
+      "title": "APF Paper 37 — Collapse as Realignment",
+      "topics": [
+        "quantum",
+        "cosmology"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 37 — Collapse as Realignment",
+          "version": "0.20",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21199231",
+          "version_doi": "10.5281/zenodo.22819635",
+          "url": "https://admissibilityphysics.com/papers/paper-37/",
+          "landing_page_url": "https://zenodo.org/records/22819635"
+        },
+        {
+          "family": "note",
+          "title": "APF Paper 37 — Page Curves and Cosmogenesis — Application Note",
+          "version": "0.1",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.22819717",
+          "version_doi": "10.5281/zenodo.22819718",
+          "url": "https://admissibilityphysics.com/papers/paper-37-application-note/",
+          "landing_page_url": "https://zenodo.org/records/22819718"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 37 — Collapse as Realignment (Technical Supplement)",
+          "version": "0.17",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21199239",
+          "version_doi": "10.5281/zenodo.22819638",
+          "url": "https://admissibilityphysics.com/papers/paper-37-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819638"
+        }
+      ]
+    },
+    {
+      "paper": 38,
+      "title": "APF Paper 38 — Unification as Ledger",
+      "topics": [
+        "gauge",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 38 — Unification as Ledger",
+          "version": "0.4",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.21199233",
+          "version_doi": "10.5281/zenodo.21793597",
+          "url": "https://admissibilityphysics.com/papers/paper-38/",
+          "landing_page_url": "https://zenodo.org/records/21793597"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 38 — Unification as Ledger (Technical Supplement)",
+          "version": "0.3",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21199243",
+          "version_doi": "10.5281/zenodo.22819639",
+          "url": "https://admissibilityphysics.com/papers/paper-38-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819639"
+        }
+      ]
+    },
+    {
+      "paper": 39,
+      "title": "APF Paper 39 — Coherent Phase Regimes in the APF Interface Engine",
+      "topics": [
+        "engine",
+        "quantum"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 39 — Coherent Phase Regimes in the APF Interface Engine",
+          "version": "0.5",
+          "publication_date": "2026-07-05",
+          "concept_doi": "10.5281/zenodo.21199235",
+          "version_doi": "10.5281/zenodo.21212253",
+          "url": "https://admissibilityphysics.com/papers/paper-39/",
+          "landing_page_url": "https://zenodo.org/records/21212253"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 39 — Coherent Phase Regimes (Technical Supplement)",
+          "version": "0.4",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199247",
+          "version_doi": "10.5281/zenodo.21199248",
+          "url": "https://admissibilityphysics.com/papers/paper-39-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199248"
+        }
+      ]
+    },
+    {
+      "paper": 40,
+      "title": "APF Paper 40 — The Thermodynamics of Finite Distinction (Between Symmetry and the Void)",
+      "topics": [
+        "thermodynamics",
+        "foundational"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 40 — The Thermodynamics of Finite Distinction (Between Symmetry and the Void)",
+          "version": "1.11",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.20684235",
+          "version_doi": "10.5281/zenodo.24151228",
+          "url": "https://admissibilityphysics.com/papers/paper-40/",
+          "landing_page_url": "https://zenodo.org/records/24151228"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 40 — The Thermodynamics of Finite Distinction (Between Symmetry and the Void) (Technical Supplement)",
+          "version": "0.174",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.20684239",
+          "version_doi": "10.5281/zenodo.22819646",
+          "url": "https://admissibilityphysics.com/papers/paper-40-supplement/",
+          "landing_page_url": "https://zenodo.org/records/22819646"
+        }
+      ]
+    },
+    {
+      "paper": 41,
+      "title": "APF Paper 41 — The Horizon as a Continuation Ledger",
+      "topics": [
+        "gravity",
+        "thermodynamics"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 41 — The Horizon as a Continuation Ledger",
+          "version": "0.11",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20684241",
+          "version_doi": "10.5281/zenodo.21793608",
+          "url": "https://admissibilityphysics.com/papers/paper-41/",
+          "landing_page_url": "https://zenodo.org/records/21793608"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 41 — The Horizon as a Continuation Ledger (Technical Supplement)",
+          "version": "0.11",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.20684243",
+          "version_doi": "10.5281/zenodo.21793615",
+          "url": "https://admissibilityphysics.com/papers/paper-41-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21793615"
+        }
+      ]
+    },
+    {
+      "paper": 42,
+      "title": "APF Paper 42 — The Weak Mixing Angle Is Not Free",
+      "topics": [
+        "electroweak",
+        "gauge"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 42 — The Weak Mixing Angle Is Not Free",
+          "version": "2.27",
+          "publication_date": "2026-07-05",
+          "concept_doi": "10.5281/zenodo.20684245",
+          "version_doi": "10.5281/zenodo.21212237",
+          "url": "https://admissibilityphysics.com/papers/paper-42/",
+          "landing_page_url": "https://zenodo.org/records/21212237"
+        }
+      ]
+    },
+    {
+      "paper": 43,
+      "title": "APF Paper 43 — The Neutrino Sector",
+      "topics": [
+        "neutrino",
+        "flavour",
+        "mass"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 43 — The Neutrino Sector",
+          "version": "0.2",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21194190",
+          "version_doi": "10.5281/zenodo.22819647",
+          "url": "https://admissibilityphysics.com/papers/paper-43/",
+          "landing_page_url": "https://zenodo.org/records/22819647"
+        }
+      ]
+    },
+    {
+      "paper": 44,
+      "title": "APF Paper 44 — What a Finite Theory Owes the Continuum",
+      "topics": [
+        "foundational",
+        "geometry"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 44 — What a Finite Theory Owes the Continuum",
+          "version": "0.24",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.21195873",
+          "version_doi": "10.5281/zenodo.24151237",
+          "url": "https://admissibilityphysics.com/papers/paper-44/",
+          "landing_page_url": "https://zenodo.org/records/24151237"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 44 — What a Finite Theory Owes the Continuum (Technical Supplement)",
+          "version": "0.56",
+          "publication_date": "2026-11-11",
+          "concept_doi": "10.5281/zenodo.21195877",
+          "version_doi": "10.5281/zenodo.24151235",
+          "url": "https://admissibilityphysics.com/papers/paper-44-supplement/",
+          "landing_page_url": "https://zenodo.org/records/24151235"
+        }
+      ]
+    },
+    {
+      "paper": 45,
+      "title": "APF Paper 45 — What the Vacuum Can Keep",
+      "topics": [
+        "dark",
+        "cosmology"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 45 — What the Vacuum Can Keep",
+          "version": "0.3",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21194194",
+          "version_doi": "10.5281/zenodo.22819652",
+          "url": "https://admissibilityphysics.com/papers/paper-45/",
+          "landing_page_url": "https://zenodo.org/records/22819652"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 45 — What the Vacuum Can Keep (Technical Supplement)",
+          "version": "0.3",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199249",
+          "version_doi": "10.5281/zenodo.21199250",
+          "url": "https://admissibilityphysics.com/papers/paper-45-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199250"
+        }
+      ]
+    },
+    {
+      "paper": 46,
+      "title": "APF Paper 46 — The Strong CP Angle Is Not Free",
+      "topics": [
+        "strong",
+        "flavour"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 46 — The Strong CP Angle Is Not Free",
+          "version": "0.2",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21194196",
+          "version_doi": "10.5281/zenodo.22819655",
+          "url": "https://admissibilityphysics.com/papers/paper-46/",
+          "landing_page_url": "https://zenodo.org/records/22819655"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 46 — The Strong CP Angle Is Not Free (Technical Supplement)",
+          "version": "0.2",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199253",
+          "version_doi": "10.5281/zenodo.21199254",
+          "url": "https://admissibilityphysics.com/papers/paper-46-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199254"
+        }
+      ]
+    },
+    {
+      "paper": 47,
+      "title": "APF Paper 47 — The Confinement Antecedent Is Not Forced",
+      "topics": [
+        "strong",
+        "gauge"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 47 — The Confinement Antecedent Is Not Forced",
+          "version": "0.4",
+          "publication_date": "2026-09-17",
+          "concept_doi": "10.5281/zenodo.21194198",
+          "version_doi": "10.5281/zenodo.22819658",
+          "url": "https://admissibilityphysics.com/papers/paper-47/",
+          "landing_page_url": "https://zenodo.org/records/22819658"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 47 — The Confinement Antecedent Is Not Forced (Technical Supplement)",
+          "version": "0.4",
+          "publication_date": "2026-08-04",
+          "concept_doi": "10.5281/zenodo.21199255",
+          "version_doi": "10.5281/zenodo.21793641",
+          "url": "https://admissibilityphysics.com/papers/paper-47-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21793641"
+        }
+      ]
+    },
+    {
+      "paper": 48,
+      "title": "APF Paper 48 — The Light-Bending Weight Is Not Free",
+      "topics": [
+        "gravity"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "APF Paper 48 — The Light-Bending Weight Is Not Free",
+          "version": "0.1",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199627",
+          "version_doi": "10.5281/zenodo.21199628",
+          "url": "https://admissibilityphysics.com/papers/paper-48/",
+          "landing_page_url": "https://zenodo.org/records/21199628"
+        },
+        {
+          "family": "supp",
+          "title": "APF Paper 48 — The Light-Bending Weight Is Not Free (Technical Supplement)",
+          "version": "0.1",
+          "publication_date": "2026-07-04",
+          "concept_doi": "10.5281/zenodo.21199630",
+          "version_doi": "10.5281/zenodo.21199631",
+          "url": "https://admissibilityphysics.com/papers/paper-48-supplement/",
+          "landing_page_url": "https://zenodo.org/records/21199631"
+        }
+      ]
+    }
+  ]
+}

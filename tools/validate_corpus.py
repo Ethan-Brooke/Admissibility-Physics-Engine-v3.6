@@ -25,7 +25,7 @@ items=data['publications']; assert len(items)==73
 assert len({x['concept_doi'] for x in items})==73
 assert len({x['version_doi'] for x in items})==73
 assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[43,29,1]
-pages=[ROOT/'index.html',ROOT/'reading-room.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
+pages=[ROOT/'index.html',ROOT/'reading-room.html',ROOT/'start-here.html',ROOT/'topics.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
 docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
 for p,doc in docs.items():
     assert doc.h1==1,(p,'h1')
@@ -56,7 +56,18 @@ for x in items:
     assert doc.ld[0]['identifier']['value']==x['version_doi']
     assert not re.search(r'/bracehtip|\ufffd|\x00', ' '.join(x['abstract'])),(x['slug'],'bad text')
 sitemap=ET.parse(ROOT/'sitemap.xml'); locations=[x.text for x in sitemap.findall('.//{*}loc')]
-assert set(locations)=={BASE+'/',BASE+'/reading-room.html'}|{x['url'] for x in items}
-assert len(locations)==75
+assert set(locations)=={BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html'}|{x['url'] for x in items}
+assert len(locations)==77
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
-print(json.dumps({'publications':73,'html_pages':75,'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':75,'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
+print(json.dumps({'publications':73,'html_pages':77,'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':77,'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
+
+routes=json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
+assert len(routes['papers'])==43
+assert {p['paper'] for p in routes['papers']}=={x['paper'] for x in items}
+assert all(set(p)=={'paper','title','topics','documents'} for p in routes['papers'])
+assert {d['version_doi'] for p in routes['papers'] for d in p['documents']}=={x['version_doi'] for x in items}
+assert routes['publication_manifest_sha256']==hashlib.sha256((ROOT/'corpus.json').read_bytes()).hexdigest()
+for x in items:
+    assert x['url'].replace(BASE,'') in docs[ROOT/'topics.html'].links
+assert 'papers/paper-13-supplement/' in (ROOT/'start-here.html').read_text(encoding='utf-8')
+print('Public topic coverage, exact editions and public-only field projection: PASS')
