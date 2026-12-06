@@ -1,6 +1,6 @@
 """Build the static public corpus from reviewed publication metadata. No network needed."""
 from pathlib import Path
-import html, json, re, xml.etree.ElementTree as ET
+import hashlib, html, json, re, xml.etree.ElementTree as ET
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +8,7 @@ BASE = 'https://admissibilityphysics.com'
 DATA = json.loads((ROOT / 'corpus.json').read_text(encoding='utf-8'))
 ITEMS = DATA['publications']
 DATE = DATA['updated']
+CSS_VERSION = hashlib.sha256((ROOT / 'assets/corpus.css').read_bytes()).hexdigest()[:12]
 PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternateName':'E. S. Brooke','identifier':'https://orcid.org/0009-0001-2261-4682','sameAs':['https://orcid.org/0009-0001-2261-4682','https://openalex.org/A5134431994','https://www.semanticscholar.org/author/Ethan-Brooke/91664375','https://scholar.google.com/citations?user=nghp6kAAAAAJ']}
 e = html.escape
 
@@ -32,7 +33,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 <link rel="canonical" href="{e(canonical)}">{meta('theme-color','#fbf8f0')}
 {meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}
-<link rel="stylesheet" href="/assets/corpus.css">{extra}{ld(schema)}
+<link rel="stylesheet" href="/assets/corpus.css?v={CSS_VERSION}">{extra}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
 </head><body>{NAV}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
 

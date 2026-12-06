@@ -11,3 +11,5 @@ Run `python tools/build_corpus.py` and `python tools/validate_corpus.py`. Inspec
 Commit only the intended site files, push to the existing Pages branch, wait for the Pages deployment, then check the live HTML, metadata, sitemap, and PDF checksums. Search Console sitemap submission is separate from deployment. A crawlable page or a successful submission does not establish that Google Scholar or another search engine has indexed it.
 
 The sitemap `lastmod` uses the manifest's reviewed update date. Change that date only when publishing substantive updates. The catalog is complete and navigable without JavaScript; the script only adds filtering.
+
+Preserve the original website typography at the author's request (2026-12-05): the Segoe UI/system sans stack for prose and headings, and the ui-monospace/Cascadia Code/Segoe UI Mono/Consolas stack for the brand, labels, buttons and bibliographic details. The shared stylesheet retains the earlier heading weights, italic hero accent and text proportions. The generator fingerprints the stylesheet URL so a visual update is not hidden behind a cached CSS file.
