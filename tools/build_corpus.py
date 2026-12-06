@@ -32,7 +32,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 <title>{e(page_title)}</title>{meta('description',description)}
 <link rel="canonical" href="{e(canonical)}">{meta('theme-color','#fbf8f0')}
 {meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
-{meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}
+{meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
 <link rel="stylesheet" href="/assets/corpus.css?v={CSS_VERSION}">{extra}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
 </head><body>{NAV}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
