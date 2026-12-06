@@ -1,0 +1,108 @@
+"""Build the static public corpus from reviewed publication metadata. No network needed."""
+from pathlib import Path
+import html, json, re, xml.etree.ElementTree as ET
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = 'https://admissibilityphysics.com'
+DATA = json.loads((ROOT / 'corpus.json').read_text(encoding='utf-8'))
+ITEMS = DATA['publications']
+DATE = DATA['updated']
+PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternateName':'E. S. Brooke','identifier':'https://orcid.org/0009-0001-2261-4682','sameAs':['https://orcid.org/0009-0001-2261-4682','https://openalex.org/A5134431994','https://www.semanticscholar.org/author/Ethan-Brooke/91664375','https://scholar.google.com/citations?user=nghp6kAAAAAJ']}
+e = html.escape
+
+def url(item): return BASE + '/papers/' + item['slug'] + '/'
+def href(item): return '/papers/' + item['slug'] + '/'
+def pdf_url(item): return url(item) + quote(item['pdf']['filename'])
+def title(item):
+    return re.sub(r'^APF (?:Paper \d+(?: Technical Supplement)?|Engine) (?:—|–) ', '', item['title'])
+def kind(item): return {'main':'Main paper','supp':'Technical supplement','note':'Application note'}[item['family']]
+def number(item): return 'Engine · Paper 21' if item['paper'] == 21 else f"Paper {item['paper']}"
+def meta(name, value, prop=False): return f'<meta {"property" if prop else "name"}="{name}" content="{e(str(value), quote=True)}">'
+def ld(value): return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+
+LOGO = '<svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2.4" fill="#ca6702"/><path d="M16 3v9M16 20v9M3 16h9M20 16h9M7 7l6 6M19 19l6 6M25 7l-6 6M13 19l-6 6" stroke="currentColor" stroke-width="1.1"/></svg>'
+NAV = f'<a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/">{LOGO}<span>Admissibility<span class="cyan"> Physics</span></span></a><div class="nav-links"><a href="/reading-room.html">Reading Room</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke/APF-Engine">Code ↗</a></div></nav></header>'
+FOOT = '<footer><div class="wrap footer-grid"><div><a class="brand" href="/">Admissibility Physics</a><p>Research by Ethan Brooke · E. S. Brooke<br><a href="https://orcid.org/0009-0001-2261-4682">ORCID 0009-0001-2261-4682</a></p></div><div><a href="/reading-room.html">Complete Reading Room</a><a href="/corpus.bib">Bibliography (BibTeX)</a><a href="/corpus.json">Publication metadata (JSON)</a><a href="/sitemap.xml">Sitemap</a></div><div><a href="https://github.com/Ethan-Brooke/APF-Engine">Public code repository ↗</a><a href="https://zenodo.org/communities/admissibility_physics/records">Zenodo community ↗</a><a href="mailto:brooke.ethan@gmail.com">Contact the author</a></div></div><div class="wrap footer-note">Published editions are preserved as deposited on Zenodo. Each work carries its own premises, scope, and publication history. · Catalog updated December 5, 2026.</div></footer>'
+
+def page(page_title, description, canonical, body, schema, extra='', script=''):
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(page_title)}</title>{meta('description',description)}
+<link rel="canonical" href="{e(canonical)}">{meta('theme-color','#fbf8f0')}
+{meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
+{meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}
+<link rel="stylesheet" href="/assets/corpus.css">{extra}{ld(schema)}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
+</head><body>{NAV}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
+
+def paper_schema(item):
+    s = {'@context':'https://schema.org','@type':'ScholarlyArticle','@id':url(item),'url':url(item),'name':item['title'],'headline':item['title'],'author':PERSON,'datePublished':item['publication_date'],'version':item['version'],'inLanguage':'en','isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','identifier':{'@type':'PropertyValue','propertyID':'DOI','value':item['version_doi']},'sameAs':'https://doi.org/'+item['version_doi'],'isPartOf':{'@type':'CollectionPage','@id':BASE+'/reading-room.html'},'encoding':{'@type':'MediaObject','contentUrl':pdf_url(item),'encodingFormat':'application/pdf'},'creativeWorkStatus':'Preprint'}
+    if item['abstract']: s['abstract']='\n\n'.join(item['abstract'])
+    related = [x for x in ITEMS if x['paper']==item['paper'] and x!=item]
+    if related: s['isRelatedTo']=[{'@type':'ScholarlyArticle','@id':url(x),'name':x['title']} for x in related]
+    return s
+
+def write_paper(item):
+    extra=''.join([meta('citation_title',item['title']),meta('citation_author','Brooke, Ethan'),meta('citation_publication_date',item['publication_date'].replace('-','/')),meta('citation_doi',item['version_doi']),meta('citation_pdf_url',pdf_url(item)),meta('citation_abstract_html_url',url(item)),meta('citation_language','en'),meta('DC.identifier','doi:'+item['version_doi'])])
+    related=[x for x in ITEMS if x['paper']==item['paper'] and x!=item]
+    related_html=''.join(f'<li><a href="{href(x)}">{e(kind(x))}: {e(title(x))}</a> <span class="muted">· v{e(x["version"])}</span></li>' for x in related)
+    abstract = ('<h2>Abstract</h2><div class="abstract">'+''.join('<p>'+e(p)+'</p>' for p in item['abstract'])+'</div><p class="small muted">Text transcribed from the published edition. The PDF preserves the original mathematical notation and layout.</p>') if item['abstract'] else '<h2>Read the technical supplement</h2><p>This edition opens with its purpose and formal content rather than a separate abstract. The complete published text is freely available in the PDF.</p>'
+    cite=f'Brooke, E. S. ({item["publication_date"][:4]}). {item["title"]} (Version {item["version"]}). Zenodo. https://doi.org/{item["version_doi"]}'
+    body=f'''<div class="wrap paper"><div class="breadcrumb"><a href="/reading-room.html">Reading Room</a><span aria-hidden="true">/</span>{e(number(item))}</div>
+<header class="paper-heading"><p class="eyebrow">{e(number(item))} · {e(kind(item))}</p><h1>{e(title(item))}</h1><p class="byline"><a href="https://orcid.org/0009-0001-2261-4682">Ethan Brooke (E. S. Brooke)</a></p><p class="muted">Version {e(item['version'])} · Published <time datetime="{item['publication_date']}">{item['publication_date']}</time> · Open access</p><div class="actions"><a class="button primary" href="{pdf_url(item)}">Read the PDF <span class="button-note">{item['pdf']['size']/1000000:.2f} MB</span></a><a class="button" href="https://doi.org/{item['version_doi']}">Published record ↗</a></div></header>
+<div class="paper-grid"><article class="reading-copy">{abstract}<section class="citation"><h2>Cite this edition</h2><p>{e(cite)}</p><a href="citation.bib" download>Download BibTeX</a></section>{'<section><h2>Companion works</h2><ul class="related">'+related_html+'</ul></section>' if related else ''}</article>
+<aside aria-label="Publication details"><h2>Publication details</h2><dl><dt>Version</dt><dd>{e(item['version'])}</dd><dt>Published</dt><dd>{item['publication_date']}</dd><dt>Edition DOI</dt><dd><a href="https://doi.org/{item['version_doi']}">{item['version_doi']}</a></dd><dt>All versions</dt><dd><a href="https://doi.org/{item['concept_doi']}">{item['concept_doi']}</a></dd><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd><dt>Repository</dt><dd>Zenodo</dd></dl><p class="small">This page hosts the latest published edition listed in the December 5, 2026 corpus catalog. The all-versions DOI provides the publication history.</p><a href="/reading-room.html">← All 73 publications</a></aside></div></div>'''
+    path=ROOT/'papers'/item['slug']; path.mkdir(parents=True,exist_ok=True)
+    (path/'index.html').write_text(page(item['title']+' | Admissibility Physics',f"{item['title']}. Ethan Brooke. Version {item['version']}, published {item['publication_date']}. Open-access PDF, publication details, and citation.",url(item),body,paper_schema(item),extra),encoding='utf-8')
+    (path/'citation.bib').write_text(bib(item),encoding='utf-8')
+
+def bib(item):
+    return f'''@misc{{brooke_{item['slug'].replace('-','_')},
+  author = {{Brooke, Ethan}},
+  title = {{{{{item['title']}}}}},
+  year = {{{item['publication_date'][:4]}}},
+  date = {{{item['publication_date']}}},
+  version = {{{item['version']}}},
+  publisher = {{Zenodo}},
+  doi = {{{item['version_doi']}}},
+  url = {{https://doi.org/{item['version_doi']}}}
+}}
+'''
+
+def card(item):
+    return f'<article class="catalog-entry" data-family="{item["family"]}" data-search="{e(item["title"]+" "+item["concept_doi"]+" "+item["version_doi"]+" "+item["version"],quote=True)}" id="{item["slug"]}"><div class="entry-number">{e(number(item))}<span>{e(kind(item))}</span></div><div><h3><a href="{href(item)}">{e(title(item))}</a></h3><p class="entry-meta">Version {e(item["version"])} · <time datetime="{item["publication_date"]}">{item["publication_date"]}</time></p><div class="entry-links"><a href="{href(item)}">Publication page →</a><a href="{pdf_url(item)}">PDF</a><a href="https://doi.org/{item["version_doi"]}">Zenodo ↗</a></div></div></article>'
+
+def build_reading_room():
+    entries=[]
+    for n,(label,subset) in enumerate([('Papers 0–10',[x for x in ITEMS if x['paper']<=10]),('Papers 11–28',[x for x in ITEMS if 10<x['paper']<=28]),('Papers 29–39',[x for x in ITEMS if 28<x['paper']<=39]),('Papers 40–48',[x for x in ITEMS if 39<x['paper']])]):
+        entries.append(f'<section class="catalog-group" id="range-{n}"><h2>{label}</h2>'+''.join(card(x) for x in subset)+'</section>')
+    body='''<header class="hero"><div class="wrap"><p class="eyebrow">The Admissibility Physics Reading Room</p><h1>The whole corpus.<br><span class="cyan">A place for every paper.</span></h1><p class="lede">Read the published papers, follow their technical supplements, and cite the exact edition. Every publication is freely available here and on Zenodo.</p><div class="stats"><span><strong>73</strong> publications</span><span><strong>43</strong> main works</span><span><strong>29</strong> supplements</span><span><strong>1</strong> application note</span></div><p class="small">Published editions checked December 5, 2026.</p></div></header>
+<div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
+<section id="guide" class="catalog"><div id="extensions"></div><div class="catalog-heading"><h2>All publications</h2><div class="downloads"><a href="/corpus.bib">BibTeX</a><a href="/corpus.json">JSON</a></div></div><form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a publication</label><input id="search" type="search" placeholder="Title, paper number, version, or DOI" autocomplete="off"></div><div><label for="kind">Publication type</label><select id="kind"><option value="all">All publications</option><option value="main">Main papers</option><option value="supp">Technical supplements</option><option value="note">Application note</option></select></div></form><p id="result-count" class="small" role="status" aria-live="polite">Showing all 73 publications</p><div class="jump-links" aria-label="Jump to paper range"><a href="#range-0">0–10</a><a href="#range-1">11–28</a><a href="#range-2">29–39</a><a href="#range-3">40–48</a></div>'''+''.join(entries)+'''<p id="empty" hidden>No publications match. Try a shorter title or another publication type.</p></section></div>'''
+    schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':DATE,'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
+    (ROOT/'reading-room.html').write_text(page('Reading Room | All 73 Admissibility Physics Publications','The complete published APF corpus by Ethan Brooke: 43 main works, 29 technical supplements, and one application note. Read PDFs, abstracts, and citations.',BASE+'/reading-room.html',body,schema,script='<script src="/assets/reading-room.js" defer></script>'),encoding='utf-8')
+
+def build_home():
+    p0=next(x for x in ITEMS if x['slug']=='paper-0')
+    latest=sorted(ITEMS,key=lambda x:x['publication_date'],reverse=True)[:4]
+    body='''<header class="hero home-hero"><div class="wrap"><p class="eyebrow">Admissibility Physics · E. S. Brooke</p><h1>What can a<br><span class="cyan">finite world sustain?</span></h1><p class="lede">Admissibility Physics asks how much physical structure can be understood through the distinctions a physical context can sustain. Explore the commitments, the conditional results, and the questions that remain open.</p><div class="actions"><a class="button primary" href="/reading-room.html">Explore all 73 publications →</a><a class="button" href="/papers/paper-0/">Read the overview</a></div><p class="small">Open-access papers · Technical supplements · Public code</p></div></header>
+<section class="wrap section" id="idea"><p class="eyebrow">The program in its own words</p><h2>Begin with the published overview.</h2><blockquote>'''+e(p0['abstract'][0])+'''</blockquote><p class="small"><a href="/papers/paper-0/">From the abstract of Paper 0, version 6.3.2</a></p></section>
+<section class="band" id="guide"><div class="wrap section"><p class="eyebrow">Ways into the work</p><h2>Choose your starting point.</h2><div class="feature-grid"><article><span class="feature-number">01</span><h3>Read the overview</h3><p>Paper 0 introduces the program and places the papers in context.</p><a href="/papers/paper-0/">What Physics Permits →</a></article><article><span class="feature-number">13</span><h3>Examine the commitments</h3><p>The latest Minimal Admissibility Core separates the starting commitments, accounting results, and conditional routes.</p><a href="/papers/paper-13/">The Minimal Admissibility Core →</a></article><article><span class="feature-number">73</span><h3>Follow the full series</h3><p>Main papers, technical supplements, and the application note, each with its published edition and DOI.</p><a href="/reading-room.html">Enter the Reading Room →</a></article></div></div></section>
+<section class="wrap section" id="papers"><div class="catalog-heading"><div><p class="eyebrow">Latest published releases</p><h2>Continue with the current editions.</h2></div><a href="/reading-room.html">View the full catalog →</a></div>'''+''.join(card(x) for x in latest)+'''</section>
+<section class="band" id="engine"><div class="wrap section split"><div><p class="eyebrow">Code and reproducibility</p><h2>Read the arguments.<br>Inspect the implementation.</h2></div><div><p>The public engine repository accompanies the research. The published Engine paper documents its release context. Written arguments, executable checks, and machine-checked statements are distinct forms of evidence.</p><div class="actions"><a class="button" href="https://github.com/Ethan-Brooke/APF-Engine">Open the code repository ↗</a><a href="/papers/paper-21/">Read the Engine paper →</a></div></div></div></section>
+<section class="wrap section split" id="about"><div><p class="eyebrow">About the author</p><h2>Ethan Brooke<br><span class="cyan">E. S. Brooke</span></h2><p>Independent Researcher<br>San Anselmo, California, USA</p></div><div><p>The Reading Room brings the published Admissibility Physics corpus together in one place. Each page provides the edition DOI, publication date, license, and a freely readable PDF.</p><p>For questions about the work, contact <a href="mailto:brooke.ethan@gmail.com">brooke.ethan@gmail.com</a>.</p><div class="profile-links"><a href="https://orcid.org/0009-0001-2261-4682">ORCID ↗</a><a href="https://openalex.org/A5134431994">OpenAlex ↗</a><a href="https://www.semanticscholar.org/author/Ethan-Brooke/91664375">Semantic Scholar ↗</a><a href="https://scholar.google.com/citations?user=nghp6kAAAAAJ">Google Scholar ↗</a></div></div></section>'''
+    schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Admissibility Physics','author':{'@id':BASE+'/#author'}},PERSON,{'@type':'WebPage','@id':BASE+'/','url':BASE+'/','name':'Admissibility Physics','dateModified':DATE,'isPartOf':{'@id':BASE+'/#website'}}]}
+    (ROOT/'index.html').write_text(page('Admissibility Physics | Research by Ethan Brooke','Explore the Admissibility Physics corpus by Ethan Brooke: 73 open-access papers, supplements, and an application note, with published PDFs, abstracts, and DOIs.',BASE+'/',body,schema),encoding='utf-8')
+
+for item in ITEMS: write_paper(item)
+build_reading_room(); build_home()
+(ROOT/'corpus.bib').write_text('\n'.join(bib(x) for x in ITEMS),encoding='utf-8')
+ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
+ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+root=ET.Element(ns+'urlset')
+for location in [BASE+'/',BASE+'/reading-room.html']+[url(x) for x in ITEMS]:
+    node=ET.SubElement(root,ns+'url'); ET.SubElement(node,ns+'loc').text=location; ET.SubElement(node,ns+'lastmod').text=DATE
+ET.ElementTree(root).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
+print(f'Built {len(ITEMS)} publication pages, Reading Room, homepage, citations, and sitemap.')

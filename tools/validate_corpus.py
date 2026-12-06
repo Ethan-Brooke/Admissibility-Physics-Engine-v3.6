@@ -1,0 +1,62 @@
+"""Validate publication coverage, PDF identity, crawlable links, and search metadata."""
+import hashlib, json, pathlib, re, xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlparse
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+BASE='https://admissibilityphysics.com'
+data=json.loads((ROOT/'corpus.json').read_text(encoding='utf-8'))
+class Document(HTMLParser):
+    def __init__(self,text):
+        super().__init__(); self.links=[]; self.meta={}; self.canonical=[]; self.ids=set(); self.h1=0; self.ld=[]; self.current_ld=None; self.feed(text)
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a: assert a['id'] not in self.ids; self.ids.add(a['id'])
+        if tag=='a' and 'href' in a: self.links.append(a['href'])
+        if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a['href'])
+        if tag=='meta': self.meta[a.get('name',a.get('property'))]=a.get('content')
+        if tag=='h1': self.h1+=1
+        if tag=='script' and a.get('type')=='application/ld+json': self.current_ld=''
+    def handle_data(self,value):
+        if self.current_ld is not None: self.current_ld+=value
+    def handle_endtag(self,tag):
+        if tag=='script' and self.current_ld is not None: self.ld.append(json.loads(self.current_ld)); self.current_ld=None
+
+items=data['publications']; assert len(items)==73
+assert len({x['concept_doi'] for x in items})==73
+assert len({x['version_doi'] for x in items})==73
+assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[43,29,1]
+pages=[ROOT/'index.html',ROOT/'reading-room.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
+docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
+for p,doc in docs.items():
+    assert doc.h1==1,(p,'h1')
+    assert len(doc.canonical)==1 and doc.ld,(p,'canonical/schema')
+    assert doc.meta.get('google-site-verification')=='6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw'
+    assert 'noindex' not in doc.meta.get('robots','')
+    for link in doc.links:
+        u=urlparse(link)
+        if u.scheme and u.netloc!='admissibilityphysics.com': continue
+        if u.scheme=='mailto': continue
+        dest=ROOT/unquote(u.path).lstrip('/') if u.path.startswith('/') else p.parent/unquote(u.path)
+        if not u.path: dest=p
+        if dest.is_dir(): dest=dest/'index.html'
+        assert dest.exists(),(p,link,'broken link')
+        if u.fragment and dest.suffix=='.html':
+            target=docs.get(dest) or Document(dest.read_text(encoding='utf-8'))
+            assert u.fragment in target.ids,(p,link,'broken fragment')
+for x in items:
+    p=ROOT/'papers'/x['slug']; doc=docs[p/'index.html']; pdf=p/x['pdf']['filename']; raw=pdf.read_bytes()
+    assert len(raw)==x['pdf']['size'] and hashlib.md5(raw).hexdigest()==x['pdf']['checksum'].split(':')[1]
+    assert len(raw)<5_000_000
+    assert doc.canonical==[x['url']]
+    assert doc.meta['citation_title']==x['title']
+    assert doc.meta['citation_doi']==x['version_doi']
+    assert doc.meta['citation_publication_date']==x['publication_date'].replace('-','/')
+    assert unquote(doc.meta['citation_pdf_url']).rsplit('/',1)[0]==x['url'].rstrip('/')
+    assert x['url'].replace(BASE,'') in docs[ROOT/'reading-room.html'].links
+    assert doc.ld[0]['identifier']['value']==x['version_doi']
+    assert not re.search(r'/bracehtip|\ufffd|\x00', ' '.join(x['abstract'])),(x['slug'],'bad text')
+sitemap=ET.parse(ROOT/'sitemap.xml'); locations=[x.text for x in sitemap.findall('.//{*}loc')]
+assert set(locations)=={BASE+'/',BASE+'/reading-room.html'}|{x['url'] for x in items}
+assert len(locations)==75
+assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
+print(json.dumps({'publications':73,'html_pages':75,'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':75,'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))

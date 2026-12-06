@@ -1,0 +1,13 @@
+# Updating the public Reading Room
+
+The website is served from the root of this repository by GitHub Pages. The custom domain is recorded in `CNAME`. The public engine source remains in its separate APF-Engine repository.
+
+`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The 2026-12-05 snapshot contains 43 main works, 29 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
+
+For a new edition, resolve the concept DOI to the current published Zenodo record, verify the title, date, version, creators and license, and download the published PDF into the corresponding `papers/paper-N/` directory. Verify its MD5 against the repository record. Do not substitute an unpublished local PDF. Update the abstract from that exact published PDF, preserving scope and corrections. Nine supplements in this snapshot have no separate abstract; their pages link directly to the complete published text.
+
+Run `python tools/build_corpus.py` and `python tools/validate_corpus.py`. Inspect the Reading Room and changed pages in a browser at desktop and mobile widths. The generator preserves Google site verification and the existing analytics ID. Publication URLs remain stable across editions; version-specific PDFs retain their filenames. Do not delete older PDFs when updating a record, since existing links may use them.
+
+Commit only the intended site files, push to the existing Pages branch, wait for the Pages deployment, then check the live HTML, metadata, sitemap, and PDF checksums. Search Console sitemap submission is separate from deployment. A crawlable page or a successful submission does not establish that Google Scholar or another search engine has indexed it.
+
+The sitemap `lastmod` uses the manifest's reviewed update date. Change that date only when publishing substantive updates. The catalog is complete and navigable without JavaScript; the script only adds filtering.
