@@ -8,6 +8,8 @@ BASE = 'https://admissibilityphysics.com'
 DATA = json.loads((ROOT / 'corpus.json').read_text(encoding='utf-8'))
 ITEMS = DATA['publications']
 DATE = DATA['updated']
+WALKTHROUGH_URL = 'https://ethan-brooke.github.io/APF-Paper-0-What-Physics-Permits/walkthroughs/finite-capacity/'
+PAGE_UPDATES = {BASE+'/':'2026-12-06', BASE+'/reading-room.html':'2026-12-06', BASE+'/papers/paper-0/':'2026-12-06'}
 CSS_VERSION = hashlib.sha256((ROOT / 'assets/corpus.css').read_bytes()).hexdigest()[:12]
 PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternateName':'E. S. Brooke','identifier':'https://orcid.org/0009-0001-2261-4682','sameAs':['https://orcid.org/0009-0001-2261-4682','https://openalex.org/A5134431994','https://www.semanticscholar.org/author/Ethan-Brooke/91664375','https://scholar.google.com/citations?user=nghp6kAAAAAJ']}
 e = html.escape
@@ -45,6 +47,11 @@ def paper_schema(item):
     if related: s['isRelatedTo']=[{'@type':'ScholarlyArticle','@id':url(x),'name':x['title']} for x in related]
     return s
 
+def walkthrough_link(item, button=False):
+    if item['slug'] != 'paper-0': return ''
+    css = ' class="button"' if button else ''
+    return f'<a{css} href="{WALKTHROUGH_URL}">Visual walkthrough →</a>'
+
 def write_paper(item):
     extra=''.join([meta('citation_title',item['title']),meta('citation_author','Brooke, Ethan'),meta('citation_publication_date',item['publication_date'].replace('-','/')),meta('citation_doi',item['version_doi']),meta('citation_pdf_url',pdf_url(item)),meta('citation_abstract_html_url',url(item)),meta('citation_language','en'),meta('DC.identifier','doi:'+item['version_doi'])])
     related=[x for x in ITEMS if x['paper']==item['paper'] and x!=item]
@@ -52,7 +59,7 @@ def write_paper(item):
     abstract = ('<h2>Abstract</h2><div class="abstract">'+''.join('<p>'+e(p)+'</p>' for p in item['abstract'])+'</div><p class="small muted">Text transcribed from the published edition. The PDF preserves the original mathematical notation and layout.</p>') if item['abstract'] else '<h2>Read the technical supplement</h2><p>This edition opens with its purpose and formal content rather than a separate abstract. The complete published text is freely available in the PDF.</p>'
     cite=f'Brooke, E. S. ({item["publication_date"][:4]}). {item["title"]} (Version {item["version"]}). Zenodo. https://doi.org/{item["version_doi"]}'
     body=f'''<div class="wrap paper"><div class="breadcrumb"><a href="/reading-room.html">Reading Room</a><span aria-hidden="true">/</span>{e(number(item))}</div>
-<header class="paper-heading"><p class="eyebrow">{e(number(item))} · {e(kind(item))}</p><h1>{e(title(item))}</h1><p class="byline"><a href="https://orcid.org/0009-0001-2261-4682">Ethan Brooke (E. S. Brooke)</a></p><p class="muted">Version {e(item['version'])} · Published <time datetime="{item['publication_date']}">{item['publication_date']}</time> · Open access</p><div class="actions"><a class="button primary" href="{pdf_url(item)}">Read the PDF <span class="button-note">{item['pdf']['size']/1000000:.2f} MB</span></a><a class="button" href="https://doi.org/{item['version_doi']}">Published record ↗</a></div></header>
+<header class="paper-heading"><p class="eyebrow">{e(number(item))} · {e(kind(item))}</p><h1>{e(title(item))}</h1><p class="byline"><a href="https://orcid.org/0009-0001-2261-4682">Ethan Brooke (E. S. Brooke)</a></p><p class="muted">Version {e(item['version'])} · Published <time datetime="{item['publication_date']}">{item['publication_date']}</time> · Open access</p><div class="actions"><a class="button primary" href="{pdf_url(item)}">Read the PDF <span class="button-note">{item['pdf']['size']/1000000:.2f} MB</span></a><a class="button" href="https://doi.org/{item['version_doi']}">Published record ↗</a>{walkthrough_link(item, True)}</div></header>
 <div class="paper-grid"><article class="reading-copy">{abstract}<section class="citation"><h2>Cite this edition</h2><p>{e(cite)}</p><a href="citation.bib" download>Download BibTeX</a></section>{'<section><h2>Companion works</h2><ul class="related">'+related_html+'</ul></section>' if related else ''}</article>
 <aside aria-label="Publication details"><h2>Publication details</h2><dl><dt>Version</dt><dd>{e(item['version'])}</dd><dt>Published</dt><dd>{item['publication_date']}</dd><dt>Edition DOI</dt><dd><a href="https://doi.org/{item['version_doi']}">{item['version_doi']}</a></dd><dt>All versions</dt><dd><a href="https://doi.org/{item['concept_doi']}">{item['concept_doi']}</a></dd><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd><dt>Repository</dt><dd>Zenodo</dd></dl><p class="small">This page hosts the latest published edition listed in the December 5, 2026 corpus catalog. The all-versions DOI provides the publication history.</p><a href="/reading-room.html">← All 73 publications</a></aside></div></div>'''
     path=ROOT/'papers'/item['slug']; path.mkdir(parents=True,exist_ok=True)
@@ -73,7 +80,7 @@ def bib(item):
 '''
 
 def card(item):
-    return f'<article class="catalog-entry" data-family="{item["family"]}" data-search="{e(item["title"]+" "+item["concept_doi"]+" "+item["version_doi"]+" "+item["version"],quote=True)}" id="{item["slug"]}"><div class="entry-number">{e(number(item))}<span>{e(kind(item))}</span></div><div><h3><a href="{href(item)}">{e(title(item))}</a></h3><p class="entry-meta">Version {e(item["version"])} · <time datetime="{item["publication_date"]}">{item["publication_date"]}</time></p><div class="entry-links"><a href="{href(item)}">Publication page →</a><a href="{pdf_url(item)}">PDF</a><a href="https://doi.org/{item["version_doi"]}">Zenodo ↗</a></div></div></article>'
+    return f'<article class="catalog-entry" data-family="{item["family"]}" data-search="{e(item["title"]+" "+item["concept_doi"]+" "+item["version_doi"]+" "+item["version"],quote=True)}" id="{item["slug"]}"><div class="entry-number">{e(number(item))}<span>{e(kind(item))}</span></div><div><h3><a href="{href(item)}">{e(title(item))}</a></h3><p class="entry-meta">Version {e(item["version"])} · <time datetime="{item["publication_date"]}">{item["publication_date"]}</time></p><div class="entry-links"><a href="{href(item)}">Publication page →</a><a href="{pdf_url(item)}">PDF</a><a href="https://doi.org/{item["version_doi"]}">Zenodo ↗</a>{walkthrough_link(item)}</div></div></article>'
 
 def build_reading_room():
     entries=[]
@@ -82,7 +89,7 @@ def build_reading_room():
     body='''<header class="hero"><div class="wrap"><p class="eyebrow">The Admissibility Physics Reading Room</p><h1>The whole corpus.<br><span class="cyan">A place for every paper.</span></h1><p class="lede">Read the published papers, follow their technical supplements, and cite the exact edition. Every publication is freely available here and on Zenodo.</p><div class="stats"><span><strong>73</strong> publications</span><span><strong>43</strong> main works</span><span><strong>29</strong> supplements</span><span><strong>1</strong> application note</span></div><p class="small">Published editions checked December 5, 2026.</p></div></header>
 <div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
 <section id="guide" class="catalog"><div id="extensions"></div><div class="catalog-heading"><h2>All publications</h2><div class="downloads"><a href="/corpus.bib">BibTeX</a><a href="/corpus.json">JSON</a></div></div><form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a publication</label><input id="search" type="search" placeholder="Title, paper number, version, or DOI" autocomplete="off"></div><div><label for="kind">Publication type</label><select id="kind"><option value="all">All publications</option><option value="main">Main papers</option><option value="supp">Technical supplements</option><option value="note">Application note</option></select></div></form><p id="result-count" class="small" role="status" aria-live="polite">Showing all 73 publications</p><div class="jump-links" aria-label="Jump to paper range"><a href="#range-0">0–10</a><a href="#range-1">11–28</a><a href="#range-2">29–39</a><a href="#range-3">40–48</a></div>'''+''.join(entries)+'''<p id="empty" hidden>No publications match. Try a shorter title or another publication type.</p></section></div>'''
-    schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':DATE,'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
+    schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':PAGE_UPDATES.get(BASE+'/reading-room.html',DATE),'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
     (ROOT/'reading-room.html').write_text(page('Reading Room | All 73 Admissibility Physics Publications','The complete published APF corpus by Ethan Brooke: 43 main works, 29 technical supplements, and one application note. Read PDFs, abstracts, and citations.',BASE+'/reading-room.html',body,schema,script='<script src="/assets/reading-room.js" defer></script>'),encoding='utf-8')
 
 def build_home():
@@ -135,7 +142,7 @@ ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 root=ET.Element(ns+'urlset')
 for location in [BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html']+[url(x) for x in ITEMS]:
-    node=ET.SubElement(root,ns+'url'); ET.SubElement(node,ns+'loc').text=location; ET.SubElement(node,ns+'lastmod').text=DATE
+    node=ET.SubElement(root,ns+'url'); ET.SubElement(node,ns+'loc').text=location; ET.SubElement(node,ns+'lastmod').text=PAGE_UPDATES.get(location,DATE)
 ET.ElementTree(root).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
 print(f'Built {len(ITEMS)} publication pages, Reading Room, homepage, citations, and sitemap.')
