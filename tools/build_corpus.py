@@ -8,7 +8,7 @@ BASE = 'https://admissibilityphysics.com'
 DATA = json.loads((ROOT / 'corpus.json').read_text(encoding='utf-8'))
 ITEMS = DATA['publications']
 DATE = DATA['updated']
-WALKTHROUGH_URL = 'https://ethan-brooke.github.io/APF-Paper-0-What-Physics-Permits/walkthroughs/finite-capacity/'
+WALKTHROUGH_URL = 'https://ethan-brooke.github.io/APF-Paper-0-What-Physics-Permits/walkthroughs/'
 PAGE_UPDATES = {BASE+'/':'2026-12-06', BASE+'/reading-room.html':'2026-12-06', BASE+'/papers/paper-0/':'2026-12-06'}
 CSS_VERSION = hashlib.sha256((ROOT / 'assets/corpus.css').read_bytes()).hexdigest()[:12]
 PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternateName':'E. S. Brooke','identifier':'https://orcid.org/0009-0001-2261-4682','sameAs':['https://orcid.org/0009-0001-2261-4682','https://openalex.org/A5134431994','https://www.semanticscholar.org/author/Ethan-Brooke/91664375','https://scholar.google.com/citations?user=nghp6kAAAAAJ']}
@@ -50,7 +50,7 @@ def paper_schema(item):
 def walkthrough_link(item, button=False):
     if item['slug'] != 'paper-0': return ''
     css = ' class="button"' if button else ''
-    return f'<a{css} href="{WALKTHROUGH_URL}">Visual walkthrough →</a>'
+    return f'<a{css} href="{WALKTHROUGH_URL}">Visual guide · 8 chapters →</a>'
 
 def write_paper(item):
     extra=''.join([meta('citation_title',item['title']),meta('citation_author','Brooke, Ethan'),meta('citation_publication_date',item['publication_date'].replace('-','/')),meta('citation_doi',item['version_doi']),meta('citation_pdf_url',pdf_url(item)),meta('citation_abstract_html_url',url(item)),meta('citation_language','en'),meta('DC.identifier','doi:'+item['version_doi'])])
