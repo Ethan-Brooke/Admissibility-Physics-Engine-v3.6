@@ -44,6 +44,7 @@ The count changes as the work proceeds. The Calls board has the current count an
 - [K4: two systems together](https://admissibilityphysics.com/quantum-chain/k4.html)
 - [The far end: effects, states and the trace rule](https://admissibilityphysics.com/quantum-chain/far-end.html)
 - [The calls: what the chain stands on](https://admissibilityphysics.com/quantum-chain/calls.html)
+- [Figures: from the mark to the complex unit](https://admissibilityphysics.com/quantum-chain/figures.html): eight figures on how the chain unfolds from Spencer-Brown's mark, each step with its status.
 
 ## Pages
 

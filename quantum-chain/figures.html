@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures: From the Mark to the Complex Unit | The Quantum Chain</title>
+<!-- quantum-seo:start -->
+<meta name="description" content="Eight figures on how the Quantum Chain unfolds from Spencer-Brown&#x27;s mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.">
+<meta name="author" content="Ethan Brooke">
+<link rel="canonical" href="https://admissibilityphysics.com/quantum-chain/figures.html">
+<link rel="alternate" type="application/json" href="https://admissibilityphysics.com/quantum-chain/metadata.json" title="The Quantum Chain metadata">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Figures: From the Mark to the Complex Unit | The Quantum Chain">
+<meta property="og:description" content="Eight figures on how the Quantum Chain unfolds from Spencer-Brown&#x27;s mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.">
+<meta property="og:url" content="https://admissibilityphysics.com/quantum-chain/figures.html">
+<meta property="og:site_name" content="Admissibility Physics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Figures: From the Mark to the Complex Unit | The Quantum Chain">
+<meta name="twitter:description" content="Eight figures on how the Quantum Chain unfolds from Spencer-Brown&#x27;s mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://admissibilityphysics.com/quantum-chain/figures.html","url":"https://admissibilityphysics.com/quantum-chain/figures.html","name":"Figures: from the mark to the complex unit","description":"Eight figures on how the Quantum Chain unfolds from Spencer-Brown's mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.","isPartOf":{"@type":"WebSite","name":"Admissibility Physics","url":"https://admissibilityphysics.com/"},"author":{"@type":"Person","name":"Ethan Brooke"},"inLanguage":"en"}</script>
+<!-- quantum-seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=STIX+Two+Text:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b1420;color:#e6edf6;font-family:'Hanken Grotesk',system-ui,sans-serif}
+a{color:#8fd3ff}a:hover{color:#ffffff}
+.fp{box-sizing:border-box;width:min(100%,1346px);margin:0 auto;padding:48px 32px 24px}
+.fp-kick{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9b6c6}
+.fp-kick a{color:#a9b6c6;text-decoration:none}.fp-kick a:hover{color:#e6edf6}
+.fp h1{margin:0 0 16px;font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;color:#8fd3ff}
+.fp h1 span{display:inline-block;border-top:2px solid #8fd3ff;border-right:2px solid #8fd3ff;padding:14px 24px 4px 0}
+.fp-lede{margin:0;max-width:78ch;font-size:17px;line-height:1.6}
+.fp-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 24px;margin:28px 0 0;padding:0;list-style:none;font-size:15px}
+.fp-toc a{display:block;padding:8px 0;border-top:1px solid #22324a;color:#e6edf6;text-decoration:none}
+.fp-toc a:hover,.fp-toc a:focus-visible{color:#8fd3ff}.fp-toc b{color:#8fd3ff;font-weight:600;margin-right:8px}
+.fig{margin:56px 0 0}
+.fig-cap{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:end;margin:0 0 16px}
+.fig-n{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fd3ff}
+.fig-cap h2{margin:0;font-weight:400;font-size:26px;line-height:1.2}
+.fig-cap p{grid-column:1;margin:4px 0 0;max-width:80ch;font-size:15px;line-height:1.6;color:#a9b6c6}
+.fig-toggle{grid-column:2;grid-row:2/4;align-self:end;font:600 13px/1 'Hanken Grotesk',system-ui,sans-serif;color:#0b1420;background:#8fd3ff;border:0;border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer}
+.fig-toggle:hover,.fig-toggle:focus-visible{background:#ffffff}
+.fig-wrap{max-width:1280px;overflow-x:auto;border:1px solid #22324a;border-radius:12px;background:#0b1420}
+.fig-scale{transform-origin:0 0}
+.fp-foot{box-sizing:border-box;width:min(100%,1344px);margin:56px auto 0;padding:24px 32px 48px;border-top:1px solid #22324a;font-size:13px;line-height:1.6;color:#a9b6c6}
+@media(max-width:760px){.fp{padding:32px 16px 16px}.fp-foot{padding:20px 16px 40px}.fig-cap{grid-template-columns:1fr}.fig-toggle{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.held{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #22324a;border-radius:10px}
+.held th,.held td{padding:10px 4px;border-bottom:1px solid #22324a}
+.held tbody tr:last-child th,.held tbody tr:last-child td{border-bottom:0}
+.pairs{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #22324a;border-radius:10px}
+.pairs th,.pairs td{height:44px;padding:0 4px;border-bottom:1px solid #16263a}
+.pairs tbody tr:last-child th,.pairs tbody tr:last-child td{border-bottom:0}
+</style>
+<style>.qc-site-header{background:#0f1c2d;border-bottom:1px solid #22324a;font:16px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#a9b6c6;position:relative;z-index:5}.qc-nav{box-sizing:border-box;width:min(100%,1120px);margin:auto;padding:0 28px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.qc-brand{display:flex;align-items:center;gap:11px;font-family:ui-monospace,"Cascadia Code","Segoe UI Mono",Consolas,Menlo,monospace;font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;white-space:nowrap;color:#e6edf6}.qc-cyan{color:#8fd3ff}.qc-nav-links{display:flex;gap:26px;align-items:center;font-size:14px}.qc-nav-links a{color:#a9b6c6;text-decoration:none}.qc-nav-links a:hover,.qc-nav-links a:focus-visible{color:#e6edf6;text-decoration:underline;text-underline-offset:4px}.qc-nav-links a[aria-current]{color:#8fd3ff;font-weight:600}.qc-skip{position:absolute;left:16px;top:-90px;background:#8fd3ff;color:#0b1420;padding:12px;z-index:100}.qc-skip:focus{top:12px}@media(max-width:760px){.qc-nav{padding:16px 20px 14px;flex-wrap:wrap;gap:12px}.qc-nav-links{gap:8px 20px;flex-wrap:wrap}.qc-nav-links a{white-space:nowrap}}.qc-nav-links a.qc-figs{color:#0b1420;background:#8fd3ff;border-radius:999px;padding:3px 13px;font-weight:600;text-decoration:none}.qc-nav-links a.qc-figs:hover,.qc-nav-links a.qc-figs:focus-visible{color:#0b1420;background:#ffffff;text-decoration:none}.qc-nav-links a.qc-figs[aria-current]{color:#0b1420;box-shadow:0 0 0 2px #0f1c2d,0 0 0 3px #8fd3ff}</style>
+</head>
+<body>
+<a class="qc-skip" href="#qc-main">Skip to content</a><header class="qc-site-header"><nav class="qc-nav" aria-label="Main navigation"><a class="qc-brand" href="/"><img src="/assets/esb-symbol-light.svg" width="56" height="56" alt="" style="display:block"><span>Admissibility<span class="qc-cyan"> Physics</span></span></a><div class="qc-nav-links"><a href="/start-here.html">Start here</a><a href="/topics.html">Topics</a><a href="/reading-room.html">Reading Room</a><a href="/quantum-chain/">The Quantum Chain</a><a class="qc-figs" href="/quantum-chain/figures.html" aria-current="page">Figures</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke/APF-Engine">Code ↗</a></div></nav></header>
+<main id="qc-main" class="fp">
+<p class="fp-kick"><a href="index.html">The Quantum Chain</a> · Figures</p>
+<h1><span>From the mark to the complex unit</span></h1>
+<p class="fp-lede">How the math unfolds from Spencer-Brown's primitives. The calculus restricts nothing; a ring of marks that re-enters does. Of its 512 markings four hold, one pair of its marks is forced as their reading, and the knock turns them a quarter at a time. That quarter turn is the <i style="font-family:'STIX Two Text',Georgia,serif">i</i> the chain carries toward a complex algebra. Each step is marked with its status at BASIS 54.</p>
+<ol class="fp-toc">
+<li><a href="#fig-0"><b>0</b>The process at a glance</a></li>
+<li><a href="#fig-1"><b>1</b>The calculus, and the mark that re-enters</a></li>
+<li><a href="#fig-2"><b>2</b>Spencer-Brown&#x27;s ring of eight marks</a></li>
+<li><a href="#fig-3"><b>3</b>The restriction: 512 markings, four hold</a></li>
+<li><a href="#fig-4"><b>4</b>Which pair of marks tells the four apart (row 881)</a></li>
+<li><a href="#fig-5"><b>5</b>The knock is a quarter turn</a></li>
+<li><a href="#fig-6"><b>6</b>From rings to the complex unit</a></li>
+<li><a href="#fig-7"><b>7</b>What it stands on, and what is not yet done</a></li>
+</ol>
+<figure id="fig-0" class="fig" aria-labelledby="fig-0-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 0</span><h2 id="fig-0-t">The process at a glance</h2><p>Eight steps from Spencer-Brown&#x27;s mark to a complex algebra, each marked with its status. The restriction enters at the fourth: of 512 markings of the ring, four hold.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="1080">
+<div style="width: 1280px; height: 1080px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">The Quantum Chain · Figure 0</div>
+<p style="margin: 0; font-weight: 400; font-size: 40px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">How the math unfolds from the mark</span></p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a9b6c6; flex-shrink: 0">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #8fb8ff"></span>Proved, on the author's rulings</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #f2c94c"></span>Rulings and inputs taken as given</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #ff8a80"></span>Not yet done</span>
+</div>
+</div>
+<p style="margin: 0; max-width: 1080px; font-size: 18px; line-height: 1.55; color: #a9b6c6">Spencer-Brown's calculus restricts nothing: every expression comes out marked or unmarked. The restriction arrives with a ring of marks that re-enters. Of its 512 markings only four hold, one pair of its marks is forced as their reading, and the knock turns them round a quarter at a time. That quarter turn is the <i style="font-family: 'STIX Two Text', Georgia, serif; color: #e6edf6">i</i> the chain carries up to a complex algebra.</p>
+
+<div style="display: flex; align-items: stretch; gap: 10px">
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 1</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #8fd3ff"></span>The calculus</span></div>
+<div style="font-size: 20px; font-weight: 600">The mark</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 8px; height: 28px"><span style="display: inline-block; width: 16px; height: 12px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span><span style="display: inline-block; width: 16px; height: 12px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span><span>=</span><span style="display: inline-block; width: 16px; height: 12px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">A distinction drawn. Calling and crossing reduce every expression to marked or unmarked: Boolean and complete. Nothing is restricted.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 2</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">Re-entry</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 8px; height: 28px"><i>f</i><span>=</span><span style="display: inline-block; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff; padding: 2px 6px 0 3px; line-height: 1"><i>f</i></span></div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">No value satisfies it. Taken as a step it alternates, marked, unmarked, marked: the wave without end.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 3</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">A ring of eight</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 8px; height: 28px"><i>m<sub style="font-size: 12px">k</sub></i><span>←</span><span style="display: inline-block; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff; padding: 2px 6px 0 3px; line-height: 1"><i>x y</i></span></div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">Spencer-Brown's modulator: eight marks, each one cross over the two it is given, fed by a side <i>a</i>.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #10263a; border: 1.5px solid #8fd3ff; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 4</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">Holding</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; height: 28px">512 → 4</div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">A marking holds when every gate agrees with what it is given. Of 2 × 2⁸ markings, exactly four do.</div>
+<div style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8fd3ff; font-weight: 600">The restriction enters here</div>
+</div>
+</div>
+
+<div style="display: flex; align-items: stretch; gap: 10px">
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 5</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">The reading</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; height: 28px">marks 3 and 7</div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">A pair of marks tells the four apart only if it takes one of marks 2, 3 and one of 6, 7: forced up to crossing (row 881).</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #f2c94c"></span>Reading a ring this way: call 8</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 6</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">The knock</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; height: 28px">(<i>u</i>, <i>v</i>) ↦ (−<i>v</i>, <i>u</i>)</div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">Cross the side; four steps settle the ring, never three. The held states turn a quarter: <i>u</i> + <i>iv</i> ↦ <i>i</i>(<i>u</i> + <i>iv</i>).</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 7</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8fb8ff"></span>On rulings</span></div>
+<div style="font-size: 20px; font-weight: 600">Rings summed</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; height: 28px"><i>N</i>(<i>F</i>) = Σ (<i>u</i> + <i>iv</i>)</div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">One Gaussian number per ring; a family's number is its members' sum. Knocking every ring at once is the common knock <i>J</i>.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Step 8</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 20px; font-weight: 600">A complex algebra</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px; color: #8fd3ff; height: 28px"><i>J</i> central, <i>J</i>² = −1</div>
+<div style="font-size: 15px; line-height: 1.5; color: #a9b6c6">Where no count sees it, <i>J</i> commutes with every effect. A central <i>J</i> with <i>J</i>² = −1 makes the algebra complex.</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8fb8ff"></span>K3 at one site: on rulings</div>
+</div>
+</div>
+
+<div style="box-sizing: border-box; padding: 16px 20px; border: 1px dashed #ff8a80; border-radius: 10px; display: flex; gap: 14px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #ff8a80; padding-top: 3px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #ff8a80"></span>Not yet</span>
+<span style="font-size: 15px; line-height: 1.5; color: #a9b6c6">K3 for several sites or an arbitrary fragment, K4 and K5, and the trace rule. The chain is proved in a supplied world on the author's rulings, on 12 inputs and the calculus; nothing here is derived from the six inputs.</span>
+</div>
+
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; color: #a9b6c6">
+<div>The Quantum Chain V1.3 · BASIS 54 · 1,863 Lean modules, no sorry, standard axioms only · DOI 10.5281/zenodo.25113821</div>
+<div>No claim that the transfer is forced, that the carrier gap is closed or narrowed, or that Born is derived. No claim that K1 to K5, or any of their clauses, is discharged.</div>
+</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-1" class="fig" aria-labelledby="fig-1-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 1</span><h2 id="fig-1-t">The calculus, and the mark that re-enters</h2><p>Calling and crossing reduce every expression to marked or unmarked, so the calculus alone restricts nothing. The mark that re-enters has no static value and alternates step by step.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 1 · Laws of Form, chapters 2 to 11</div>
+<p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">The calculus restricts nothing; re-entry will not settle</span></p>
+</div>
+
+<div style="display: flex; gap: 24px; align-items: stretch; flex: 1 1 auto; min-height: 0">
+<div style="flex: 1.15 1 0; min-width: 0; box-sizing: border-box; padding: 24px 28px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 12px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">The two initials</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #8fd3ff"></span>The calculus · shown, not counted</span></div>
+<div style="display: flex; align-items: center; gap: 24px">
+<div style="width: 220px; flex-shrink: 0; font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 10px; height: 36px"><span style="display: inline-block; width: 26px; height: 18px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="display: inline-block; width: 26px; height: 18px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="padding: 0 6px">=</span><span style="display: inline-block; width: 26px; height: 18px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span></div>
+<div style="font-size: 16px; line-height: 1.45"><b style="font-weight: 600">Calling.</b> <span style="color: #a9b6c6">To call twice is to call once.</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 24px">
+<div style="width: 220px; flex-shrink: 0; font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 10px; height: 36px"><span style="display: inline-block; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff; padding: 7px 7px 0 2px"><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span></span><span style="padding: 0 6px">=</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; color: #a9b6c6; padding-bottom: 4px">(nothing)</span></div>
+<div style="font-size: 16px; line-height: 1.45"><b style="font-weight: 600">Crossing.</b> <span style="color: #a9b6c6">To cross twice is not to cross.</span></div>
+</div>
+<div style="height: 1px; background: #22324a"></div>
+<h4 style="margin: 0; font-size: 16px; font-weight: 600; color: #a9b6c6; letter-spacing: 0.04em">EVERY EXPRESSION REDUCES</h4>
+<div style="display: flex; align-items: flex-end; gap: 14px; font-size: 14px; color: #a9b6c6">
+<span style="display: inline-block; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff; padding: 7px 7px 0 2px"><span style="display: inline-flex; gap: 6px"><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span></span></span>
+<span style="padding-bottom: 2px">→ calling →</span>
+<span style="display: inline-block; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff; padding: 7px 7px 0 2px"><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span></span>
+<span style="padding-bottom: 2px">→ crossing →</span>
+<span style="padding-bottom: 2px; color: #e6edf6">(nothing)</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Any arrangement of marks comes down to one of two values, marked or unmarked. The algebra built on this is complete, and read as logic it is the two-valued Boolean algebra. Every relation between values is allowed: <span style="color: #e6edf6">the calculus on its own restricts nothing.</span></p>
+<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">the_two_initials_are_rules_of_the_archives_arithmetic<br>crossing_twice_is_the_same_as_not_crossing</div>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 24px 28px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 12px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">The mark that re-enters</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 34px; color: #8fd3ff; display: flex; align-items: flex-end; gap: 14px; height: 48px"><i>f</i><span>=</span><span style="display: inline-block; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff; padding: 4px 10px 0 4px; line-height: 1"><i>f</i></span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Marked? Then the cross of <i>f</i> is unmarked. Unmarked? Then it is marked. No value of the arithmetic fits. Taken as a step, <i>f</i>′ = cross of <i>f</i>, it alternates:</p>
+<div style="display: grid; grid-template-columns: 40px repeat(8, minmax(0, 1fr)); row-gap: 8px; align-items: end; font-size: 13px; color: #a9b6c6">
+<span>step</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+<span style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; font-style: italic; color: #e6edf6">f</span>
+<span style="display: block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="color: #3f6587; font-size: 18px">·</span>
+<span style="display: block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="color: #3f6587; font-size: 18px">·</span>
+<span style="display: block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="color: #3f6587; font-size: 18px">·</span>
+<span style="display: block; width: 22px; height: 14px; border-top: 2.5px solid #8fd3ff; border-right: 2.5px solid #8fd3ff"></span><span style="color: #3f6587; font-size: 18px">·</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Knocked over and brought back, it never settles: <span style="color: #e6edf6">the wave without end.</span> Spencer-Brown's ring of eight (figure 2) is built of marks like this, fed back into one another.</p>
+<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">one_half_wave_of_the_modulator</div>
+</div>
+</div>
+
+<div style="font-size: 12px; line-height: 1.5; color: #a9b6c6">The calculus, Laws of Form, is shown and not counted among the inputs. · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-2" class="fig" aria-labelledby="fig-2-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 2</span><h2 id="fig-2-t">Spencer-Brown&#x27;s ring of eight marks</h2><p>Each mark takes the value of one cross over the two it is given. Each half wave of the side a moves the outputs, marks 3 and 7, on by a quarter turn.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="900">
+<div style="position: relative; width: 1280px; height: 900px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif">
+<svg role="img" aria-label="From the side a up to mark 0" width="8" height="179" viewBox="0 0 8 179" preserveAspectRatio="none" style="position: absolute; left: 376px; top: 283px; width: 8px; height: 179px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-2-arrow-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 4 179 L 4 4" marker-end="url(#fig-2-arrow-1)"></path></svg>
+<svg role="img" aria-label="From the side a down to mark 4" width="8" height="179" viewBox="0 0 8 179" preserveAspectRatio="none" style="position: absolute; left: 376px; top: 518px; width: 8px; height: 179px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-2-arrow-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 175" marker-end="url(#fig-2-arrow-2)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 56px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 2 · Laws of Form, chapter 11</div>
+<p style="position: absolute; left: 64px; top: 80px; margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">Spencer-Brown's ring of eight marks</span></p>
+<div style="position: absolute; left: 64px; top: 150px; width: 640px; font-size: 16px; line-height: 1.5; color: #a9b6c6">Each mark takes the value of one cross over the two it is given. The side <i>a</i> feeds marks 0 and 4; marks 3 and 7 are the outputs.</div>
+
+<div style="position: absolute; left: 312px; top: 218px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>0</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>a m</i><sub>7</sub></span></span></div>
+<div style="position: absolute; left: 482px; top: 288px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>1</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>0</sub> <i>m</i><sub>2</sub></span></span></div>
+<div style="position: absolute; left: 552px; top: 458px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>2</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>0</sub> <i>m</i><sub>3</sub></span></span></div>
+<div style="position: absolute; left: 482px; top: 628px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #10263a; border: 2px solid #8fd3ff; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>3</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>2</sub> <i>m</i><sub>4</sub></span></span></div>
+<div style="position: absolute; left: 312px; top: 698px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>4</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>a m</i><sub>6</sub></span></span></div>
+<div style="position: absolute; left: 142px; top: 628px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>5</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>4</sub> <i>m</i><sub>3</sub></span></span></div>
+<div style="position: absolute; left: 72px; top: 458px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>6</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>1</sub> <i>m</i><sub>7</sub></span></span></div>
+<div style="position: absolute; left: 142px; top: 288px; width: 136px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #10263a; border: 2px solid #8fd3ff; border-radius: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 18px"><span><i>m</i><sub>7</sub> ← <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub>6</sub> <i>m</i><sub>5</sub></span></span></div>
+<div style="position: absolute; left: 320px; top: 462px; width: 120px; height: 56px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #8fd3ff; color: #0b1420; border-radius: 28px; font-size: 15px; font-weight: 600"><span>side <i style="font-family: 'STIX Two Text', Georgia, serif; font-size: 19px">a</i></span></div>
+<div style="position: absolute; left: 518px; top: 700px; width: 64px; text-align: center; font-size: 13px; line-height: 16px; color: #8fd3ff">output</div>
+<div style="position: absolute; left: 178px; top: 264px; width: 64px; text-align: center; font-size: 13px; line-height: 16px; color: #8fd3ff">output</div>
+
+<div style="position: absolute; left: 760px; top: 218px; width: 456px; box-sizing: border-box; padding: 24px 28px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">What it does</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Cross the side <i>a</i> and hold it for four steps or more. Each such half wave moves the two outputs on by one place:</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 20px">
+<div style="display: flex; align-items: flex-end; gap: 10px"><span style="width: 110px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">One half wave</span><span><i>m</i>′<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span><span style="padding-left: 14px"><i>m</i>′<sub style="font-size: 12px">7</sub> = <i>m</i><sub style="font-size: 12px">3</sub></span></div>
+<div style="display: flex; align-items: flex-end; gap: 10px"><span style="width: 110px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Two</span><span><i>m</i>″<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">3</sub></span></span><span style="padding-left: 14px"><i>m</i>″<sub style="font-size: 12px">7</sub> = <span style="display: inline-block; border-top: 1.5px solid #8fd3ff; border-right: 1.5px solid #8fd3ff; padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span></div>
+<div style="display: flex; align-items: flex-end; gap: 10px"><span style="width: 110px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Four</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; color: #e6edf6; padding-bottom: 2px">both back: crossing twice is not crossing</span></div>
+</div>
+<div style="height: 1px; background: #22324a"></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Read a marked output as +1 and an unmarked one as −1, with <i>u</i> from mark 3 and <i>v</i> from mark 7. A half wave is then</p>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: #8fd3ff; text-align: center">(<i>u</i>, <i>v</i>) ↦ (−<i>v</i>, <i>u</i>)</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">a quarter turn. In Boolean terms each gate is NOR, "not either".</p>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_eight_marks_of_the_modulator<br>each_gate_of_two_is_one_mark_over_what_it_is_given<br>Spencer_Browns_modulator_steps_its_two_outputs_by_the_quarter_turn</div>
+</div>
+
+<div style="position: absolute; left: 64px; top: 812px; width: 1152px; font-size: 12px; line-height: 1.5; color: #a9b6c6">The circuit is Spencer-Brown's, typed in Lean as he gives it. · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-3" class="fig" aria-labelledby="fig-3-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 3</span><h2 id="fig-3-t">The restriction: 512 markings, four hold</h2><p>A marking holds when every mark already equals one cross over what it is given. Exactly four of the 512 do; in each, mark 2 is the cross of mark 3 and mark 6 the cross of mark 7.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="900">
+<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 3 · Where relations are first restricted</div>
+<p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">512 markings of the ring; four hold</span></p>
+</div>
+
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<div style="width: 520px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>Every marking of side and ring</span><span>2 × 2⁸ = 512</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #a9b6c6">Side <i>a</i> unmarked: 256 markings of the ring</div>
+<div role="img" aria-label="256 markings with the side unmarked; two are lit: held states B and D" style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 4px; width: 508px">
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #8fd3ff; box-shadow: 0 0 0 3px rgba(143, 211, 255, 0.25)"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #8fd3ff; box-shadow: 0 0 0 3px rgba(143, 211, 255, 0.25)"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #a9b6c6">Side <i>a</i> marked: 256 more</div>
+<div role="img" aria-label="256 markings with the side marked; two are lit: held states A and C" style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 4px; width: 508px">
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #8fd3ff; box-shadow: 0 0 0 3px rgba(143, 211, 255, 0.25)"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #8fd3ff; box-shadow: 0 0 0 3px rgba(143, 211, 255, 0.25)"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+<span style="display: block; height: 12px; border-radius: 3px; background: #1a2b40"></span>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">A marking <span style="color: #e6edf6">holds</span> when each of the eight marks already equals one cross over the two it is given. Exactly four of the 512 do, two with the side marked and two without. In every other marking some mark disagrees with its gate.</p>
+<div style="box-sizing: border-box; padding: 14px 16px; border: 1.5px solid #8fd3ff; border-radius: 10px; background: #10263a; font-size: 16px; line-height: 1.5">The calculus allowed every value. Holding allows four. This is the first place the relations between marks are cut down.</div>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">The four held states</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<table class="held" style="font-size: 15px; text-align: center">
+<thead>
+<tr>
+<th scope="col" style="width: 13%; font-size: 12px; font-weight: 600; color: #a9b6c6; text-align: left; padding-left: 12px">State</th>
+<th scope="col" style="width: 8%; font-size: 13px; font-weight: 400; color: #a9b6c6; font-family: 'STIX Two Text', Georgia, serif"><i>a</i></th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6">0</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6">1</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6; background: #0f1c2d">2</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 600; color: #8fd3ff; background: #10263a">3</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6">4</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6">5</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 400; color: #a9b6c6; background: #0f1c2d">6</th>
+<th scope="col" style="width: 7%; font-size: 13px; font-weight: 600; color: #8fd3ff; background: #10263a">7</th>
+<th scope="col" style="width: 23%; font-size: 12px; font-weight: 600; color: #a9b6c6">(<i>u</i>, <i>v</i>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; padding-left: 12px; font-weight: 600">A</th>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587; background: #0f1c2d">·</td>
+<td style="background: #10263a"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587; background: #0f1c2d">·</td>
+<td style="background: #10263a"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="font-family: 'STIX Two Text', Georgia, serif">(+1, +1)</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding-left: 12px; font-weight: 600">B</th>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587">·</td>
+<td style="background: #0f1c2d"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587; background: #10263a">·</td>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587; background: #0f1c2d">·</td>
+<td style="background: #10263a"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="font-family: 'STIX Two Text', Georgia, serif">(−1, +1)</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding-left: 12px; font-weight: 600">C</th>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587">·</td>
+<td style="background: #0f1c2d"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587; background: #10263a">·</td>
+<td style="color: #3f6587">·</td>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="background: #0f1c2d"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587; background: #10263a">·</td>
+<td style="font-family: 'STIX Two Text', Georgia, serif">(−1, −1)</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding-left: 12px; font-weight: 600">D</th>
+<td style="color: #3f6587">·</td>
+<td><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587; background: #0f1c2d">·</td>
+<td style="background: #10263a"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587">·</td>
+<td style="color: #3f6587">·</td>
+<td style="background: #0f1c2d"><span style="display: inline-block; width: 16px; height: 11px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span></td>
+<td style="color: #3f6587; background: #10263a">·</td>
+<td style="font-family: 'STIX Two Text', Georgia, serif">(+1, −1)</td>
+</tr>
+</tbody>
+</table>
+<div style="display: flex; gap: 18px; font-size: 13px; color: #a9b6c6"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; width: 14px; height: 10px; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff"></span>marked</span><span>·  unmarked</span><span><i>u</i>, <i>v</i>: marks 3 and 7, marked +1, unmarked −1</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">In every held state mark 2 is the cross of mark 3, and mark 6 the cross of mark 7. The side alone does not fix the state: each side has two, and the ring keeps which one.</p>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">four_held_states_are_four · row 881</div>
+</div>
+</div>
+
+<div style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #a9b6c6">States A to D are named here in the order the knock visits them (figure 5). · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-4" class="fig" aria-labelledby="fig-4-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 4</span><h2 id="fig-4-t">Which pair of marks tells the four apart (row 881)</h2><p>Of the 28 pairs of marks, four tell the held states apart: one of marks 2 and 3 with one of marks 6 and 7. The reading by marks 3 and 7 is forced up to crossing.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 4 · Row 881</div>
+<p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">Which pair of marks tells the four apart</span></p>
+</div>
+
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<div style="width: 540px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6">Does this pair of marks show all four held states differently?</div>
+<table class="pairs" style="font-size: 15px; text-align: center">
+<thead>
+<tr>
+<th scope="col" style="width: 12%; font-size: 12px; font-weight: 600; color: #a9b6c6">mark</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">0</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">1</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">2</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 600; color: #8fd3ff">3</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">4</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">5</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 400; color: #a9b6c6">6</th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 600; color: #8fd3ff">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">0</th>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">1</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">2</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 600; color: #8fd3ff">3</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">4</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">5</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 400; color: #a9b6c6">6</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+<td style="color: #3f6587;">·</td>
+</tr>
+<tr>
+<th scope="row" style="font-size: 14px; font-weight: 600; color: #8fd3ff">7</th>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="background: #10263a;"><span style="display: inline-block; padding: 3px 9px; border-radius: 5px; background: #8fd3ff; color: #0b1420; font-size: 12px; font-weight: 700">yes</span></td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #3f6587;">·</td>
+<td style="color: #22324a;">—</td>
+</tr>
+</tbody>
+</table>
+<div style="font-size: 13px; color: #a9b6c6">28 pairs; 4 say yes, each shown twice. Shaded: marks 2 or 3 against marks 6 or 7.</div>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">The reading is forced</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Four states need two marks that show all four combinations. Only four pairs do: one of marks 2 and 3 with one of marks 6 and 7.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">In a held ring mark 2 is always the cross of mark 3, and mark 6 the cross of mark 7. So every pair that works is marks 3 and 7, with one or both crossed, in either order.</p>
+<div style="box-sizing: border-box; padding: 16px 18px; border: 1.5px solid #8fd3ff; border-radius: 10px; background: #10263a; font-size: 16px; line-height: 1.55">A pair of marks tells a held ring's four states apart exactly when it takes one of marks 2 and 3 and one of marks 6 and 7, so its ways are forced up to crossing.</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #a9b6c6">
+<div style="display: flex; gap: 8px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a; flex-shrink: 0"></span><span>The theorem removes call 1 from the count (record 178).</span></div>
+<div style="display: flex; gap: 8px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span>Reading a ring by what tells its held states apart stays an input: call 8.</span></div>
+<div style="display: flex; gap: 8px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #a9b6c6; flex-shrink: 0; box-sizing: border-box"></span><span>Scope: the coordinate marks of a ring of eight, not every possible encoding.</span></div>
+</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">a_pair_of_marks_tells_the_held_states_apart_iff<br>what_tells_a_held_rings_states_apart_is_marks_3_and_7_up_to_crossing</div>
+</div>
+</div>
+
+<div style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #a9b6c6">Row 881, landed at 8d5b1b5: four theorems on Lean's standard axioms. · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-5" class="fig" aria-labelledby="fig-5-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 5</span><h2 id="fig-5-t">The knock is a quarter turn</h2><p>Crossing the side and letting the ring settle takes four steps, never three, and turns the four held states round: read as u + iv, each knock multiplies by i.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
+<div style="position: relative; width: 1280px; height: 800px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif">
+<svg aria-hidden="true" width="140" height="8" viewBox="0 0 140 8" preserveAspectRatio="none" style="position: absolute; left: 330px; top: 466px; width: 140px; height: 8px; overflow: visible; fill: none; stroke: #3f6587; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 140 4"></path></svg>
+<svg aria-hidden="true" width="8" height="228" viewBox="0 0 8 228" preserveAspectRatio="none" style="position: absolute; left: 396px; top: 356px; width: 8px; height: 228px; overflow: visible; fill: none; stroke: #3f6587; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 228"></path></svg>
+<svg role="img" aria-label="From A to B: one knock" width="171" height="8" viewBox="0 0 171 8" preserveAspectRatio="none" style="position: absolute; left: 315px; top: 296px; width: 171px; height: 8px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-5-arrow-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 171 4 L 4 4" marker-end="url(#fig-5-arrow-1)"></path></svg>
+<svg role="img" aria-label="From B to C: one knock" width="8" height="259" viewBox="0 0 8 259" preserveAspectRatio="none" style="position: absolute; left: 226px; top: 340px; width: 8px; height: 259px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-5-arrow-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 255" marker-end="url(#fig-5-arrow-2)"></path></svg>
+<svg role="img" aria-label="From C to D: one knock" width="171" height="8" viewBox="0 0 171 8" preserveAspectRatio="none" style="position: absolute; left: 314px; top: 636px; width: 171px; height: 8px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-5-arrow-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 0 4 L 167 4" marker-end="url(#fig-5-arrow-3)"></path></svg>
+<svg role="img" aria-label="From D back to A: one knock" width="8" height="259" viewBox="0 0 8 259" preserveAspectRatio="none" style="position: absolute; left: 566px; top: 341px; width: 8px; height: 259px; overflow: visible; fill: none; stroke: #8fd3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-5-arrow-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: #8fd3ff; fill: context-stroke"/></marker></defs><path d="M 4 259 L 4 4" marker-end="url(#fig-5-arrow-4)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 56px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 5 · Rows 416 and 417</div>
+<p style="position: absolute; left: 64px; top: 80px; margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">The knock is a quarter turn</span></p>
+<div style="position: absolute; left: 64px; top: 150px; width: 640px; font-size: 16px; line-height: 1.5; color: #a9b6c6">Each arrow is one knock: cross the side, hold it, let the ring settle. The four held states go round in one direction only.</div>
+
+<div style="position: absolute; left: 486px; top: 260px; width: 168px; height: 80px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #a9b6c6"><span><b style="font-size: 18px; color: #e6edf6">A</b> · (+1, +1)<br><i style="font-family: 'STIX Two Text', Georgia, serif; font-size: 17px; color: #8fd3ff">1 + i</i> · side marked</span></div>
+<div style="position: absolute; left: 146px; top: 260px; width: 168px; height: 80px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #a9b6c6"><span><b style="font-size: 18px; color: #e6edf6">B</b> · (−1, +1)<br><i style="font-family: 'STIX Two Text', Georgia, serif; font-size: 17px; color: #8fd3ff">−1 + i</i> · unmarked</span></div>
+<div style="position: absolute; left: 146px; top: 600px; width: 168px; height: 80px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #a9b6c6"><span><b style="font-size: 18px; color: #e6edf6">C</b> · (−1, −1)<br><i style="font-family: 'STIX Two Text', Georgia, serif; font-size: 17px; color: #8fd3ff">−1 − i</i> · side marked</span></div>
+<div style="position: absolute; left: 486px; top: 600px; width: 168px; height: 80px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f1c2d; border: 1px solid #3f6587; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #a9b6c6"><span><b style="font-size: 18px; color: #e6edf6">D</b> · (+1, −1)<br><i style="font-family: 'STIX Two Text', Georgia, serif; font-size: 17px; color: #8fd3ff">1 − i</i> · unmarked</span></div>
+<div style="position: absolute; left: 476px; top: 458px; width: 80px; font-size: 13px; line-height: 16px; color: #a9b6c6"><i style="font-family: 'STIX Two Text', Georgia, serif">u</i> · mark 3</div>
+<div style="position: absolute; left: 412px; top: 360px; width: 64px; font-size: 13px; line-height: 16px; color: #a9b6c6"><i style="font-family: 'STIX Two Text', Georgia, serif">v</i> · mark 7</div>
+<div style="position: absolute; left: 372px; top: 268px; width: 56px; text-align: center; font-size: 13px; line-height: 16px; color: #8fd3ff">knock</div>
+
+<div style="position: absolute; left: 760px; top: 218px; width: 456px; box-sizing: border-box; padding: 24px 28px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Multiplying by i</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">With the side crossed, four steps settle the ring in its next held state, and three never do. The knock is forced by the ring, not chosen.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Write the reading of marks 3 and 7 as one number, <i>u</i> + <i>iv</i>. Each knock does</p>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 23px; color: #8fd3ff; text-align: center"><i>u</i> + <i>iv</i> ↦ −<i>v</i> + <i>iu</i> = <i>i</i>(<i>u</i> + <i>iv</i>)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<div style="padding: 10px 4px; border: 1px solid #22324a; border-radius: 8px"><div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px"><i>i</i></div><div style="font-size: 12px; color: #a9b6c6">one knock</div></div>
+<div style="padding: 10px 4px; border: 1px solid #22324a; border-radius: 8px"><div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px"><i>i</i>² = −1</div><div style="font-size: 12px; color: #a9b6c6">two: both outputs crossed</div></div>
+<div style="padding: 10px 4px; border: 1px solid #22324a; border-radius: 8px"><div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px"><i>i</i>⁴ = 1</div><div style="font-size: 12px; color: #a9b6c6">four: back to the start</div></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">On the ring this square root of minus one comes from the circuit's own motion. The chain carries it forward as the quarter turn (figure 6).</p>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_knock_crosses_the_input_is_held_and_four_or_more_steps_give_its_ring</div>
+</div>
+
+<div style="position: absolute; left: 64px; top: 716px; width: 1152px; font-size: 12px; line-height: 1.5; color: #a9b6c6">The ring gives four turns. The full circle of phases is a later end, from runs of many turns (row 880, on rulings). · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-6" class="fig" aria-labelledby="fig-6-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 6</span><h2 id="fig-6-t">From rings to the complex unit</h2><p>One Gaussian number per ring, a family&#x27;s number as its members&#x27; sum, and a central J with J² = −1 inside the algebra of effects; at one site, on the author&#x27;s rulings, the algebra is complex.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="1040">
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 6 · Board K3</div>
+<p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">From rings to the complex unit</span></p>
+</div>
+<p style="margin: 0; max-width: 1080px; font-size: 17px; line-height: 1.55; color: #a9b6c6">The knock gives each ring the number <i style="font-family: 'STIX Two Text', Georgia, serif; color: #e6edf6">i</i>. The chain builds numbers for places and families from it, then finds a central <i style="font-family: 'STIX Two Text', Georgia, serif; color: #e6edf6">i</i> inside the algebra of effects. At one site, on the author's rulings, that makes the algebra complex.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: #a9b6c6">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #8fb8ff"></span>Proved, on the author's rulings</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #f2c94c"></span>Rulings and inputs taken as given</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #ff8a80"></span>Not yet done</span>
+</div>
+<div style="display: flex; align-items: stretch; gap: 10px">
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>1</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #f2c94c"></span>Reading: call 8</span></div>
+<div style="font-size: 19px; font-weight: 600">A ring's number</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px"><i>u</i> + <i>iv</i></div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">A held ring, read by marks 3 and 7, is one Gaussian number. The knock multiplies it by <i>i</i>.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>2</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 19px; font-weight: 600">Two arms at a place</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px">knock both = common knock</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">Two rings at a place carry a number as two arms. Knocking both at once is the common knock.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>3</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8fb8ff"></span>On rulings</span></div>
+<div style="font-size: 19px; font-weight: 600">The members' sum</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px"><i>N</i>(<i>F</i>) = Σ<sub style="font-size: 12px">k</sub> (<i>u<sub style="font-size: 12px">k</sub></i> + <i>iv<sub style="font-size: 12px">k</sub></i>)</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">A family is its members superposed: one occupant over its rings, its number the sum of theirs.</div>
+<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere">a_familys_number_is_its_members_sum</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>4</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8fb8ff"></span>On rulings</span></div>
+<div style="font-size: 19px; font-weight: 600">One number, one object</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px"><i>N</i>(<i>F</i>) = <i>N</i>(<i>F</i>′) ⟹ <i>F</i> = <i>F</i>′</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">A way and its reverse cancel in every count, so families with one total are one object. Stands on B01, call 7, oriented multiplicity.</div>
+</div>
+</div>
+<div style="display: flex; align-items: stretch; gap: 10px">
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>5</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 19px; font-weight: 600">Where no count sees it</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px"><i>Ja</i> = <i>aJ</i>,  <i>J</i>² = −1</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">If no count can see the common knock, it commutes with every effect and squares to −1: the global phase, found inside the algebra.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>6</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span></div>
+<div style="font-size: 19px; font-weight: 600">The descent</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px">central <i>J</i>, <i>J</i>² = −1</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">For any rings: a central square root of −1 makes a real algebra complex, with exactly one such element. Real matrix algebras and the quaternions have none.</div>
+<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere">the_quarter_turn_descends_to_exactly_one_central_element_that_squares_to_minus_one</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>7</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #8fb8ff"></span>On rulings</span></div>
+<div style="font-size: 19px; font-weight: 600">K3 at one site</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px">exactly one central <i>J</i></div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">The algebra the counts generate at one site has exactly one central <i>J</i> with <i>J</i>² = −1: complex, not real or quaternionic.</div>
+</div>
+<div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: transparent; border: 1px dashed #ff8a80; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span>8</span><span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #ff8a80"></span>Not yet done</span></div>
+<div style="font-size: 19px; font-weight: 600">Beyond one site</div>
+<div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: #8fd3ff; min-height: 26px">several sites · any fragment</div>
+<div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">K3 for the algebra of several sites, or for an arbitrary fragment, is not covered. Nor are K4, K5 or the trace rule.</div>
+</div>
+</div>
+<div style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #a9b6c6">On the author's rulings: proved in Lean on named hypotheses, met in the supplied world on the author's rulings (records 86 to 89, 98 to 118). · The Quantum Chain V1.3 · BASIS 54</div>
+</div>
+</div></div>
+</figure>
+<figure id="fig-7" class="fig" aria-labelledby="fig-7-t">
+<figcaption class="fig-cap"><span class="fig-n">Figure 7</span><h2 id="fig-7-t">What it stands on, and what is not yet done</h2><p>The 12 inputs and the calculus at BASIS 54, by role, and what the chain does not yet reach.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
+<div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="980">
+<div style="width: 1280px; height: 980px; box-sizing: border-box; padding: 56px 64px; background: #0b1420; color: #e6edf6; font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fd3ff">Figure 7 · BASIS 54</div>
+<p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">What it stands on, and what is not yet done</span></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: #a9b6c6">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #c9a6ff"></span>A sentence of FOUNDATION_INPUTS</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #f2c94c"></span>The author's calls, readings and records</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #ff8a80"></span>Open, or not yet done</span>
+</div>
+<div style="display: flex; gap: 28px; align-items: flex-start">
+<div style="flex: 1.6 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h3 style="margin: 0; font-size: 20px; font-weight: 600">12 inputs and the calculus</h3><span style="font-size: 13px; color: #a9b6c6">4 sentences of the inputs file · 8 calls · 1 open</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start">
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">Objects and records</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c9a6ff; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">B01</b> · an object is its continuation profile</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Call 7</b> · objects no record tells apart are one</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">The occupant</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Call 8</b> · a context is held rings, read as the number of its ways (call 28 under it; call 1 left by theorem, row 881)</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Record 107</b> · a place is the family of contexts at a point</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c9a6ff; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Kept record</b> · a kept record is a mark that stays drawn</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">Sum and circle</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c9a6ff; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Oriented multiplicity</b> · a mark beside its reverse leaves nothing</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Call 30</b> · some link carries ways in unequal amounts</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">hσ</b> · walking back changes something</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">K2's readout</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Record 144</b> · knock one ring; turn its own headings</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Record 168</b> · any two rings of a context</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Record 165</b> · the carrier is the raw form</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">The world</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c9a6ff; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">B06</b> · the world is instantiated</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Open: record 108</b> · whether the world closes on itself</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border: 1px solid #3f6587; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fd3ff">The calculus</div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #8fd3ff; box-sizing: border-box; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">Laws of Form</b> · shown, not counted: the language the chain is written in</span></div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Not yet done</h3>
+<div style="box-sizing: border-box; padding: 16px 18px; border: 1px dashed #ff8a80; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">K1</b> · proved for any fragment; no end on the chain yet</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">K3</b> · beyond one site: several sites, or an arbitrary fragment</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">K4</b> · two systems together: no end on the chain; the joint with one shared <i>i</i> is a candidate</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">K5 and the far end</b> · proved with no hypothesis in the tube-form world; for an arbitrary fragment the route from K1 through K5 is not typed</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a80; flex-shrink: 0"></span><span style="font-size: 14px; line-height: 1.45; color: #a9b6c6"><b style="font-weight: 600; color: #e6edf6">The trace rule</b> · Born's rule is not derived, and the carrier gap is open</span></div>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; background: #0f1c2d; border: 1px solid #22324a; border-radius: 10px; font-size: 14px; line-height: 1.55; color: #a9b6c6">Every theorem here is proved as stated, on Lean's standard axioms, with no sorry. The chain is proved in a supplied world on the author's rulings. <span style="color: #e6edf6">Nothing here is derived from the six inputs.</span></div>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; color: #a9b6c6">
+<div>Source: github.com/Ethan-Brooke/The-Quantum-Chain · V1.3, BASIS 54 · DOI 10.5281/zenodo.25113821</div>
+<div>No claim that the transfer is forced, that the carrier gap is closed or narrowed, or that Born is derived. No claim that K1 to K5, or any of their clauses, is discharged.</div>
+</div>
+</div>
+</div></div>
+</figure>
+</main>
+<footer class="fp-foot">Every theorem here is proved as stated, on Lean's standard axioms, with no sorry; the chain is proved in a supplied world on the author's rulings, and nothing here is derived from the six inputs. No claim that the transfer is forced, that the carrier gap is closed or narrowed, or that Born is derived. No claim that K1 to K5, or any of their clauses, is discharged. <a href="index.html">Back to The Quantum Chain</a></footer>
+<script>
+(function(){
+function fit(){
+document.querySelectorAll('.fig-scale').forEach(function(el){
+var w=+el.dataset.w,wrap=el.parentElement,btn=el.closest('.fig').querySelector('.fig-toggle');
+var s=Math.min(1,wrap.clientWidth/w);
+btn.hidden=s>=0.999;
+var actual=btn.getAttribute('aria-pressed')==='true';
+el.style.zoom=actual?1:s;
+});
+}
+document.querySelectorAll('.fig-toggle').forEach(function(b){
+b.addEventListener('click',function(){
+var on=b.getAttribute('aria-pressed')!=='true';
+b.setAttribute('aria-pressed',on?'true':'false');
+b.textContent=on?'Fit to screen':'Actual size';
+fit();
+});
+});
+addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>
