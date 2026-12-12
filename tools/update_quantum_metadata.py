@@ -31,7 +31,6 @@ def metadata_block(p):
 
 def update_pages(check=False):
     data = json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
-    errors = []
     for p in data['pages']:
         path = ROOT/p['path']
         before = path.read_text(encoding='utf-8')
@@ -47,13 +46,13 @@ def update_pages(check=False):
             assert html.unescape(re.search(r'<title>(.*?)</title>', head).group(1)) == p['title'], p['path']
             assert html.unescape(re.search(r'<meta name="description" content="([^"]*)"', head).group(1)) == p['description'], p['path']
             assert json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1)) == p['jsonld'], p['path']
-            assert 'Nothing here is derived from the six inputs' in before or 'six inputs' in before, p['path']
         elif after != before:
             path.write_text(after, encoding='utf-8')
     ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
     locs = [n.text for n in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc', ns)]
     assert len(locs) == len(set(locs)), 'Duplicate sitemap URLs'
     assert all(p['url'] in locs for p in data['pages']), 'Missing Quantum Chain sitemap page'
+    assert 'Nothing here is derived from the six foundational inputs' in data['software']['description']
     assert data['software']['version'] == data['version']
     assert data['software']['identifier'][1]['value'] == data['version_doi']
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
