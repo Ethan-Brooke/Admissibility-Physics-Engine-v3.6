@@ -20,3 +20,11 @@ Preserve the original website typography at the author's request (2026-12-05): t
 `start-here.html` and `topics.html` use the same shared stylesheet and template as the publication pages. `corpus-routes.json` is the explicit public projection of the wiki generator: paper number, published title, topics and public document records only. Never copy the full internal wiki JSON or vault into this repository.
 
 When the public manifest or topic routes change, run the canonical wiki `gen_corpus_map.py` with the active wiki directory, map output path and this repository's reviewed `corpus.json` as its three arguments. Validate its source snapshot, then copy the generated `corpus-public-routes.json` to this repository as `corpus-routes.json`. The website build rejects a public-manifest hash mismatch or incomplete document coverage. Rebuild and validate as above. The sitemap includes both reader routes.
+
+## The Quantum Chain
+
+The Quantum Chain is a software/formalization release with its own version DOI, separate from the 73-item paper manifest. Its reviewed discovery metadata is `quantum-chain/metadata.json`. Keep the version, BASIS, DOI, software description and page descriptions aligned with the public repository and published release. Preserve every theorem's stated scope and all existing limits; this metadata is not a mathematical acceptance record.
+
+After replacing any of Sib's six static section pages, run `python tools/update_quantum_metadata.py` and `python tools/update_quantum_metadata.py --check`. The updater changes only titles and the marked metadata block; it preserves the page body, diagrams, styles, fonts and footer. Do not add scholarly-paper PDF tags to the software archive.
+
+The corpus generator now preserves the Quantum Chain menu entry, includes its six canonical pages in the sitemap, and keeps the existing homepage card from `tools/quantum_home_card.html`. It also adds the companion link from `tools/quantum_companion.html` to the Reading Room and Paper 5. Preserve the long footer in full. The root and section `llms.txt` files provide public navigation and scope, not a promise of AI indexing. Update their release references and the version-specific BibTeX when publishing a new release.

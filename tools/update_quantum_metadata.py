@@ -1,0 +1,64 @@
+"""Apply or check metadata on the Quantum Chain pages; preserve their body and styles."""
+from pathlib import Path
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+START = '<!-- quantum-seo:start -->'
+END = '<!-- quantum-seo:end -->'
+
+def metadata_block(p):
+    esc = lambda s: html.escape(s, quote=True)
+    tags = [
+        f'<meta name="description" content="{esc(p["description"])}">',
+        '<meta name="author" content="Ethan Brooke">',
+        f'<link rel="canonical" href="{p["url"]}">',
+        '<link rel="alternate" type="application/json" href="https://admissibilityphysics.com/quantum-chain/metadata.json" title="The Quantum Chain metadata">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{esc(p["title"])}">',
+        f'<meta property="og:description" content="{esc(p["description"])}">',
+        f'<meta property="og:url" content="{p["url"]}">',
+        '<meta property="og:site_name" content="Admissibility Physics">',
+        '<meta name="twitter:card" content="summary">',
+        f'<meta name="twitter:title" content="{esc(p["title"])}">',
+        f'<meta name="twitter:description" content="{esc(p["description"])}">',
+        '<script type="application/ld+json">' + json.dumps(p['jsonld'], ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + '</script>',
+    ]
+    return START + '\n' + '\n'.join(tags) + '\n' + END
+
+def update_pages(check=False):
+    data = json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
+    errors = []
+    for p in data['pages']:
+        path = ROOT/p['path']
+        before = path.read_text(encoding='utf-8')
+        clean = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', before, flags=re.S)
+        after, count = re.subn(r'<title>.*?</title>\n?', '<title>' + html.escape(p['title']) + '</title>\n' + metadata_block(p) + '\n', clean, count=1)
+        assert count == 1, p['path']
+        assert after.split('</head>', 1)[1] == before.split('</head>', 1)[1], 'Body changed'
+        if check:
+            # Compare values, allowing equivalent HTML escaping and JSON whitespace.
+            head = before.split('</head>', 1)[0]
+            assert len(re.findall(r'<link rel="canonical"', head)) == 1, p['path']
+            assert f'href="{p["url"]}"' in head, p['path']
+            assert html.unescape(re.search(r'<title>(.*?)</title>', head).group(1)) == p['title'], p['path']
+            assert html.unescape(re.search(r'<meta name="description" content="([^"]*)"', head).group(1)) == p['description'], p['path']
+            assert json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1)) == p['jsonld'], p['path']
+            assert 'Nothing here is derived from the six inputs' in before or 'six inputs' in before, p['path']
+        elif after != before:
+            path.write_text(after, encoding='utf-8')
+    ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    locs = [n.text for n in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc', ns)]
+    assert len(locs) == len(set(locs)), 'Duplicate sitemap URLs'
+    assert all(p['url'] in locs for p in data['pages']), 'Missing Quantum Chain sitemap page'
+    assert data['software']['version'] == data['version']
+    assert data['software']['identifier'][1]['value'] == data['version_doi']
+    for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
+        assert data['version_doi'] in (ROOT/name).read_text(encoding='utf-8'), name
+    print('Quantum Chain metadata: six pages, structured data, unique sitemap URLs, DOI and AI routes checked.')
+
+if __name__ == '__main__':
+    update_pages(check='--check' in sys.argv)

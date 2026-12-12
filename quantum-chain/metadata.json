@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-11",
+  "version": "V1.3",
+  "basis": "54",
+  "concept_doi": "10.5281/zenodo.25022021",
+  "version_doi": "10.5281/zenodo.25113821",
+  "software": {
+    "@type": "SoftwareSourceCode",
+    "@id": "https://admissibilityphysics.com/quantum-chain/#software",
+    "name": "The Quantum Chain",
+    "description": "Lean 4 formalization of the APF quantum chain under stated hypotheses and author rulings. Results are proved as stated in a supplied world. Nothing here is derived from the six foundational inputs; no foundation-only derivation of the Born rule or discharge of K1–K5 is claimed.",
+    "url": "https://admissibilityphysics.com/quantum-chain/",
+    "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
+    "programmingLanguage": "Lean 4",
+    "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+    "version": "V1.3",
+    "datePublished": "2026-12-11",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Person",
+      "name": "Ethan Brooke",
+      "alternateName": "E. S. Brooke",
+      "@id": "https://orcid.org/0009-0001-2261-4682"
+    },
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Concept DOI",
+        "value": "10.5281/zenodo.25022021"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Version DOI",
+        "value": "10.5281/zenodo.25113821"
+      }
+    ],
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.25022021"
+    ],
+    "isAccessibleForFree": true,
+    "keywords": [
+      "Admissibility Physics",
+      "Lean 4",
+      "quantum foundations",
+      "formal verification",
+      "Laws of Form",
+      "quantum structure"
+    ],
+    "citation": {
+      "@type": "ScholarlyArticle",
+      "name": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+      "url": "https://admissibilityphysics.com/papers/paper-5/",
+      "identifier": "https://doi.org/10.5281/zenodo.18439433"
+    }
+  },
+  "pages": [
+    {
+      "path": "quantum-chain/index.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/",
+      "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
+      "name": "The Quantum Chain",
+      "description": "Explore Lean 4 proofs of APF quantum structure under stated assumptions, with theorem maps, source code, axiom audits and the versioned Zenodo archive.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/",
+            "url": "https://admissibilityphysics.com/quantum-chain/",
+            "name": "The Quantum Chain",
+            "description": "Explore Lean 4 proofs of APF quantum structure under stated assumptions, with theorem maps, source code, axiom audits and the versioned Zenodo archive.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb"
+            },
+            "hasPart": [
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
+                "name": "K1 and K2: the score and the readout algebra"
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/k3.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
+                "name": "K3: from the re-entering mark to the complex unit"
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/k4.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
+                "name": "K4: two systems together"
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
+                "name": "The far end: effects, states and the trace rule"
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
+                "name": "The calls: what the chain stands on"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://admissibilityphysics.com/quantum-chain/#software",
+            "name": "The Quantum Chain",
+            "description": "Lean 4 formalization of the APF quantum chain under stated hypotheses and author rulings. Results are proved as stated in a supplied world. Nothing here is derived from the six foundational inputs; no foundation-only derivation of the Born rule or discharge of K1–K5 is claimed.",
+            "url": "https://admissibilityphysics.com/quantum-chain/",
+            "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
+            "programmingLanguage": "Lean 4",
+            "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+            "version": "V1.3",
+            "datePublished": "2026-12-11",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "author": {
+              "@type": "Person",
+              "name": "Ethan Brooke",
+              "alternateName": "E. S. Brooke",
+              "@id": "https://orcid.org/0009-0001-2261-4682"
+            },
+            "identifier": [
+              {
+                "@type": "PropertyValue",
+                "propertyID": "Concept DOI",
+                "value": "10.5281/zenodo.25022021"
+              },
+              {
+                "@type": "PropertyValue",
+                "propertyID": "Version DOI",
+                "value": "10.5281/zenodo.25113821"
+              }
+            ],
+            "sameAs": [
+              "https://doi.org/10.5281/zenodo.25022021"
+            ],
+            "isAccessibleForFree": true,
+            "keywords": [
+              "Admissibility Physics",
+              "Lean 4",
+              "quantum foundations",
+              "formal verification",
+              "Laws of Form",
+              "quantum structure"
+            ],
+            "citation": {
+              "@type": "ScholarlyArticle",
+              "name": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+              "url": "https://admissibilityphysics.com/papers/paper-5/",
+              "identifier": "https://doi.org/10.5281/zenodo.18439433"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/k1k2.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
+      "title": "K1–K2: Quantum Scores and Readout Algebra in Lean 4",
+      "name": "K1 and K2: the score and the readout algebra",
+      "description": "Follow the K1 score and K2 readout algebra in The Quantum Chain, with Lean 4 theorem statements, assumptions, proof links and current scope.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
+            "name": "K1 and K2: the score and the readout algebra",
+            "description": "Follow the K1 score and K2 readout algebra in The Quantum Chain, with Lean 4 theorem statements, assumptions, proof links and current scope.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "K1 and K2: the score and the readout algebra",
+                "item": "https://admissibilityphysics.com/quantum-chain/k1k2.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/k3.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
+      "title": "K3: From Laws of Form to the Complex Unit | Lean 4",
+      "name": "K3: from the re-entering mark to the complex unit",
+      "description": "Explore the Lean 4 chain from Spencer-Brown's re-entering mark to the complex unit, with named hypotheses and the limits of the one-site result.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k3.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
+            "name": "K3: from the re-entering mark to the complex unit",
+            "description": "Explore the Lean 4 chain from Spencer-Brown's re-entering mark to the complex unit, with named hypotheses and the limits of the one-site result.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/k3.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k3.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "K3: from the re-entering mark to the complex unit",
+                "item": "https://admissibilityphysics.com/quantum-chain/k3.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/k4.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
+      "title": "K4: Composite Systems and Tensor Products | The Quantum Chain",
+      "name": "K4: two systems together",
+      "description": "Read the K4 composite-system and tensor-product target, the tube-form world and its recorded assumptions, with Lean proofs and open obligations.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k4.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
+            "name": "K4: two systems together",
+            "description": "Read the K4 composite-system and tensor-product target, the tube-form world and its recorded assumptions, with Lean proofs and open obligations.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/k4.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/k4.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "K4: two systems together",
+                "item": "https://admissibilityphysics.com/quantum-chain/k4.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/far-end.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
+      "title": "Effects, States and the Trace Rule in Lean 4 | The Quantum Chain",
+      "name": "The far end: effects, states and the trace rule",
+      "description": "Inspect effects, states and the trace-rule endpoint in the tube-form model, its Lean 4 assembly proof, and the open route for an arbitrary fragment.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
+            "name": "The far end: effects, states and the trace rule",
+            "description": "Inspect effects, states and the trace-rule endpoint in the tube-form model, its Lean 4 assembly proof, and the open route for an arbitrary fragment.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "The far end: effects, states and the trace rule",
+                "item": "https://admissibilityphysics.com/quantum-chain/far-end.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/calls.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
+      "title": "Assumptions and Proof Scope | The Quantum Chain in Lean 4",
+      "name": "The calls: what the chain stands on",
+      "description": "Trace the assumptions behind The Quantum Chain: BASIS 54, twelve inputs and the calculus, author rulings, open conditions and Lean 4 source links.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
+            "name": "The calls: what the chain stands on",
+            "description": "Trace the assumptions behind The Quantum Chain: BASIS 54, twelve inputs and the calculus, author rulings, open conditions and Lean 4 source links.",
+            "dateModified": "2026-12-11",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#software"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/calls.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/calls.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "The calls: what the chain stands on",
+                "item": "https://admissibilityphysics.com/quantum-chain/calls.html"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

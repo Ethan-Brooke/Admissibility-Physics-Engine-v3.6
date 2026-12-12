@@ -1,0 +1,30 @@
+# Admissibility Physics
+
+> Research by Ethan Brooke (E. S. Brooke), ORCID 0009-0001-2261-4682. Published papers and Lean formalizations have distinct scopes and evidence; read their stated assumptions before citing them.
+
+## Latest formalization: The Quantum Chain
+
+- [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/): five status boards linking the mathematics, assumptions and Lean 4 source.
+- [Claim scope and AI reading guide](https://admissibilityphysics.com/quantum-chain/llms.txt): read before summarizing the results.
+- [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).
+- [Source repository](https://github.com/Ethan-Brooke/The-Quantum-Chain).
+- [Version V1.3 archive](https://doi.org/10.5281/zenodo.25113821), BASIS 54, 11 December 2026.
+- [All versions](https://doi.org/10.5281/zenodo.25022021).
+- [Structured software metadata](https://admissibilityphysics.com/quantum-chain/metadata.json).
+
+The chain is proved in a supplied world on the author's rulings, readings and inputs. Nothing here is derived from the six inputs. No claim that the transfer is forced, that the carrier gap is closed or narrowed, that the Born rule is derived, or that K1–K5 or any of their clauses is discharged. Follow each theorem's statement and hypotheses. The software archive is separate from the 73-item paper catalog.
+
+## Published corpus
+
+- [Reading guide](https://admissibilityphysics.com/start-here.html).
+- [Reading Room](https://admissibilityphysics.com/reading-room.html): 73 published works in the December 5, 2026 catalog.
+- [Topics](https://admissibilityphysics.com/topics.html).
+- [Paper 0: program overview](https://admissibilityphysics.com/papers/paper-0/).
+- [Paper 5: quantum structure](https://admissibilityphysics.com/papers/paper-5/): companion paper; its published abstract and scope remain authoritative for that edition.
+- [Paper 13: Minimal Admissibility Core](https://admissibilityphysics.com/papers/paper-13/).
+- [Publication metadata](https://admissibilityphysics.com/corpus.json).
+- [Bibliography](https://admissibilityphysics.com/corpus.bib).
+- [Sitemap](https://admissibilityphysics.com/sitemap.xml).
+- [ORCID](https://orcid.org/0009-0001-2261-4682).
+
+Citation: use the version DOI for a particular release and the concept DOI for the evolving project. Do not describe compilation, a numerical check, or an axiom audit as establishing an unstated physical premise.
