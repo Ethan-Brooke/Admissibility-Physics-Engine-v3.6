@@ -25,3 +25,7 @@ jobs:
         run: |
           python3 -m py_compile tools/build_corpus.py tools/update_quantum_metadata.py
           python3 tools/update_quantum_metadata.py --check
+          python3 tools/validate_corpus.py
+          python3 tools/build_corpus.py
+          python3 tools/update_quantum_metadata.py --check
+          python3 tools/validate_corpus.py
