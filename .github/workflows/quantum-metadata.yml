@@ -1,0 +1,31 @@
+name: Quantum Chain metadata
+on:
+  push:
+    paths:
+      - 'quantum-chain/**'
+      - 'tools/**'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - '.github/workflows/quantum-metadata.yml'
+  pull_request:
+    paths:
+      - 'quantum-chain/**'
+      - 'tools/**'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - '.github/workflows/quantum-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax and public metadata
+        run: |
+          python3 -m py_compile tools/build_corpus.py tools/update_quantum_metadata.py
+          python3 tools/update_quantum_metadata.py --check
+          python3 tools/validate_corpus.py
+          python3 tools/build_corpus.py
+          python3 tools/update_quantum_metadata.py --check
+          python3 tools/validate_corpus.py
