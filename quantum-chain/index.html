@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quantum Chain, section landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b1420}
+a{color:#8fd3ff}a:hover{color:#ffffff}
+a.board{text-decoration:none;color:inherit}
+a.board:hover h3,a.board:focus-visible h3{color:#ffffff}
+a.board:focus-visible{outline:2px solid #8fd3ff;outline-offset:3px}
+.lof-ground{background-color:#0b1420;background-image:url(assets/lof_equations.svg);background-repeat:repeat-y;background-position:center top;background-size:1440px auto}
+.lof-x{display:inline-block;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;padding:6px 8px 0 5px;margin:0 3px 0 2px;vertical-align:bottom;line-height:1.1}.lof-v{font-family:'STIX Two Text',Georgia,serif;font-style:italic;color:#e6edf6}.lof-op{margin:0 .4em;color:#a9b6c6}.lof-eq sub{font-size:.6em;font-style:normal;color:#e6edf6}.lof-eq{font-family:'STIX Two Text',Georgia,serif;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="lof-ground" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #e6edf6; font-size: 16px; line-height: 1.6">
+<header style="padding: clamp(36px, 5vw, 72px) clamp(16px, 5vw, 64px) 32px; border-bottom: 1px solid #22324a">
+<div style="max-width: 1100px; margin: 0 auto">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9b6c6"><a href="/" style="color: #a9b6c6; text-decoration: none">← Admissibility Physics</a> · Lean 4</p>
+<h1 style="margin: 0 0 16px; font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.02em; color: #8fd3ff"><span style="display: inline-block; border-top: 2px solid #8fd3ff; border-right: 2px solid #8fd3ff; padding: 16px 28px 4px 0">The Quantum Chain</span></h1>
+<p style="margin: 0; max-width: 68ch; font-size: 18px; color: #e6edf6">A chain of theorems, proved in Lean 4, from a score on pairs of outcomes toward the trace rule of quantum theory. Each board below shows how its stage stands, card by card: the physics, the math step by step, and the proof.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 28px">
+<div><div style="font-size: 30px; font-weight: 300; color: #8fd3ff">12</div><div style="font-size: 14px; color: #a9b6c6">inputs and the calculus (BASIS 54)</div></div>
+<div><div style="font-size: 30px; font-weight: 300; color: #8fd3ff">1,863</div><div style="font-size: 14px; color: #a9b6c6">Lean modules</div></div>
+<div><div style="font-size: 30px; font-weight: 300; color: #8fd3ff">881</div><div style="font-size: 14px; color: #a9b6c6">rows of record</div></div>
+<div><div style="font-size: 30px; font-weight: 300; color: #8fd3ff">0</div><div style="font-size: 14px; color: #a9b6c6">sorry; standard axioms only</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; color: #a9b6c6">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #7fd18a"></span>Proved in Lean</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #8fb8ff"></span>Proved, on the author's rulings</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #f2c94c"></span>Rulings and inputs taken as given</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #ff8a80"></span>Not yet done</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #c9a6ff"></span>The six inputs</span>
+</div>
+</div>
+</header>
+<section aria-label="One theorem in Spencer-Brown's calculus" style="padding: 0 clamp(16px, 5vw, 64px)"><div style="margin: 40px auto 0; max-width: 1100px; box-sizing: border-box; background: rgba(15,28,45,.9); border: 1px solid #22324a; border-radius: 14px; padding: 28px 32px; color: #8fd3ff"><p style="margin: 0 0 6px; font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #7fd18a">PROVED IN LEAN · LAWS OF FORM, CHAPTER 11</p><h2 style="margin: 0 0 8px; font-weight: 400; font-size: 24px; color: #8fd3ff">One theorem, in Spencer-Brown's own calculus</h2><p style="margin: 0 0 22px; max-width: 80ch; font-size: 15px; line-height: 1.6; color: #a9b6c6">Spencer-Brown's modulator of eight marks. At each step every gate takes the value of one cross over what it is given. Held for four steps or more, each half wave of the input a turns the two outputs m<sub>3</sub> and m<sub>7</sub> by a quarter turn, and four half waves bring them back.</p><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, max-content)); gap: 22px 56px; max-width: 1000px; margin-bottom: 28px"><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>0</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">a</i>&#8201;<i class="lof-v">m</i><sub>7</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>1</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>0</sub>&#8201;<i class="lof-v">m</i><sub>2</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>2</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>0</sub>&#8201;<i class="lof-v">m</i><sub>3</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>3</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>2</sub>&#8201;<i class="lof-v">m</i><sub>4</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>4</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">a</i>&#8201;<i class="lof-v">m</i><sub>6</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>5</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>4</sub>&#8201;<i class="lof-v">m</i><sub>3</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>6</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>1</sub>&#8201;<i class="lof-v">m</i><sub>7</sub></span></span></div><div><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m</i><sub>7</sub><span class="lof-op">←</span><span class="lof-x"><i class="lof-v">m</i><sub>6</sub>&#8201;<i class="lof-v">m</i><sub>5</sub></span></span></div></div><div style="display: flex; flex-wrap: wrap; gap: 18px 56px; align-items: flex-end"><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #a9b6c6">EACH HALF WAVE OF a</p><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m′</i><sub>3</sub><span class="lof-op">=</span><span class="lof-x"><i class="lof-v">m</i><sub>7</sub></span></span>&nbsp;&nbsp;&nbsp;<span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m′</i><sub>7</sub><span class="lof-op">=</span><i class="lof-v">m</i><sub>3</sub></span></div><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #a9b6c6">TWO HALF WAVES</p><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m″</i><sub>3</sub><span class="lof-op">=</span><span class="lof-x"><i class="lof-v">m</i><sub>3</sub></span></span>&nbsp;&nbsp;&nbsp;<span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><i class="lof-v">m″</i><sub>7</sub><span class="lof-op">=</span><span class="lof-x"><i class="lof-v">m</i><sub>7</sub></span></span></div><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #a9b6c6">FOUR: CROSSING TWICE IS NOT CROSSING</p><span class="lof-eq" style="font-size: 26px; color: #8fd3ff"><span class="lof-x"><span class="lof-x"><i class="lof-v">m</i><sub>3</sub></span></span><span class="lof-op">=</span><i class="lof-v">m</i><sub>3</sub></span></div><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #a9b6c6">READ AS NUMBERS</p><span style="font-family: 'STIX Two Text', Georgia, serif; font-size: 24px; color: #e6edf6">(u, v) ↦ (−v, u)</span></div></div><p style="margin: 24px 0 0; font-size: 12px; line-height: 1.7; color: #a9b6c6">In Lean: <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8fd3ff; word-break: break-all">the_eight_marks_of_the_modulator</code> · <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8fd3ff; word-break: break-all">each_gate_of_two_is_one_mark_over_what_it_is_given</code> · <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8fd3ff; word-break: break-all">Spencer_Browns_modulator_steps_its_two_outputs_by_the_quarter_turn</code> · <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8fd3ff; word-break: break-all">one_whole_wave_turns_both_outputs_over_and_two_whole_waves_bring_them_back</code> · <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8fd3ff; word-break: break-all">crossing_twice_is_the_same_as_not_crossing</code></p></div></section>
+
+<section style="padding: 40px clamp(16px, 5vw, 64px)">
+<div style="max-width: 1100px; margin: 0 auto">
+<h2 style="margin: 0 0 20px; font-weight: 400; font-size: 26px; color: #8fd3ff"><span style="display: inline-block; border-top: 1px solid #3f6587; border-right: 1px solid #3f6587; padding: 8px 16px 2px 0">The status boards</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<a class="board" href="k1k2.html" style="flex: 1 1 320px; display: block; background: rgba(15,28,45,.92); border: 1px solid #22324a; border-radius: 12px; padding: 22px 24px">
+<p style="margin: 0 0 4px; font-size: 13px; color: #a9b6c6">K1 · K2</p>
+<h3 style="margin: 0 0 10px; font-weight: 600; font-size: 19px; color: #e6edf6">The score and the readout algebra</h3>
+<p style="margin: 0 0 14px; font-size: 15px; color: #a9b6c6">K1's score and K2's quotient are proved for any fragment. K2 is on the chain: eleven ends of record, the readout on the occupant's n rings (R 166). K1 has no end on the chain yet.</p>
+<span style="font-size: 15px; font-weight: 600; color: #8fd3ff">Open the board →</span>
+</a>
+<a class="board" href="k3.html" style="flex: 1 1 320px; display: block; background: rgba(15,28,45,.92); border: 1px solid #22324a; border-radius: 12px; padding: 22px 24px">
+<p style="margin: 0 0 4px; font-size: 13px; color: #a9b6c6">K3 chain</p>
+<h3 style="margin: 0 0 10px; font-weight: 600; font-size: 19px; color: #e6edf6">From the re-entering mark to the complex unit</h3>
+<p style="margin: 0 0 14px; font-size: 15px; color: #a9b6c6">The descent and the modulator are proved outright; the chain to the complex unit on named hypotheses. Six K3 ends of record, among them the grid (row 877) and the circle (row 880).</p>
+<span style="font-size: 15px; font-weight: 600; color: #8fd3ff">Open the board →</span>
+</a>
+<a class="board" href="k4.html" style="flex: 1 1 320px; display: block; background: rgba(15,28,45,.92); border: 1px solid #22324a; border-radius: 12px; padding: 22px 24px">
+<p style="margin: 0 0 4px; font-size: 13px; color: #a9b6c6">K4 · clauses 25 to 28</p>
+<h3 style="margin: 0 0 10px; font-weight: 600; font-size: 19px; color: #e6edf6">Two systems together</h3>
+<p style="margin: 0 0 14px; font-size: 15px; color: #a9b6c6">On records 134 to 138 and calls 49 to 53, the tube form is derived rather than supplied. K4 has no end on the chain; the joint, with one shared i, is a candidate beside it.</p>
+<span style="font-size: 15px; font-weight: 600; color: #8fd3ff">Open the board →</span>
+</a>
+<a class="board" href="far-end.html" style="flex: 1 1 320px; display: block; background: rgba(15,28,45,.92); border: 1px solid #22324a; border-radius: 12px; padding: 22px 24px">
+<p style="margin: 0 0 4px; font-size: 13px; color: #a9b6c6">The far end</p>
+<h3 style="margin: 0 0 10px; font-weight: 600; font-size: 19px; color: #e6edf6">From the mark to the far end</h3>
+<p style="margin: 0 0 14px; font-size: 15px; color: #a9b6c6">In the tube-form world the assembly theorem is proved with no hypothesis. For any fragment, two conditional theorems; the route from K1 through K5 for an arbitrary fragment is not typed.</p>
+<span style="font-size: 15px; font-weight: 600; color: #8fd3ff">Open the board →</span>
+</a>
+<a class="board" href="calls.html" style="flex: 1 1 320px; display: block; background: rgba(15,28,45,.92); border: 1px solid #22324a; border-radius: 12px; padding: 22px 24px">
+<p style="margin: 0 0 4px; font-size: 13px; color: #a9b6c6">The calls</p>
+<h3 style="margin: 0 0 10px; font-weight: 600; font-size: 19px; color: #e6edf6">What the chain stands on</h3>
+<p style="margin: 0 0 14px; font-size: 15px; color: #a9b6c6">At BASIS 54, 12 inputs and the calculus stand behind the 17 ends, read as one list; call 1 left by theorem (row 881). One condition is open: record 108, at the grid. None is derived from the six inputs.</p>
+<span style="font-size: 15px; font-weight: 600; color: #8fd3ff">Open the board →</span>
+</a>
+</div>
+</div>
+</section>
+<section style="padding: 8px clamp(16px, 5vw, 64px) 40px">
+<div style="max-width: 1100px; margin: 0 auto">
+<h2 style="margin: 0 0 6px; font-weight: 400; font-size: 26px; color: #8fd3ff"><span style="display: inline-block; border-top: 1px solid #3f6587; border-right: 1px solid #3f6587; padding: 8px 16px 2px 0">What the chain stands on</span></h2>
+<p style="margin: 0 0 22px; max-width: 70ch; font-size: 15px; color: #a9b6c6">The 12 inputs at BASIS 54, by role. The calculus, Laws of Form, is shown and not counted. Violet marks a sentence of FOUNDATION_INPUTS; gold, the author's calls, readings and records; red, open.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 1 1 200px; border-top: 2px solid #8fd3ff; padding-top: 12px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #e6edf6">Objects and records</h3>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #c9a6ff">●</span> B01 · an object is its continuation profile</p>
+<p style="margin: 0; font-size: 14px"><span style="color: #f2c94c">●</span> Call 7 · objects no record tells apart are one</p>
+</div>
+<div style="flex: 1 1 200px; border-top: 2px solid #8fd3ff; padding-top: 12px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #e6edf6">The occupant</h3>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #f2c94c">●</span> Call 8 · a context is held rings, read as the number of its ways (calls 28 and 1 under it)</p>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #f2c94c">●</span> Record 107 · a place is the family of contexts at a point</p>
+<p style="margin: 0; font-size: 14px"><span style="color: #c9a6ff">●</span> A kept record is a mark that stays drawn</p>
+</div>
+<div style="flex: 1 1 200px; border-top: 2px solid #8fd3ff; padding-top: 12px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #e6edf6">Sum and circle</h3>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #c9a6ff">●</span> Oriented multiplicity · a mark beside its reverse leaves nothing</p>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #f2c94c">●</span> Call 30 · some link carries ways in unequal amounts</p>
+<p style="margin: 0; font-size: 14px"><span style="color: #f2c94c">●</span> hσ · walking back changes something</p>
+</div>
+<div style="flex: 1 1 200px; border-top: 2px solid #8fd3ff; padding-top: 12px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #e6edf6">K2's readout</h3>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #f2c94c">●</span> Record 144 · knock one ring; turn its own headings</p>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #f2c94c">●</span> Record 168 · any two rings of a context</p>
+<p style="margin: 0; font-size: 14px"><span style="color: #f2c94c">●</span> Record 165 · the carrier is the raw form</p>
+</div>
+<div style="flex: 1 1 200px; border-top: 2px solid #8fd3ff; padding-top: 12px">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #e6edf6">The world</h3>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #c9a6ff">●</span> B06 · the world is instantiated</p>
+<p style="margin: 0; font-size: 14px"><span style="color: #ff8a80">●</span> Open: record 108 · whether the world closes on itself</p>
+</div>
+</div>
+</div>
+</section>
+<footer style="padding: 28px clamp(16px, 5vw, 64px) 48px; border-top: 1px solid #22324a">
+<p style="margin: 0 auto; max-width: 1100px; font-size: 14px; color: #a9b6c6">Every theorem here is proved as stated, on Lean's standard axioms, with no sorry. The chain is proved in a supplied world on the author's rulings. Nothing here is derived from the six inputs. No claim that the transfer is forced, that the carrier gap is closed or narrowed, or that Born's rule is derived; no claim that K1 to K5, or any of their clauses, is discharged. Source: <a href="https://github.com/Ethan-Brooke/The-Quantum-Chain">github.com/Ethan-Brooke/The-Quantum-Chain</a> · V1.3, BASIS 54 · DOI <a href="https://doi.org/10.5281/zenodo.25113821">10.5281/zenodo.25113821</a></p>
+</footer>
+</div>
+</body>
+</html>
