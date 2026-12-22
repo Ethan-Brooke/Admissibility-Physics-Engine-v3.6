@@ -1,0 +1,30 @@
+{
+  "name": "Admissibility Physics",
+  "short_name": "APF",
+  "description": "Research by Ethan Brooke. Read the papers and explore the Quantum Chain.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#fbf8f0",
+  "theme_color": "#fbf8f0",
+  "icons": [
+    {
+      "src": "/assets/icons/apf-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/apf-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/apf-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

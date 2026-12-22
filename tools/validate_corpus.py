@@ -28,7 +28,9 @@ assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[43
 pages=[ROOT/'index.html',ROOT/'reading-room.html',ROOT/'start-here.html',ROOT/'topics.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
 quantum=json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
 quantum_pages={ROOT/x['path'] for x in quantum['pages']}
-assert len(quantum_pages)==6
+assert len(quantum['pages'])==len(quantum_pages)==8
+assert len({p['url'] for p in quantum['pages']})==len(quantum_pages)
+assert {ROOT/'quantum-chain/figures.html',ROOT/'quantum-chain/illustrated/index.html'} <= quantum_pages
 pages+=sorted(quantum_pages)
 docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
 for p,doc in docs.items():
@@ -47,6 +49,11 @@ for p,doc in docs.items():
         if u.fragment and dest.suffix=='.html':
             target=docs.get(dest) or Document(dest.read_text(encoding='utf-8'))
             assert u.fragment in target.ids,(p,link,'broken fragment')
+guide=ROOT/'quantum-chain/illustrated/index.html'
+route='/quantum-chain/illustrated/'
+assert {'occupant','crossing','re-entry','pair','ring','turn'} <= docs[guide].ids
+assert all(route in docs[p].links for p in (ROOT/'index.html', ROOT/'quantum-chain/index.html', ROOT/'quantum-chain/figures.html'))
+assert all('/quantum-chain/' in docs[ROOT/'papers'/x['slug']/'index.html'].links for x in items)
 for x in items:
     p=ROOT/'papers'/x['slug']; doc=docs[p/'index.html']; pdf=p/x['pdf']['filename']; raw=pdf.read_bytes()
     assert len(raw)==x['pdf']['size'] and hashlib.md5(raw).hexdigest()==x['pdf']['checksum'].split(':')[1]
@@ -61,9 +68,9 @@ for x in items:
     assert not re.search(r'/bracehtip|\ufffd|\x00', ' '.join(x['abstract'])),(x['slug'],'bad text')
 sitemap=ET.parse(ROOT/'sitemap.xml'); locations=[x.text for x in sitemap.findall('.//{*}loc')]
 assert set(locations)=={BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html'}|{x['url'] for x in items}|{x['url'] for x in quantum['pages']}
-assert len(locations)==83 and len(locations)==len(set(locations))
+assert len(locations)==len(pages)==85 and len(locations)==len(set(locations))
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
-print(json.dumps({'publications':73,'html_pages':83,'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':83,'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
+print(json.dumps({'publications':73,'html_pages':len(pages),'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':len(locations),'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
 
 routes=json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
 assert len(routes['papers'])==43

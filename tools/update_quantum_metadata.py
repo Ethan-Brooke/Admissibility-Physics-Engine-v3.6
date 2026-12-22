@@ -57,7 +57,7 @@ def update_pages(check=False):
     assert data['software']['identifier'][1]['value'] == data['version_doi']
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
         assert data['version_doi'] in (ROOT/name).read_text(encoding='utf-8'), name
-    print('Quantum Chain metadata: six pages, structured data, unique sitemap URLs, DOI and AI routes checked.')
+    print(f"Quantum Chain metadata: {len(data['pages'])} pages, structured data, unique sitemap URLs, DOI and AI routes checked.")
 
 if __name__ == '__main__':
     update_pages(check='--check' in sys.argv)

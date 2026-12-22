@@ -5,6 +5,7 @@
 ## Latest formalization: The Quantum Chain
 
 - [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/): five status boards linking the mathematics, assumptions and Lean 4 source.
+- [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/illustrated/) follows the occupant, crossing, re-entry, the pair, the ring and the quarter turn. These are teaching models. Consult the status boards for the hypotheses of each formal result.
 - [Claim scope and AI reading guide](https://admissibilityphysics.com/quantum-chain/llms.txt): read before summarizing the results.
 - [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).
 - [Source repository](https://github.com/Ethan-Brooke/The-Quantum-Chain).

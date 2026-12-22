@@ -453,6 +453,99 @@
           }
         ]
       }
+    },
+    {
+      "path": "quantum-chain/figures.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
+      "title": "Figures: From the Mark to the Complex Unit | The Quantum Chain",
+      "name": "Figures: from the mark to the complex unit",
+      "description": "Eight figures on how the Quantum Chain unfolds from Spencer-Brown's mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://admissibilityphysics.com/quantum-chain/figures.html",
+        "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
+        "name": "Figures: from the mark to the complex unit",
+        "description": "Eight figures on how the Quantum Chain unfolds from Spencer-Brown's mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Admissibility Physics",
+          "url": "https://admissibilityphysics.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ethan Brooke"
+        },
+        "inLanguage": "en"
+      }
+    },
+    {
+      "path": "quantum-chain/illustrated/index.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
+      "title": "From the strip to the quarter turn | Admissibility Physics",
+      "name": "From the strip to the quarter turn",
+      "description": "Follow a Möbius strip through two laps, watch a mark alternate, then build a ring of eight marks. Six interactive chapters introduce the Quantum Chain.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
+        "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
+        "name": "From the strip to the quarter turn",
+        "description": "Follow a Möbius strip through two laps, watch a mark alternate, then build a ring of eight marks. Six interactive chapters introduce the Quantum Chain.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Ethan Brooke",
+          "url": "https://orcid.org/0009-0001-2261-4682"
+        },
+        "isPartOf": {
+          "@type": "WebPage",
+          "name": "The Quantum Chain",
+          "url": "https://admissibilityphysics.com/quantum-chain/"
+        },
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "learningResourceType": "Interactive walkthrough",
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "name": "The occupant",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#occupant",
+            "position": 1
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "The law of crossing",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#crossing",
+            "position": 2
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "Re-entry",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#re-entry",
+            "position": 3
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "The pair",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#pair",
+            "position": 4
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "The ring",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#ring",
+            "position": 5
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "The quarter turn",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#turn",
+            "position": 6
+          }
+        ]
+      }
     }
   ]
 }

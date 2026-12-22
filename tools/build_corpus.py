@@ -17,6 +17,9 @@ QC_COMPANION = (ROOT/'tools/quantum_companion.html').read_text(encoding='utf-8')
 QC_HOME = (ROOT/'tools/quantum_home_card.html').read_text(encoding='utf-8').strip() + '\n'
 PAGE_UPDATES.update({BASE+'/': QC['updated'], BASE+'/reading-room.html': QC['updated'], BASE+'/papers/paper-5/': QC['updated']})
 PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
+# Editorial pages can change independently of the formal release and paper manifest.
+for path in ('/', '/quantum-chain/', '/quantum-chain/figures.html', '/quantum-chain/illustrated/'):
+    PAGE_UPDATES[BASE+path] = '2026-12-21'
 e = html.escape
 
 def url(item): return BASE + '/papers/' + item['slug'] + '/'
@@ -29,11 +32,22 @@ def number(item): return 'Engine · Paper 21' if item['paper'] == 21 else f"Pape
 def meta(name, value, prop=False): return f'<meta {"property" if prop else "name"}="{name}" content="{e(str(value), quote=True)}">'
 def ld(value): return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 
-LOGO = '<svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2.4" fill="#ca6702"/><path d="M16 3v9M16 20v9M3 16h9M20 16h9M7 7l6 6M19 19l6 6M25 7l-6 6M13 19l-6 6" stroke="currentColor" stroke-width="1.1"/></svg>'
+LOGO = '<img src="/assets/esb-symbol.svg" width="56" height="56" alt="" style="display:block">'
 NAV = f'<a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/">{LOGO}<span>Admissibility<span class="cyan"> Physics</span></span></a><div class="nav-links"><a href="/start-here.html">Start here</a><a href="/topics.html">Topics</a><a href="/reading-room.html">Reading Room</a><a href="/quantum-chain/">The Quantum Chain</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke/APF-Engine">Code ↗</a></div></nav></header>'
 FOOT = '<footer><div class="wrap footer-grid"><div><a class="brand" href="/">Admissibility Physics</a><p>Research by Ethan Brooke · E. S. Brooke<br><a href="https://orcid.org/0009-0001-2261-4682">ORCID 0009-0001-2261-4682</a></p></div><div><a href="/start-here.html">Reading guide</a><a href="/topics.html">Browse by topic</a><a href="/reading-room.html">Complete Reading Room</a><a href="/corpus.bib">Bibliography (BibTeX)</a><a href="/corpus.json">Publication metadata (JSON)</a><a href="/sitemap.xml">Sitemap</a></div><div><a href="https://github.com/Ethan-Brooke/APF-Engine">Public code repository ↗</a><a href="https://zenodo.org/communities/admissibility_physics/records">Zenodo community ↗</a><a href="mailto:brooke.ethan@gmail.com">Contact the author</a></div></div><div class="wrap footer-note">Published editions are preserved as deposited on Zenodo. Each work carries its own premises, scope, and publication history. · Catalog updated December 5, 2026.</div></footer>'
 
 def page(page_title, description, canonical, body, schema, extra='', script=''):
+    is_home = canonical == BASE + '/'
+    nav, body_tag = NAV, '<body>'
+    if is_home:
+        nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
+        body_tag = '<body id="top">'
+        css = hashlib.sha256((ROOT/'assets/apf-home.css').read_bytes()).hexdigest()[:12]
+        js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
+        extra += (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
+        extra += f'<link rel="stylesheet" href="/assets/apf-home.css?v={css}">'
+        script += (ROOT/'tools/home_viewer.html').read_text(encoding='utf-8').strip()
+        script += f'<script src="/assets/apf-home.js?v={js}"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title)}</title>{meta('description',description)}
@@ -43,7 +57,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
 <link rel="stylesheet" href="/assets/corpus.css?v={CSS_VERSION}">{extra}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
-</head><body>{NAV}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
+</head>{body_tag}{nav}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
 
 def paper_schema(item):
     s = {'@context':'https://schema.org','@type':'ScholarlyArticle','@id':url(item),'url':url(item),'name':item['title'],'headline':item['title'],'author':PERSON,'datePublished':item['publication_date'],'version':item['version'],'inLanguage':'en','isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','identifier':{'@type':'PropertyValue','propertyID':'DOI','value':item['version_doi']},'sameAs':'https://doi.org/'+item['version_doi'],'isPartOf':{'@type':'CollectionPage','@id':BASE+'/reading-room.html'},'encoding':{'@type':'MediaObject','contentUrl':pdf_url(item),'encodingFormat':'application/pdf'},'creativeWorkStatus':'Preprint'}
@@ -102,14 +116,14 @@ def build_reading_room():
 def build_home():
     p0=next(x for x in ITEMS if x['slug']=='paper-0')
     latest=sorted(ITEMS,key=lambda x:x['publication_date'],reverse=True)[:4]
-    body='''<header class="hero home-hero"><div class="wrap"><p class="eyebrow">Admissibility Physics · E. S. Brooke</p><h1>What can a<br><span class="cyan">finite world sustain?</span></h1><p class="lede">Admissibility Physics asks how much physical structure can be understood through the distinctions a physical context can sustain. Explore the commitments, the conditional results, and the questions that remain open.</p><div class="actions"><a class="button primary" href="/reading-room.html">Explore all 73 publications →</a><a class="button" href="/papers/paper-0/">Read the overview</a></div><p class="small">Open-access papers · Technical supplements · Public code</p></div></header>
-<section class="wrap section" id="idea"><p class="eyebrow">The program in its own words</p><h2>Begin with the published overview.</h2><blockquote>'''+e(p0['abstract'][0])+'''</blockquote><p class="small"><a href="/papers/paper-0/">From the abstract of Paper 0, version 6.3.2</a></p></section>
+    intro = (ROOT/'tools/home_intro.html').read_text(encoding='utf-8')
+    body = '''<section class="wrap section" id="idea"><p class="eyebrow">The program in its own words</p><h2>What can a finite world sustain?</h2><blockquote>'''+e(p0['abstract'][0])+'''</blockquote><p class="small"><a href="/papers/paper-0/">From the abstract of Paper 0, version 6.3.2</a></p></section>
 <section class="band" id="guide"><div class="wrap section"><p class="eyebrow">Ways into the work</p><h2>Choose your starting point.</h2><div class="feature-grid"><article><span class="feature-number">01</span><h3>Read the overview</h3><p>Paper 0 introduces the program and places the papers in context.</p><a href="/papers/paper-0/">What Physics Permits →</a></article><article><span class="feature-number">13</span><h3>Examine the commitments</h3><p>The latest Minimal Admissibility Core separates the starting commitments, accounting results, and conditional routes.</p><a href="/papers/paper-13/">The Minimal Admissibility Core →</a></article><article><span class="feature-number">73</span><h3>Follow the full series</h3><p>Main papers, technical supplements, and the application note, each with its published edition and DOI.</p><a href="/reading-room.html">Enter the Reading Room →</a></article></div></div></section>
 <section class="wrap section" id="papers"><div class="catalog-heading"><div><p class="eyebrow">Latest published releases</p><h2>Continue with the current editions.</h2></div><a href="/reading-room.html">View the full catalog →</a></div>'''+''.join(card(x) for x in latest)+'''</section>
 <section class="band" id="engine"><div class="wrap section split"><div><p class="eyebrow">Code and reproducibility</p><h2>Read the arguments.<br>Inspect the implementation.</h2></div><div><p>The public engine repository accompanies the research. The published Engine paper documents its release context. Written arguments, executable checks, and machine-checked statements are distinct forms of evidence.</p><div class="actions"><a class="button" href="https://github.com/Ethan-Brooke/APF-Engine">Open the code repository ↗</a><a href="/papers/paper-21/">Read the Engine paper →</a></div></div></div></section>
 <section class="wrap section split" id="about"><div><p class="eyebrow">About the author</p><h2>Ethan Brooke<br><span class="cyan">E. S. Brooke</span></h2><p>Independent Researcher<br>San Anselmo, California, USA</p></div><div><p>The Reading Room brings the published Admissibility Physics corpus together in one place. Each page provides the edition DOI, publication date, license, and a freely readable PDF.</p><p>For questions about the work, contact <a href="mailto:brooke.ethan@gmail.com">brooke.ethan@gmail.com</a>.</p><div class="profile-links"><a href="https://orcid.org/0009-0001-2261-4682">ORCID ↗</a><a href="https://openalex.org/A5134431994">OpenAlex ↗</a><a href="https://www.semanticscholar.org/author/Ethan-Brooke/91664375">Semantic Scholar ↗</a><a href="https://scholar.google.com/citations?user=nghp6kAAAAAJ">Google Scholar ↗</a></div></div></section>'''
-    body = QC_HOME + body
-    schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Admissibility Physics','author':{'@id':BASE+'/#author'}},PERSON,{'@type':'WebPage','@id':BASE+'/','url':BASE+'/','name':'Admissibility Physics','dateModified':QC['updated'],'about':{'@id':BASE+'/quantum-chain/#software'},'isPartOf':{'@id':BASE+'/#website'}}]}
+    body = intro + QC_HOME + body
+    schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Admissibility Physics','author':{'@id':BASE+'/#author'}},PERSON,{'@type':'WebPage','@id':BASE+'/','url':BASE+'/','name':'Admissibility Physics','dateModified':PAGE_UPDATES[BASE+'/'],'about':{'@id':BASE+'/quantum-chain/#software'},'isPartOf':{'@id':BASE+'/#website'}}]}
     (ROOT/'index.html').write_text(page('Admissibility Physics | Research by Ethan Brooke','Explore Ethan Brooke\'s Admissibility Physics research: 73 publications and The Quantum Chain, a Lean 4 formalization with explicit assumptions and proof maps.',BASE+'/',body,schema),encoding='utf-8')
 
 

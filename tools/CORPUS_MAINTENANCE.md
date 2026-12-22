@@ -25,6 +25,15 @@ When the public manifest or topic routes change, run the canonical wiki `gen_cor
 
 The Quantum Chain is a software/formalization release with its own version DOI, separate from the 73-item paper manifest. Its reviewed discovery metadata is `quantum-chain/metadata.json`. Keep the version, BASIS, DOI, software description and page descriptions aligned with the public repository and published release. Preserve every theorem's stated scope and all existing limits; this metadata is not a mathematical acceptance record.
 
-After replacing any of Sib's six static section pages, run `python tools/update_quantum_metadata.py` and `python tools/update_quantum_metadata.py --check`. The updater changes only titles and the marked metadata block; it preserves the page body, diagrams, styles, fonts and footer. Do not add scholarly-paper PDF tags to the software archive.
+After replacing a static section page, run `python tools/update_quantum_metadata.py` and `python tools/update_quantum_metadata.py --check`. The updater changes only titles and the marked metadata block; it preserves the page body, diagrams, styles, fonts and footer. Do not add scholarly-paper PDF tags to the software archive.
 
-The corpus generator now preserves the Quantum Chain menu entry, includes its six canonical pages in the sitemap, and keeps the existing homepage card from `tools/quantum_home_card.html`. It also adds the companion link from `tools/quantum_companion.html` to the Reading Room and Paper 5. Preserve the long footer in full. The root and section `llms.txt` files provide public navigation and scope, not a promise of AI indexing. Update their release references and the version-specific BibTeX when publishing a new release.
+The corpus generator now preserves the Quantum Chain menu entry, includes its eight canonical pages in the sitemap, and keeps the existing homepage card from `tools/quantum_home_card.html`. It also adds the companion link from `tools/quantum_companion.html` to the Reading Room and Paper 5. Preserve the long footer in full. The root and section `llms.txt` files provide public navigation and scope, not a promise of AI indexing. Update their release references and the version-specific BibTeX when publishing a new release.
+
+
+## Illustrated walkthrough
+
+Keep the Figures page and the six-chapter walkthrough registered in quantum-chain/metadata.json. The walkthrough lives at /quantum-chain/illustrated/ and links back to the original figure anchors. Its art, CSS and JavaScript are static files in that directory. The guide introduces an illustrated edition. Updating the guide does not change the Lean release, the edition DOI or the paper manifest.
+
+Run tools/build_corpus.py, tools/update_quantum_metadata.py --check and tools/validate_corpus.py. The sitemap should include 85 distinct URLs at this edition, including the eight section pages. Test the links from the homepage, Figures and the Quantum Chain overview, the return from the 3D viewer and the individual chapter controls on a phone.
+
+The homepage uses tools/home_navigation.html, tools/home_intro.html, tools/quantum_home_card.html, tools/home_viewer.html and tools/home_icons.html. Its CSS and JavaScript are under assets/apf-home.*. Update the source templates before rebuilding. The catalog, the Paper 0 quotation, the latest papers, webmaster tags, analytics and original footer still come from the generator.
