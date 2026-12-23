@@ -922,32 +922,32 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
    const feed=knock?0:unit((q-.08)/.40)
    const read=knock?0:unit((q-.54)/.46)
    const moving=feed>0&&feed<1,reading=read>0&&read<1
-   const focus=q>.06?changed:previous
+   const focus=q>.06&&!knock?changed:previous
    const stage=knock&&q>0?'side':q>0?(read>0?'read':'feed'):'ready'
    set(svg,'data-phase',stage)
-   if(!pair)for(const n of nodes)visible(n.halo,previous.includes(n.i)&&q<.08)
+   if(!pair)for(const n of nodes)visible(n.halo,previous.includes(n.i))
    for(const g of gates){
      const {i,shell,marker,inputs}=g
      const featured=pair?primary(i):!focus.length||focus.includes(i)
      const live=scene!==3||featured
-     const alpha=live?1:.54
+     const alpha=live?1:.17
      const bright=live&&reading
      set(shell,'stroke',bright?'#e4f8ff':blue)
      set(shell,'stroke-width',bright?3:1.9)
      for(const a of inputs){
-       const on=a.active&&moving
+       const on=a.active&&moving&&(live||focus.length!==1)
        visible(a.pulse.a,on)
        if(!a.active)continue
-       const highlight=live||(!pair&&a.src===8&&focus[0]===8)
-       set(a.wire,'opacity',highlight?(moving?1:.8):.33)
-       set(a.wire,'stroke-width',highlight?2.4:1.45)
+       const highlight=live||a.src===8&&focus[0]===8
+       set(a.wire,'opacity',highlight?(moving?1:.94):.21)
+       set(a.wire,'stroke-width',highlight?3.1:1.35)
        if(!on)continue
        const t=feed*feed*(3-2*feed)
        const at=a.path.getPointAtLength(a.length*t)
-       set(a.pulse.a,'opacity',highlight?1:.48)
+       set(a.pulse.a,'opacity',highlight?1:.12)
        set(a.pulse.a,'transform','translate('+pt(at.x,at.y)+') scale('+g.scale+')')
      }
-     visible(marker.a,g.active&&reading)
+     visible(marker.a,g.active&&reading&&(live||focus.length!==1))
      if(!g.active||!reading)continue
      // Combine the inputs inside the circle. Complement the combined reading once.
      const combined=+inputs.some(a=>a.active&&s[a.src])
@@ -969,78 +969,180 @@ const net=makeCircuit({svg:get('network'),container:get('wires'),vertices:get('n
 net.geometry(3,3,1)
 let mode=0,frames=run(mode),k=0,progress=0,playing=false,request=0,last=0,rate=1
 const end=()=>frames.length-1
-const series=[8,3,7],left=43,right=444
-const X=i=>left+(right-left)*i/end()
-const Y=(row,bit)=>17+52*row+(bit?0:29)
-let traces=[],cursor
+// The edge of a drive change is shown at a cut, not counted as a fifth ring update.
+const series=[8,0,1,2,3,4,5,6,7]
+const chart=get('plot')
+const tickAt=n=>mode?n:n-Math.floor((n+4)/5)
+let W=720,left=40,right=688,pitch=34,top=27,base=320,traces=[],cursor,rows=[],groups=[]
+const X=n=>left+(right-left)*tickAt(n)/(mode?8:16)
+const Y=(r,v)=>top+pitch*r+(v?0:pitch*.49)
+const traceColor=i=>i===8?gold:i===3?mint:i===7?sky:'#b1c8db'
 function grid(){
  const bg=get('grid'),front=get('head')
  for(const node of [bg,front,get('traces')])node.replaceChildren()
- for(let i=0;i<=end();i++){
-  const major=i%(mode?2:5)===0
-  draw(bg,'path',{d:'M'+X(i)+' 5V149',stroke:major?'#476078':'#273c52','stroke-width':major?1.2:.75})
-  if(major)draw(bg,'text',{x:X(i),y:174},mode?i:i/5)
+ W=Math.round(Math.max(260,chart.getBoundingClientRect().width||640))
+ const small=W<510
+ pitch=small?28:33;top=small?12:16;left=small?24:38;right=W-(small?18:27);base=top+pitch*8.5+8
+ set(chart,'viewBox','0 0 '+W+' '+(base+27))
+ groups=[]
+ if(!mode)for(let g=0;g<4;g++)groups.push(draw(bg,'rect',{x:X(g*5),y:2,width:X(5)-X(0),height:base,fill:gold,opacity:0}))
+ for(let j=0;j<=(mode?8:16);j++){
+   const x=left+(right-left)*j/(mode?8:16),major=j%(mode?2:4)===0
+   draw(bg,'path',{d:'M'+x+' 3V'+base,stroke:major?'#48657c':'#263f53','stroke-width':major?1.2:.8})
+   if(major)draw(bg,'text',{x,y:base+19,style:'font-size:14px;fill:#c7d9e8'},mode?j:'ABCD'[(j/4)%4]+' · '+j)
  }
- cursor=draw(front,'path',{stroke:'#b7d5ec','stroke-width':1.2,opacity:.82})
- traces=series.map((index,row)=>{
-   const tone=colors(index)
-   for(const bit of [0,1])draw(bg,'path',{d:'M'+left+' '+Y(row,bit)+'H'+right,stroke:'#344c62','stroke-dasharray':'2.5 4'})
-   draw(bg,'text',{x:16,y:Y(row,1)+20,style:'fill:'+tone,class:index===8?'rg-italic':'rg-series'},label(index))
-   const line=draw(get('traces'),'path',{fill:'none',stroke:tone,'stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round','data-signal':index})
-   const dot=draw(front,'circle',{r:5.7,stroke:tone,'stroke-width':2.6})
-   return {line,dot,index,row,tone}
+ cursor=draw(front,'path',{stroke:'#e9f7ff','stroke-width':1.2,opacity:.73})
+ rows=[]
+ traces=series.map((index,r)=>{
+   const tone=traceColor(index),y=Y(r,1)-pitch*.23
+   const strip=draw(bg,'rect',{x:0,y,width:W,height:pitch*.96,fill:gold,opacity:0,rx:4})
+   rows.push(strip)
+   for(const bit of [0,1])draw(bg,'path',{d:'M'+left+' '+Y(r,bit)+'H'+right,stroke:'#344c62','stroke-dasharray':'2.5 4'})
+   draw(bg,'text',{x:left/2-1,y:Y(r,1)+pitch*.25+5,style:'fill:'+tone+';font-size:'+(index===8?20:16)+'px',class:index===8?'rg-italic':'rg-series'},label(index))
+   // A faint preview keeps the entire run available when the page first comes into view.
+   let guide='M'+X(0)+' '+Y(r,frames[0].s[index])
+   for(let i=1;i<=end();i++)guide+='H'+X(i)+'V'+Y(r,frames[i].s[index])
+   draw(bg,'path',{d:guide,stroke:tone,'stroke-width':1.6,fill:'none',opacity:.23})
+   const line=draw(get('traces'),'path',{fill:'none',stroke:tone,'stroke-width':index===3||index===7||index===8?2.9:2.15,'stroke-linejoin':'round','stroke-linecap':'round','data-signal':index})
+   const dot=draw(front,'circle',{r:4.4,stroke:tone,'stroke-width':2.2,'data-channel':index})
+   return {line,dot,index,row:r,tone}
  })
- get('axis').textContent=mode?'Ring steps':'Completed knocks'
+ get('axis').textContent=mode?'Ring updates':'Settled state · update'
 }
 function plot(p){
- const x=X(k+p)
- set(cursor,'d','M'+x+' 5V149')
+ const x=X(k)+(k<end()?p*(X(k+1)-X(k)):0)
+ set(cursor,'d','M'+x+' 3V'+base)
  for(const t of traces){
-  const {index,row}=t
-  const bit=frames[k].s[index],y=Y(row,bit)
-  let d='M'+X(0)+' '+Y(row,frames[0].s[index])
-  for(let i=1;i<=k;i++){
-    d+='H'+X(i)
-    if(frames[i].s[index]!==frames[i-1].s[index])d+='V'+Y(row,frames[i].s[index])
-  }
-  set(t.line,'d',d+'H'+x)
-  set(t.dot,'cx',x);set(t.dot,'cy',y);set(t.dot,'fill',bit?t.tone:ink)
+   const {index,row}=t,bit=frames[k].s[index],y=Y(row,bit)
+   let d='M'+X(0)+' '+Y(row,frames[0].s[index])
+   for(let i=1;i<=k;i++){
+     d+='H'+X(i)
+     if(frames[i].s[index]!==frames[i-1].s[index])d+='V'+Y(row,frames[i].s[index])
+   }
+   set(t.line,'d',d+'H'+x)
+   set(t.dot,'cx',x);set(t.dot,'cy',y);set(t.dot,'fill',bit?t.tone:ink)
  }
 }
+const commentary=[
+ ['Start with the ring at rest.','The center and both outputs, 3 and 7, are marked. Look at the two paths leaving a.'],
+ ['Clear the center.','Both 0 and 4 see the change. But 7 is high, so 0 stays low. Only 4 now has two clear inputs.'],
+ ['4 fills.','Both a and 6 were clear. Now 4 feeds 3 and 5. Watch 3, which was high.'],
+ ['3 goes low.','The signal from 4 switches 3 off. That leaves both inputs to 2 clear.'],
+ ['2 goes high.','With 0 and 3 both low, 2 fills. Its signal reaches 1 and returns to 3.'],
+ ['1 goes low.','The ring settles at B. The output at 3 changed two updates before the rest of the ring settled.'],
+ ['Mark the center.','This time 4 is high. Marking a will switch it off. Follow the other branch out of 4.'],
+ ['4 goes low.','Both inputs to 5 are now clear. The next change takes a different path from the first flip.'],
+ ['5 fills.','4 and 3 were low. The signal from 5 reaches the far side of the ring, at 7.'],
+ ['7 goes low.','5 has switched off the second output. Now 6 sees two clear inputs.'],
+ ['6 fills.','We reach C. The center is back where it began, but both outputs are the opposite of their starting values.'],
+ ['Clear the center again.','Now 7 is low and 6 is high. The same change at a takes the other branch, through 0.'],
+ ['0 fills.','Both a and 7 were clear. Now 0 sends a marked value to 1 and 2. Only 2 was high.'],
+ ['2 goes low.','That frees 3. Its other input, 4, is already low.'],
+ ['3 fills.','The first output is high again. Its signal reaches both 2 and 5.'],
+ ['5 goes low.','The ring settles at D. Both inputs to the pair are now set by the rest of the ring.'],
+ ['Mark the center again.','0 is high this time. Follow the last four changes back to A.'],
+ ['0 goes low.','This leaves both 0 and 2 clear, so 1 can fill.'],
+ ['1 fills.','The signal crosses the ring to 6. This long connection matters as much as the short ones.'],
+ ['6 goes low.','Both inputs to 7 are now clear. One more update will restore the original pattern.'],
+ ['7 fills. Back to A.','Four flips and sixteen updates restore every mark. The center has completed two cycles while each output has completed one.']
+]
 function describe(f){
- const {phase,knock,s,changed,state}=f
- if(mode===1){
-   if(!k)return ['Start in B.','Keep a unmarked. All eight marks already agree with their inputs. Will another update change anything?']
-   return ['Still B.','All eight marks read again. Nothing changes. Try Free oscillation with the same side input.']
- }
- if(mode===2){
-   if(!k)return ['Start with every mark empty.','As in Held state, a stays unmarked. This time every mark sees two empty inputs.']
-   if(k===end())return ['Four repeats.','Every mark flips together. Outputs 3 and 7 rise and fall together while a stays unmarked.']
-   return s[0]?['All eight fill.','Every input was unmarked. Now each mark reads at least one filled input, so all eight will empty.']:['All eight empty.','The starting pattern is back. Leave a unmarked and the same two steps repeat.']
- }
- if(!k)return ['Start in A.','A knock flips the side input a and holds it for four steps. Watch outputs 3 and 7.']
- if(!phase)return ['Side a is now '+level(s[8])+'.','The eight marks have yet to update. Only 0 and 4 read the side directly.']
- const dest=changed[0]
- const title='Mark '+dest+(s[dest]?' fills.':' empties.')
- if(phase===4){
-  if(knock===4)return ['Back to A.','Mark 7 fills. Four knocks and sixteen ring steps restore all eight marks and the side input.']
-  return [title,'The ring has settled in '+state+'. Another update with this side input would leave it unchanged.']
- }
- if(knock===1&&phase===2)return [title,'The outputs already look like B. Watch marks 2 and 1. The ring still needs two steps.']
- if(knock===1&&phase===3)return [title,'The outputs stay put. Mark 1 now reads a filled mark 2, so it will empty next.']
- if(dest===3||dest===7)return [title,'One output has flipped. The other stays put. One more step brings the ring to rest.']
- const [i,j]=leads[dest]
- const src=[i,j].find(x=>frames[k-1].s[x])
- return [title,src===undefined?'Both inputs, '+label(i)+' and '+label(j)+', were unmarked. This is the only mark that changes.':(src===8?'Side a':'Mark '+src)+' was marked. One marked input is enough to leave mark '+dest+' unmarked.']
+ if(!mode)return commentary[k]
+ if(mode===1)return [k?'Still B.':'Begin at B.','The center stays clear. Each output already agrees with its two inputs. Another update leaves all eight unchanged.']
+ if(!k)return ['Begin with all eight clear.','The center is clear, just as in the fixed run. Now every gate reads two clear inputs.']
+ return f.s[0]?['All eight fill.','Each gate now has at least one marked input. On the next update all eight go low.']:['All eight go low.','All inputs are clear again, so this pattern repeats. Compare the flat traces in Fixed point.']
 }
-const inspect=range(4).map(i=>{
+function go(n){
+ choose(0,n)
+ const box=get('network').getBoundingClientRect()
+ if(box.bottom<80||box.top< -40||box.top>innerHeight*.6)get('network').scrollIntoView({block:'start',behavior:'instant'})
+}
+const inspect=range(5).map(j=>{
  const b=document.createElement('button')
  b.type='button'
- b.textContent='Step '+(i+1)+' · Mark '+frames[i+2].changed[0]
- b.onclick=()=>{choose(0,i+2);focusStage(true)}
+ b.onclick=()=>jump(Number(b.dataset.frame))
  get('first').append(b)
  return b
 })
+const fixed=run(0)
+const visits=get('visits')
+const key=document.createElement('div')
+key.className='rg-row-key'
+for(const x of ['State','a','3','7']){const cell=document.createElement('span');cell.textContent=x;key.append(cell)}
+visits.append(key)
+const pick=range(5).map(j=>{
+ const b=document.createElement('button'),f=fixed[j*5]
+ b.type='button';b.dataset.visit=j
+ const title=document.createElement('span');title.textContent=f.state;b.append(title)
+ for(const i of [8,3,7]){
+   const lamp=document.createElement('span');lamp.className='rg-lamp'
+   lamp.style.setProperty('--signal',colors(i));lamp.dataset.on=f.s[i];b.append(lamp)
+ }
+ set(b,'aria-label','State '+f.state+' after '+j+' flips. '+[8,3,7].map(i=>label(i)+' '+level(f.s[i])).join(', '))
+ b.onclick=()=>go(j*5)
+ visits.append(b);return b
+})
+// Trace only real edges of the observed run. A path is the order of changes.
+const wires=[...get('wires').querySelectorAll('g[data-source][data-target]')]
+let routeKey=''
+function lightRoute(index){
+ const key=mode+'-'+index
+ if(routeKey===key)return
+ routeKey=key
+ const path=mode?[]:frames.slice(5*Math.max(0,Math.ceil(index/5)-1)+1,index+1).map(row=>row.changed[0])
+ const dst=path.at(-1),src=path.at(-2)
+ for(const wire of wires){
+   const i=Number(wire.dataset.source),j=Number(wire.dataset.target)
+   let level=''
+   if(!mode){
+    if(path.length<=1)level=i===8?'live':'dim'
+    else if(dst===j)level=i===src?'live':'other'
+    else if(path.some((mark,p)=>p&&mark===j&&path[p-1]===i))level='past'
+    else level='dim'
+   }
+   wire.dataset.path=level
+ }
+}
+chart.addEventListener('click',e=>{
+ const r=chart.getBoundingClientRect()
+ const at=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left-left)/(right-left)))*(mode?8:16))
+ const pos=mode?at:at===0?0:at+Math.ceil(at/4)
+ jump(pos)
+})
+function showPath(f){
+ const n=Math.max(0,Math.floor((k-1)/5)),start=5*n+1
+ groups.forEach((g,j)=>set(g,'opacity',j===n ? .055 : 0))
+ rows.forEach((row,j)=>set(row,'opacity',f.changed.includes(series[j]) ? .085 : 0))
+ pick.forEach((b,j)=>set(b,'aria-pressed',!mode&&j*5===k))
+ get('first').hidden=!!mode
+ get('route-count').textContent=mode?'':(n+1)+' of 4'
+ get('route-name').textContent=mode?'What each gate reads':'Order of changes'
+ const detail=get('detail')
+ detail.replaceChildren()
+ if(!mode)inspect.forEach((b,j)=>{
+    const index=start+j,id=frames[index].changed[0]
+    b.dataset.frame=index;b.textContent=label(id)
+    b.dataset.past=String(index<k)
+    set(b,'aria-pressed',k===index)
+    set(b,'aria-label',j===0?'Show input flip '+(n+1):'Show update '+j+', mark '+id)
+ })
+ function word(str){const t=document.createElement('span');t.textContent=str;detail.append(t)}
+ function lamp(i,bit){
+   const l=document.createElement('span')
+   l.className='rg-dot';l.style.setProperty('--signal',colors(i));l.dataset.on=bit;l.textContent=label(i);detail.append(l)
+ }
+ if(!mode&&k&&f.phase){
+   const d=f.changed[0],[x,y]=leads[d],prior=frames[k-1].s
+   word('Read');lamp(x,prior[x]);lamp(y,prior[y]);word('gives');lamp(d,f.s[d])
+ }else if(!mode){
+   word('Input');lamp(8,f.s[8]);word('feeds');lamp(0,f.s[0]);lamp(4,f.s[4])
+ }else{
+   const prev=frames[Math.max(0,k-1)].s
+   word('Read');lamp(0,prev[0]);lamp(3,prev[3]);word('gives');lamp(2,Number(!(prev[0]||prev[3])))
+ }
+}
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(Math.abs(chart.getBoundingClientRect().width-W)>.6){grid();showPath(frames[k]);plot(progress)}}).observe(chart)
+
 function controls(){
  const text=playing?'Pause':k===end()?'Replay':progress?'Resume':'Play'
  play.lastElementChild.textContent=text
@@ -1054,6 +1156,7 @@ function motion(){
  const f=frames[k],next=frames[k+1]
  const p=media.matches?0:progress
  net.motion(f.s,p,next?.changed||[],f.changed,next?.phase===0)
+ lightRoute(p>.08&&next?.phase?k+1:k)
  plot(p)
  slider.style.setProperty('--at',100*(k+p)/end()+'%')
 }
@@ -1062,10 +1165,10 @@ function render(){
  demo.dataset.frame=k;demo.dataset.mode=mode
  demo.dataset.pattern=s.join('')
  modes.forEach((b,i)=>set(b,'aria-pressed',i===mode))
- inspect.forEach((b,i)=>set(b,'aria-pressed',mode===0&&k===i+2))
+ showPath(f)
  net.paint(s)
  const status=state?'Settled · '+state:mode===2?'Alternating':'Changing'
- const phaseText=mode?'Step '+k+' of 8':!k?'Start':('Knock '+knock+' · '+(phase?'Step '+phase+'/4':'Flip a'))
+ const phaseText=mode?'Step '+k+' of 8':!k?'Start':('Flip '+knock+' · '+(phase?'Step '+phase+'/4':'Flip a'))
  get('phase').textContent=phaseText
  get('state').textContent=status; get('state').dataset.held=String(!!state)
  const [heading,rest]=describe(f)
@@ -1101,7 +1204,7 @@ function focusStage(force=false){
 }
 function tick(now){
  if(!playing)return
- const ms=frames[k+1].phase===0?1550:1840
+ const ms=frames[k+1].phase===0?2200:2060
  progress+=Math.min(100,Math.max(0,now-last))*rate/ms
  last=now
  if(progress>=1){
@@ -1132,8 +1235,8 @@ document.getElementById('zoom').addEventListener('toggle',()=>{if(document.getEl
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 media.addEventListener('change',()=>{pause();progress=0;render()})
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&playing)pause()}).observe(demo.querySelector('.rg-stage'))
-choose(0)
 scene.classList.add('rg-on')
+choose(0)
 })()
 
 ;
@@ -1284,12 +1387,12 @@ const stops=range(5).map(i=>{
 function caption(){
  const f=frames[k],last=frames[f.completed*5],initial=frames[0]
  const next=frames[f.knock*5]
- if(!k)return ['Start at '+f.settled+'.','The diamond and gold point coincide. Play one knock to see where the pair goes.']
+ if(!k)return ['Start at '+f.settled+'.','The diamond and gold point coincide. Play one turn to see where the pair goes.']
  if(f.settled){
-  if(f.completed===1)return ['One knock multiplies by i.','The ring settles at '+f.settled+'. The gold arc shows a quarter turn counterclockwise.']
-  if(f.completed===2)return ['Two knocks give −z.','Both signs have reversed. You’re across the origin from '+initial.settled+'.']
-  if(f.completed===3)return ['Three knocks give −iz.','You’re a quarter turn away from the start. Which output has to flip to get back?']
-  return ['Four knocks give z again.','The pair is back at '+initial.settled+', '+number(f.u,f.v)+'. Multiplying by i four times brings you home.']
+  if(f.completed===1)return ['A quarter turn multiplies by i.','The ring settles at '+f.settled+'. The gold arc shows a quarter turn counterclockwise.']
+  if(f.completed===2)return ['Two turns give −z.','Both signs have reversed. You’re across the origin from '+initial.settled+'.']
+  if(f.completed===3)return ['Three turns give −iz.','You’re a quarter turn away from the start. Which output has to flip to get back?']
+  return ['Four turns give z again.','The pair is back at '+initial.settled+', '+number(f.u,f.v)+'. Multiplying by i four times brings you home.']
  }
  if(f.phase===1)return ['The side input flips.','Hold a '+(f.s[8]?'marked':'unmarked')+' for four steps. Watch the two output signals below it.']
  if(f.vertex!==last.vertex){
@@ -1334,8 +1437,8 @@ function reveal(){
 function controls(){
  text(play.lastElementChild,running?'Pause':k===20?'Replay':p>0?'Resume':'Play')
  set(play.querySelector('path'),'d',running?'M3 2H7V16H3Z M11 2H15V16H11Z':'M4 2L16 9 4 16Z')
- text(knock,running&&goal<20?'Play all':'One knock')
- knock.title=running&&goal<20?'Continue through all four turns':k===20?'Restart and play one knock':'Run to the next settled reading'
+ text(knock,running&&goal<20?'Play all':'One turn')
+ knock.title=running&&goal<20?'Continue through all four turns':k===20?'Restart and play one turn':'Run to the next settled reading'
  set(by('slow'),'aria-pressed',rate===.5)
  demo.dataset.running=String(running)
 }
@@ -1348,10 +1451,10 @@ function render(){
  stops.forEach((b,i)=>{
    const st=frames[5*i]
    text(b.firstElementChild,st.settled)
-   set(b,'aria-label',(i===0?'Start':i===1?'One knock':i+' knocks')+', '+st.settled+', '+number(st.u,st.v))
+   set(b,'aria-label',(i===0?'Start':i===1?'One turn':i+' turns')+', '+st.settled+', '+number(st.u,st.v))
    if(i===f.completed)set(b,'aria-current','step');else b.removeAttribute('aria-current')
  })
- const step=!k?'Start':('Knock '+f.knock+' · '+(f.phase===1?'Flip a':'Step '+(f.phase===0?4:f.phase-1)+'/4'))
+ const step=!k?'Start':('Turn '+f.knock+' · '+(f.phase===1?'Flip a':'Step '+(f.phase===0?4:f.phase-1)+'/4'))
  const state=f.settled?'Settled · '+f.settled:'Changing'
  text(by('phase'),step);text(by('held'),state)
  text(by('u'),sign(f.u));text(by('v'),sign(f.v));text(by('z'),number(f.u,f.v))
@@ -1457,8 +1560,13 @@ function pairModel(){
   s[2]=x;s[3]=y
   return s
  }
- function update(s,solo){
-  if(!solo)return step(s)
+ function update(s,solo,driven=false){
+  if(!solo){
+   const next=step(s)
+   // Both outputs read the same previous frame. The operator holds the two side inputs.
+   if(driven){next[0]=s[0];next[4]=s[4]}
+   return next
+  }
   const next=s.slice()
   next[2]=1-s[2]
   return next
@@ -1479,7 +1587,8 @@ const media=matchMedia('(prefers-reduced-motion: reduce)')
 const tabs=[...demo.querySelectorAll('[data-pr-view]')]
 const since=()=>performance.now()
 const ink='#102035',mint='#a7f4d6',sky='#90d0ff',gold='#f6d08d'
-const tone=i=>i===8?gold:i===2||i===7?sky:mint
+const side=i=>i===0||i===4
+const tone=i=>i===8||mode===2&&side(i)?gold:i===2||i===7?sky:mint
 const value=b=>b?'marked':'unmarked'
 const set=(node,key,v)=>{if(node.getAttribute(key)!==String(v))node.setAttribute(key,String(v))}
 const txt=(node,v)=>{if(node.textContent!==String(v))node.textContent=v}
@@ -1527,7 +1636,7 @@ return function move(phase,v,progress,loop){
 // Numbered outputs feed the small input dots. A dashed crossing reads the whole mark.
 // Every incoming dot samples the same state. Only the caller can commit a new state.
 function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink}){
- const pair=!!flip
+ const pair=!!flip||prefix==='mem'
  const ns='http://www.w3.org/2000/svg',gold='#f6d08d',blue='#91d3ff'
  const set=(o,k,v)=>{if(o.getAttribute(k)!==String(v))o.setAttribute(k,v)}
  const visible=(o,b)=>set(o,'visibility',b?'visible':'hidden')
@@ -1560,7 +1669,7 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
    }
    if(i===0||i===4){
      const k=i===0?-1:1
-     return {...ring[i],x:210+81*k,y:210+84*k,r:20}
+     return {...ring[i],x:210+81*k,y:210+84*k,r:23}
    }
    return ring[i]
  }
@@ -1574,11 +1683,10 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
  set(moving,'pointer-events','none')
  const nodes=all.map(i=>{
    const a=g(vertices,{id:prefix+'-node-'+label(i),'data-index':i})
-   const halo=disk(a,{fill:'none',stroke:gold,'stroke-width':2,'stroke-dasharray':'3 5','stroke-linecap':'round'})
-   const isButton=pair&&primary(i)
+   const halo=disk(a,{fill:'none',stroke:tone(i),'stroke-width':1.5,opacity:.5})
+   const isButton=!!flip&&(primary(i)||side(i))
    if(isButton){
-     const toggle=()=>flip(i)
-     set(a,'role','button')
+     const toggle=()=>{if(a.getAttribute('role')==='button')flip(i)}
      a.addEventListener('click',toggle)
      a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)toggle()}})
    }
@@ -1587,7 +1695,14 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
    const rim=disk(a,{stroke:tone(i),'stroke-width':1.6,fill:'none',opacity:!pair&&(i===3||i===7)?1:0})
    const dot=disk(a,{stroke:tone(i),'stroke-width':2.6})
    const text=add(a,'text',{'text-anchor':'middle',class:i===8?(pair?'pr-side':'rg-a'):'','pointer-events':'none'},label(i))
-   return {a,halo,hit,focus,rim,dot,text,i,isButton}
+   let action
+   if(side(i)){
+     set(a,'class','pr-port')
+     const group=g(a,{'aria-hidden':'true',class:'pr-port-caption'})
+     add(group,'rect',{x:i===0?-39:-158,y:-40,width:197,height:80,fill:'transparent'})
+     action=add(group,'text',{x:i===0?34:-34,y:i===0?18:-6,'text-anchor':i===0?'start':'end',class:'pr-action'})
+   }
+   return {a,halo,hit,focus,rim,dot,text,i,isButton,action}
  })
  const bead=(parent,type,attrs)=>{
    const a=g(parent,{...attrs,'data-kind':type,visibility:'hidden'})
@@ -1631,7 +1746,7 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
        return [q.x,q.y+sign*30,q.x,q.y+sign*155,p.x,p.y+sign*136,p.x,p.y+sign*15]
      }
      const sign=src===0?-1:1
-     return [q.x,q.y-sign*24,q.x,q.y-sign*34,p.x,p.y+sign*30,p.x,p.y+sign*15]
+     return [q.x,q.y-sign*27,q.x,q.y-sign*34,p.x,p.y+sign*30,p.x,p.y+sign*15]
    }
    // Bend each lead around the source boundary and into the correct receiving dot.
    const target=ring[i],side=signedSide(i,j,src)
@@ -1709,20 +1824,29 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
      }
    }
  }
- function paint(s,manual=false){
+ function paint(s,manual=false,driven=false){
    for(const n of nodes){
      const {i,a}=n
      set(n.dot,'fill',s[i]?tone(i):ink)
      set(n.text,'fill',s[i]?ink:tone(i))
      set(a,'data-value',s[i])
-     if(n.isButton){
-       set(a,'tabindex',manual?0:-1)
-       set(a,'aria-pressed',!!s[i])
-       set(a,'aria-label','Flip mark '+i+', currently '+(s[i]?'marked':'unmarked'))
+     const enabled=n.isButton&&manual&&(primary(i)||driven)
+     if(side(i)){
+       set(n.dot,'stroke',tone(i));set(n.halo,'stroke',tone(i))
+       n.action.parentNode.style.display=enabled?'':'none'
+       if(enabled)txt(n.action,s[i]?'Tap to clear':'Tap to mark')
      }
-     if(pair)visible(n.halo,primary(i)&&manual)
+     if(enabled){
+       set(a,'role','button');set(a,'tabindex',0)
+       set(a,'aria-pressed',!!s[i])
+       set(a,'aria-label',side(i)?'Input '+i+' for output '+(i===0?2:3):'Flip mark '+i+', currently '+(s[i]?'marked':'unmarked'))
+     }else if(n.isButton){
+       for(const attr of ['role','aria-pressed','aria-label','tabindex'])a.removeAttribute(attr)
+     }
+     if(pair)visible(n.halo,enabled)
    }
    for(const g of gates)for(const a of g.inputs){
+     set(a.pin,'stroke',tone(a.src))
      set(a.pin,'data-value',s[a.src])
      set(a.pin,'fill',s[a.src]?tone(a.src):ink)
      set(a.pulse.dot,'fill',s[a.src]?tone(a.src):ink)
@@ -1801,8 +1925,19 @@ function single(q){
  carry(+read,v,n,true)
  set(diagram,'data-phase',!q?'ready':read?'feed':'read')
 }
+// The lights follow the committed state, never the in-flight input dots.
+function paintLevels(){
+ txt(id('rule'),mode<2?'Flip value':'Read both')
+ txt(id('lamp2'),mode?'2':'In')
+ for(const i of [2,3])set(id('lamp'+i),'data-value',s[i])
+ const state=mode?'Output 2 is '+value(s[2])+'. Output 3 is '+value(s[3])+'.':'Input is '+value(s[2])+'.'
+ set(id('levels'),'aria-label',state)
+ const rule=mode<2?'A dashed blue arrow flips the value.':'A dashed blue arrow gives a marked output only when both inputs are unmarked.'
+ const inputText=mode===2?'Input 0 is '+value(s[0])+'. Input 4 is '+value(s[4])+'. Each stays set until you change it, reset or leave this view. ':''
+ txt(id('description'),inputText+state+' Solid gold arrows pass values unchanged. '+rule)
+}
 function paintNodes(){
- net.paint(s,!!mode)
+ net.paint(s,!!mode,mode===2)
  for(const i of [2,3]){
    id('flip'+i).querySelector('i').classList.toggle('pr-fill',!!s[i])
    set(id('flip'+i),'aria-label','Flip mark '+i+', currently '+value(s[i]))
@@ -1812,31 +1947,32 @@ function paintNodes(){
  txt(id('seed').lastElementChild,seed?'Start unmarked':'Start marked')
  id('seed').querySelector('i').classList.toggle('pr-fill',!seed)
  if(!mode)single(0)
- txt(id('name'),mode?'Change either of the two marks':'A mark with a feedback loop')
- txt(id('description'),mode?'Mark 2 is '+value(s[2])+'. Mark 3 is '+value(s[3])+'. Solid arrows carry values. Dashed arrows read the inputs together.':'The input is '+value(s[2])+'. The dashed arrow reads its opposite. The solid arrow returns that value unchanged.')
+ txt(id('name'),mode===2?'Set inputs 0 and 4 or flip outputs 2 and 3':mode?'Change either of the two marks':'A mark with a feedback loop')
+ paintLevels()
 }
 const N=8,X=i=>43+358*(i/N)
-const Y=(i,v)=>i===2?(v?17:58):(v?90:131)
+const Y=(i,v)=>i===0?(v?-80:-52):i===4?(v?-32:-4):i===2?(v?17:58):(v?90:131)
 let bands=[]
 function graph(){
  const bg=id('scaffold'),layer=id('lines')
  bg.replaceChildren();layer.replaceChildren()
+ set(id('plot'),'viewBox',mode===2?'0 -93 420 241':'0 0 420 148')
  if(!mode){
    txt(id('trace-title'),'Inputs by step')
    for(const y of [21,98])draw(bg,'path',{d:'M25 '+y+'H394',stroke:'#3d566a','stroke-dasharray':'3 4'})
    for(let j=0;j<6;j++)draw(bg,'path',{d:'M'+(25+j*73.8)+' 10V108',stroke:'#304960'})
    return
  }
- for(let j=0;j<=N;j++)draw(bg,'path',{d:'M'+X(j)+' 5V143',stroke:'#2e465e','stroke-width':1})
- bands=[2,3].map(i=>{
+ for(let j=0;j<=N;j++)draw(bg,'path',{d:'M'+X(j)+(mode===2?' -90V143':' 5V143'),stroke:'#2e465e','stroke-width':1})
+ bands=(mode===2?[0,4,2,3]:[2,3]).map(i=>{
   for(const v of [0,1])draw(bg,'path',{d:'M43 '+Y(i,v)+'H401',stroke:'#3d566a','stroke-dasharray':'3 4'})
   draw(bg,'text',{x:17,y:(Y(i,1)+Y(i,0))/2+6,fill:tone(i)},i)
-  const path=draw(layer,'path',{stroke:tone(i),'stroke-width':3.5,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'})
-  const dot=draw(layer,'circle',{r:6.5,stroke:tone(i),'stroke-width':2.6})
+  const path=draw(layer,'path',{'data-trace':i,stroke:tone(i),'stroke-width':side(i)?2.8:3.5,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'})
+  const dot=draw(layer,'circle',{'data-trace':i,r:side(i)?5.8:6.5,stroke:tone(i),'stroke-width':2.6})
   return {path,dot,i}
  })
- txt(id('trace-title'),'Recent values of the two marks')
- txt(id('trace-desc'),'High means marked, low means unmarked. Gold lines record manual changes.')
+ txt(id('trace-title'),mode===2?'Inputs 0 and 4 and outputs 2 and 3 by step':'Recent values of the two marks')
+ txt(id('trace-desc'),(mode===2?'Gold traces show inputs 0 and 4. Blue and green show outputs 2 and 3. ':'')+'High means marked, low means unmarked. Dashed gold lines record manual changes.')
 }
 function chart(t){
  if(!mode){
@@ -1881,7 +2017,7 @@ function chart(t){
  const marks=id('edits')
  history.forEach((item,j)=>{
    const tick=marks.children[j];on(tick,item.manual&&j>=offset)
-   if(item.manual)set(tick,'d','M'+X(j-offset)+' 4V144')
+   if(item.manual)set(tick,'d','M'+X(j-offset)+(mode===2?' -90V144':' 4V144'))
  })
 }
 function record(manual){
@@ -1891,19 +2027,37 @@ function record(manual){
  history.forEach(()=>draw(g,'path',{stroke:gold,'stroke-width':2,'stroke-dasharray':'4 3'}))
 }
 function resetHistory(){steps=0;edited=-1;history=[];record(false)}
+function outcome(){
+ if(!mode)return 'single'
+ if(mode===2&&(s[0]||s[4])){
+   const next=model.update(s,false,true)
+   return next[2]===s[2]&&next[3]===s[3]?'holds':'settling'
+ }
+ return s[2]===s[3]?'alternates':'holds'
+}
+function inputStory(){
+ const hold=outcome()==='holds'
+ if(s[0]&&s[4]){
+   return hold?['Both outputs stay low.','Clear 0 and 4 before the next step to restart the oscillation.']:
+     ['Both inputs are marked.','On the next step, both outputs go low. They stay there while both inputs are marked.']
+ }
+ if(s[0]||s[4]){
+   const [i,x,y]=s[0]?[0,2,3]:[4,3,2]
+   return hold?[i+' keeps '+x+' low.',y+' stays high. Clear '+i+' and see if the pair remembers.']:
+     [i+' is marked.',x+' will be low on the next step. With the other input clear, '+y+' settles high.']
+ }
+ return hold?['Both inputs are clear.','The pair holds opposite values. Tap 2 or 3 to make the outputs alternate again.']:
+   ['Try the gold inputs.','Tap 0 or 4. Each stays as you set it. Watch the blue and green traces on the next step.']
+}
 function explanation(){
  const equal=s[2]===s[3]
  if(mode===0)return [s[2]?'Marked in, unmarked out.':'Unmarked in, marked out.','The dashed arrow flips the value. The solid arrow brings it back unchanged.']
- if(mode===2)return ['Read both dots together.','Only two empty inputs give a filled output. Here 0 and 4 stay empty, so the pair keeps its pattern.']
- if(mode===3){
-   if(model.held(s))return ['All eight hold.','With a marked, 0 and 4 remain unmarked. The pair holds and every other mark agrees with its inputs.']
-   return [equal?'The pair alternates.':'The pair holds.','Side a keeps 0 and 4 empty. Follow the bright arrows into 2 and 3. All eight read together.']
- }
+ if(mode===2)return inputStory()
  if(history.some(h=>h.single)&&history.at(-2)?.single)return ['A second mark joins.','Both start with the same value. Follow the solid arrows, then watch the two dashed crossings.']
- if(!steps&&edited===-1&&equal)return ['Start them alike.','Press Play, then tap either mark as they flip. Watch what happens to both traces.']
- if(equal)return [edited>=0?'You flipped '+edited+'.':'Both change together.',s[2]?'Each sees a marked partner. Both will empty on the next step.':'Each sees an unmarked partner. Both will fill on the next step.']
+ if(!steps&&edited===-1&&equal)return ['Start them alike.','Watch the lights move together. Tap 2 or 3 to start them on opposite levels.']
+ if(equal)return [edited>=0?'You flipped '+edited+'.':'Both change together.',s[2]?'Both lights are marked. On the next step they’ll drop to unmarked.':'Both lights are unmarked. On the next step they’ll rise to marked.']
  const x=s[2]?2:3,y=x===2?3:2
- return [edited>=0?'You flipped '+edited+'.':'Both values hold.',x+' sees an empty partner and stays marked. '+y+' sees a filled partner and stays unmarked.']
+ return [edited>=0?'You flipped '+edited+'.':'Both values hold.',x+' stays marked and '+y+' stays unmarked. Each already shows the opposite of its partner.']
 }
 function controls(){
  txt(play.lastElementChild,run?'Pause':p?'Resume':'Play')
@@ -1915,12 +2069,12 @@ function controls(){
 }
 function render(){
  demo.dataset.mode=mode;demo.dataset.step=steps;demo.dataset.bits=s.join('')
- demo.dataset.outcome=mode===0?'single':s[2]===s[3]?'alternates':'holds'
+ demo.dataset.outcome=outcome()
  tabs.forEach((b,i)=>set(b,'aria-pressed',mode===i))
  txt(id('key'),mode?'Your flip':'Input by step')
- txt(id('expand').firstChild,['Add a mark ','Add inputs ','Show ring ','Isolate pair '][mode])
+ txt(id('expand').firstChild,['Add a mark','Add inputs','Back to pair'][mode])
  txt(id('counter'),'Step '+steps)
- txt(id('outcome'),mode===0?'One mark alternates':s[2]===s[3]?'Pair alternates':'Pair holds')
+ txt(id('outcome'),{single:'One mark alternates',alternates:'Pair alternates',settling:'Pair settling',holds:'Pair holds'}[demo.dataset.outcome])
  const [head,copy]=explanation()
  if(id('say').textContent!==head+' '+copy){
   const lead=document.createElement('strong');lead.textContent=head
@@ -1945,6 +2099,12 @@ function choose(next){
  if(next===mode)return
  const old=mode,playing=run&&!once
  pause();settleDiagram();p=0;motion()
+ // Return 0 and 4 to the ring's own values when leaving the experiment.
+ if(old===2&&(s[0]||s[4])){
+   s=s.slice();s[0]=s[4]=0
+   history.at(-1).bits=s.slice()
+   edited=-1
+ }
  mode=next
  if(!next){seed=1;s=model.initial(seed,seed);resetHistory()}
  else if(!old){
@@ -1968,14 +2128,20 @@ function reset(x=1,y=1){
  resetHistory();graph();render();motion()
 }
 function flip(i){
- if(!mode&&i===3)return
+ if(!mode||side(i)&&mode!==2)return
  const resume=run&&!once
  settleDiagram();pause()
- p=0;edited=i;s=model.flip(s,i);record(true);render();motion()
+ p=0;edited=i;s=model.flip(s,i)
+ if(side(i)){
+   // Editing the driving signals at this cut does not run either output.
+   const last=history.at(-1)
+   last.bits[i]=s[i];last.manual=true
+ }else record(true)
+ render();motion()
  if(resume)launch(false,false)
 }
 function takeStep(){
- s=model.update(s,!mode)
+ s=model.update(s,!mode,mode===2)
  steps++;p=0;edited=-1
  record(false)
  if(once)pause()
@@ -2010,7 +2176,7 @@ id('reset').onclick=()=>{seed=1;reset()}
 id('seed').onclick=()=>{seed=1-seed;reset()}
 id('slow').onclick=()=>{rate=rate===1 ? .5 : 1;controls()}
 tabs.forEach((b,i)=>b.onclick=()=>choose(i))
-id('expand').onclick=()=>choose(mode===3?1:mode+1)
+id('expand').onclick=()=>choose(mode===2?1:mode+1)
 id('flip2').onclick=()=>flip(2)
 id('flip3').onclick=()=>flip(3)
 id('flip2').querySelector('i').classList.add('pr-blue')
@@ -2041,6 +2207,388 @@ document.getElementById('zoom').addEventListener('toggle',()=>{if(document.getEl
 media.addEventListener('change',()=>{halt();p=0;render();motion()})
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&(run||morph))halt()}).observe(demo.querySelector('.pr-main'))
 chapter.classList.add('pr-on')
-geometry(1,1,1);reset()
-if(new URLSearchParams(location.search).get('view')==='one')choose(0)
+const initialView=new URLSearchParams(location.search).get('view')
+if(initialView==='inputs')mode=2
+geometry(mode,mode,1);reset()
+if(initialView==='one')choose(0)
+// Two writes to the same pair. The drive changes at the cut, after each simultaneous read.
+function memoryExperiment(){
+ const m=n=>document.getElementById('mem-'+n)
+ const root=m('demo'),play=m('play'),slider=m('timeline')
+ const clock=window.APFReader?.scene(root)||null
+ const hue=i=>side(i)?gold:i===2?sky:mint
+ const picture=makeCircuit({svg:m('net'),container:m('edges'),vertices:m('vertices'),moving:m('moving'),leads:model.leads,tone:hue,prefix:'mem',ink})
+ picture.geometry(2,2,1)
+ const rows=[0,4,2,3],samples=[]
+ let v=model.initial(1,1)
+ for(let t=0;t<=12;t++){
+   v[0]=+(t<3);v[4]=+(t>=6&&t<9)
+   samples.push(v)
+   v=model.update(v,false,true)
+ }
+ const X=t=>44+380*t/12,Y=(r,b)=>49+51*r+(b?0:28)
+ const bg=m('grid'),layer=m('curves')
+ const labels=['Write','Hold','Write','Hold'].map((word,j)=>{
+   const x=X(j*3)
+   if(!(j%2))draw(bg,'rect',{x,y:32,width:X(3)-X(0),height:209,fill:gold,opacity:.065})
+   return draw(bg,'text',{x:X(j*3+1.5),y:21},word)
+ })
+ for(let t=0;t<=12;t++)draw(bg,'path',{d:'M'+X(t)+' 32V241',stroke:t%3?'#274158':'#53718b'})
+ const cursor=draw(layer,'path',{stroke:'#cbe6fa','stroke-width':1.4,opacity:.86})
+ const curves=rows.map((i,r)=>{
+   const color=hue(i)
+   for(const b of [0,1])draw(bg,'path',{d:'M44 '+Y(r,b)+'H424',stroke:'#40586b','stroke-dasharray':'3 5'})
+   draw(bg,'text',{x:17,y:Y(r,1)+21,fill:color},i)
+   const path=draw(layer,'path',{'data-trace':i,fill:'none',stroke:color,'stroke-width':3.3,'stroke-linejoin':'round'})
+   const dot=draw(layer,'circle',{r:6,stroke:color,'stroke-width':2.6})
+   return {path,dot,i,r,color}
+ })
+ const notes=[
+  ['Write with 0.','Marking 0 forces 2 low. Then 3 has two clear inputs and goes high.'],
+  ['Release 0.','Both inputs are clear. Output 3 keeps 2 low, and 2 keeps 3 high.'],
+  ['Write with 4.','Now 4 forces 3 low. That lets 2 go high.'],
+  ['Release 4.','Both inputs are clear again. This time 2 stays high and 3 stays low.']
+ ]
+ const snapshots=[...root.querySelectorAll('[data-mem-sample]')]
+ for(const b of snapshots){
+   const index=Number(b.dataset.memSample)
+   for(const lamp of b.querySelectorAll('[data-i]'))lamp.dataset.on=samples[index][Number(lamp.dataset.i)]
+   b.onclick=()=>seek(index)
+ }
+ let pos=0,q=0,running=false,frame=0,last=0,seen=false
+ const now=()=>clock?clock.now():performance.now()
+ const schedule=()=>{frame=clock?clock.frame(tick):requestAnimationFrame(tick)}
+ function show(progress){
+   const state=samples[pos],x=X(pos+progress)
+   picture.motion(state,progress)
+   set(cursor,'d','M'+x+' 32V241')
+   for(const c of curves){
+     let d='M44 '+Y(c.r,samples[0][c.i])
+     for(let j=1;j<=pos;j++)d+='H'+X(j)+'V'+Y(c.r,samples[j][c.i])
+     set(c.path,'d',d+'H'+x)
+     set(c.dot,'cx',x);set(c.dot,'cy',Y(c.r,state[c.i]));set(c.dot,'fill',state[c.i]?c.color:ink)
+   }
+ }
+ function controls(){
+   txt(play,running?'Pause':pos===12?'Replay':q?'Resume':'Play')
+   m('step').disabled=pos===12
+   root.dataset.running=String(running)
+ }
+ function paint(){
+   const state=samples[pos],phase=Math.min(3,Math.floor(pos/3))
+   root.dataset.frame=pos;root.dataset.bits=state.join('')
+   picture.paint(state)
+   for(const i of [0,4])txt(m('in'+i),state[i]?'Marked':'Clear')
+   labels.forEach((el,j)=>set(el,'fill',j===phase?(j%2?mint:gold):'#a6bed0'))
+   const desc=rows.map(i=>(side(i)?'Input ':'Output ')+i+' '+value(state[i])).join(', ')
+   txt(m('desc'),desc);slider.value=pos;set(slider,'aria-valuetext','Step '+pos+' of 12. '+desc)
+   txt(m('count'),'Step '+pos+' / 12')
+   const [head,copy]=notes[phase]
+   if(root.dataset.phase!==String(phase)){
+     const strong=document.createElement('strong');strong.textContent=head
+     m('story').replaceChildren(strong,document.createTextNode(' '+copy))
+     root.dataset.phase=phase
+   }
+   snapshots.forEach((b,j)=>set(b,'aria-pressed',phase===1+2*j))
+   controls();show(0)
+ }
+ function stop(){
+   if(clock)clock.cancel(frame);else cancelAnimationFrame(frame)
+   frame=0;running=false;controls()
+ }
+ function seek(n){seen=true;stop();pos=Math.max(0,Math.min(12,n));q=0;paint()}
+ function tick(time){
+   if(!running)return
+   q+=Math.min(100,Math.max(0,time-last))/1390;last=time
+   if(q>=1){pos++;q=0;if(pos===12)stop();paint()}
+   else if(!media.matches)show(q)
+   if(running)schedule()
+ }
+ function start(){
+   if(running)return
+   if(pos===12)seek(0)
+   seen=true;running=true;last=now();controls();schedule()
+ }
+ play.onclick=()=>running?stop():start()
+ m('step').onclick=()=>seek(pos+1)
+ m('reset').onclick=()=>seek(0)
+ slider.oninput=()=>seek(Number(slider.value));slider.onpointerdown=stop
+ media.addEventListener('change',()=>seek(pos))
+ root.hidden=false;paint()
+ if(clock)clock.start(start)
+ else{
+   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)stop()
+    else if(!seen&&!media.matches&&e.intersectionRatio>.42)start()
+   },{threshold:[0,.43]}).observe(root)
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ }
+}
+memoryExperiment()
+
+// The camera follows the same gates from two feedback loops to a single site.
+// Assembly stages reveal the wiring. Only stages 4 and 5 advance the model.
+function twoMemories(){
+ const el=name=>document.getElementById('am-'+name)
+ const root=el('demo'),ring=el('ring'),space=el('space'),slider=el('slider'),play=el('play')
+ const clock=window.APFReader?.scene(root)||null
+ const now=()=>clock?clock.now():performance.now()
+ const mod=makeRingModel(),frames=mod.run(0)
+ const stops=[...el('stops').children],keys=[0,8.7,13.7,18.7,23.7,32]
+ const scenes=[
+   [0,'Two loops can remember','Start on the right. When 3 is marked it keeps 2 clear, and 2 lets 3 stay marked. The pair on the left can hold a choice of its own.'],
+   [4,'Who sets 0 and 4?','Gates 0 and 4 both read the center input a. Gate 0 also reads 7, and 4 reads 6. The left pair can now influence the right.'],
+   [9,'Close the return path','Gate 1 reads 0 and 2, then feeds 6. Gate 5 reads 4 and 3, then feeds 7. Now the right pair can influence the left.'],
+   [14,'First flip · the right pair','We clear a. Gate 7 keeps 0 clear, but 4 can now light up. Watch 3 switch off and 2 switch on. The left pair holds.'],
+   [19,'Second flip · the left pair','We mark a again. Gate 4 goes dark, 5 lights up and the left pair switches. The input is back where it began. Both memories have changed.'],
+   [24,'One ring at one site','Keep your eye on the gold circle. It encloses all eight gates. The six bright links lead to the nearest sites along the three axes of our grid.']
+ ]
+ const blue='#91d2ff',green='#a2f2d6',amber='#ffd188',dark='#102337'
+ const tint=i=>i===2||i===3?green:i===6||i===7?blue:amber
+ const group=g=>draw(g,'g')
+ const circle=(g,r,fill,stroke='none',w=0)=>draw(g,'circle',{r,fill,stroke,'stroke-width':w})
+ const move=(g,x,y,s=1)=>set(g,'transform','translate('+x+' '+y+') scale('+s+')')
+ const fade=(g,a)=>set(g,'opacity',Math.round(a*1000)/1000)
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const mix=(a,b,q)=>a+(b-a)*q
+ const ease=x=>{const u=clamp(x);return u*u*(3-2*u)}
+ const at=(a,b)=>ease((t-a)/(b-a))
+ const halo=circle(ring,220,'url(#am-bloom)')
+ const shell=circle(ring,213,'#0b1e32',amber,3)
+ const orbit=circle(ring,182,'none','#6b98b5',1.6)
+ set(orbit,'stroke-dasharray','4 10')
+ const wireLayer=group(ring),pulses=group(ring),gates=group(ring),labels=group(ring)
+ for(const [x,color,name] of [[-111,blue,'Second pair'],[111,green,'First pair']]){
+   draw(labels,'text',{x,y:-163,fill:color,'font-size':22,'font-weight':600},name)
+ }
+ const origin={2:[111,-92],3:[111,92],6:[-111,92],7:[-111,-92]}
+ const lights=[6,7,2,3].map(i=>{
+   const b=document.createElement('b')
+   b.style.setProperty('--am-color',tint(i));b.textContent=i
+   el(i<4?'lights-r':'lights-l').append(b)
+   return {i,b}
+ })
+ const nodes=Array.from({length:9},(_,i)=>{
+   const g=group(gates),color=tint(i)
+   const glow=circle(g,52,'url(#am-glow)')
+   const outline=circle(g,30,'none',amber,2.3)
+   set(outline,'stroke-dasharray','6 5')
+   const disc=circle(g,22,dark,color,2.6)
+   const text=draw(g,'text',{x:0,y:8.3,'font-size':i===8?28:24,'font-style':i===8?'italic':'normal','font-weight':600},i===8?'a':i)
+   set(g,'data-gate',i)
+   const ang=i*Math.PI/4
+   return {i,g,color,glow,outline,disc,text,x:i===8?0:182*Math.sin(ang),y:i===8?0:-182*Math.cos(ang)}
+ })
+ // Absolute control points for the longer leads. Each of the two feedback
+ // arcs between a pair bends in the opposite sense as the pair rotates.
+ const bends={'70':[-80,-186],'64':[-73,52],'02':[68,-52],'43':[80,186],
+              '01':[80,-186],'21':[179,-81],'45':[-80,186],'35':[-6,60],
+              '16':[-32,-92],'57':[-66,0],'80':[2,-96],'84':[-2,96]}
+ const timeOf={'80':5.45,'84':5.45,'70':5.82,'64':5.82,'02':6.86,'43':6.86,
+               '01':9.8,'21':9.8,'45':9.8,'35':9.8,'16':11.1,'57':11.1}
+ const wires=mod.leads.flatMap((pair,dst)=>pair.map(src=>{
+   const key=''+src+dst,g=group(wireLayer)
+   set(g,'data-src',src);set(g,'data-dst',dst)
+   const attrs={fill:'none','stroke-linecap':'round'}
+   const under=draw(g,'path',{...attrs,stroke:'#102338','stroke-width':7.7})
+   const line=draw(g,'path',{...attrs,'stroke-width':2.5})
+   const arrow=draw(g,'path',{d:'M0 0L-13 -6L-10 0L-13 6Z'})
+   const dot=circle(pulses,5,dark,tint(src),2)
+   return {key,src,dst,g,under,line,arrow,dot,loop:!(key in timeOf)}
+ }))
+ function route(w,positions,u){
+   const [x,y,r]=positions[w.src],[X,Y,R]=positions[w.dst]
+   const delta=Math.hypot(X-x,Y-y)
+   const bend=mix(117,57,u)
+   const [a,b]=bends[w.key]||[(x+X)/2-(Y-y)*bend/delta,(y+Y)/2+(X-x)*bend/delta]
+   const unit=(x,y)=>[x/Math.hypot(x,y),y/Math.hypot(x,y)]
+   const [dx,dy]=unit(a-x,b-y),[ex,ey]=unit(X-a,Y-b)
+   const d='M'+(x+dx*(r+3))+' '+(y+dy*(r+3))+'Q'+a+' '+b+' '+(X-ex*(R+4))+' '+(Y-ey*(R+4))
+   set(w.under,'d',d);set(w.line,'d',d)
+   w.len=w.line.getTotalLength()
+ }
+ function trace(w,arrive,color,thickness){
+   const len=w.len*arrive
+   const p=w.line.getPointAtLength(len),q=w.line.getPointAtLength(Math.max(0,len-3))
+   for(const path of [w.line,w.under])set(path,'stroke-dasharray',Math.max(.1,len-7)+' '+(w.len+10))
+   set(w.arrow,'transform','translate('+p.x+' '+p.y+') rotate('+(Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI)+')')
+   set(w.arrow,'fill',color);set(w.line,'stroke',color);set(w.line,'stroke-width',thickness)
+ }
+ // Orthographic view of three independent lattice directions. The six
+ // highlighted links meet at the very same site as the enclosed network.
+ const mesh=group(space),star=group(space),dots=group(space),points=[],links=[]
+ const map=new Map()
+ for(let z=-2;z<=2;z++)for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){
+   const d=Math.abs(x)+Math.abs(y)+Math.abs(z)
+   const g=group(dots),near=d===1
+   if(near){
+     circle(g,24,'url(#am-bloom)')
+     circle(g,11,'#10324c','#84bcdf',1.5)
+     set(g,'data-neighbor','true')
+   }
+   if(d)circle(g,near?5.6:3.65,near?'#beebff':'#7ab9dc')
+   const v={x,y,z,d,g}
+   points.push(v);map.set([x,y,z].join(','),v)
+   for(const idx of [[x-1,y,z],[x,y-1,z],[x,y,z-1]]){
+     const h=map.get(idx.join(','))
+     if(!h)continue
+     const lit=d===0||h.d===0
+     const line=draw(lit?star:mesh,'line',{stroke:lit?amber:'#699bb9','stroke-width':lit?3.1:1.3,'stroke-linecap':'round'})
+     if(lit)set(line,'data-link','true')
+     links.push({line,h,v,lit})
+   }
+ }
+ function project(z){
+   const yaw=mix(.19,.57,z),pitch=mix(.26,.45,z),unit=126/(.34+.66*z)
+   const c=Math.cos(yaw),s=Math.sin(yaw),v=Math.sin(pitch),w=Math.cos(pitch)
+   for(const p of points){
+     const r=p.x*s+p.y*c
+     p.X=unit*(p.x*c-p.y*s);p.Y=unit*(r*v-p.z*w)
+     const depth=w*r+v*p.z
+     const dist=Math.hypot(p.X,p.Y)
+     p.a=p.d<=1?1:clamp(.56+.11*depth)*ease((248-dist)/95)*ease((dist-38)/39)
+     move(p.g,p.X,p.Y,1+.056*depth)
+     fade(p.g,p.a)
+   }
+   for(const {h,v,line,lit} of links){
+     set(line,'x1',h.X);set(line,'y1',h.Y);set(line,'x2',v.X);set(line,'y2',v.Y)
+     fade(line,lit?1:.62*(h.a+v.a)/2)
+   }
+ }
+ let t=0,stage=-1,frameNo=-1,playing=false,handle=0,previous=0,seen=false,shape=-1,lastZoom=-1
+ const stageAt=x=>scenes.reduce((a,r,i)=>x>=r[0]?i:a,0)
+ function controls(){
+   play.textContent=playing?'Pause':t>=32?'Replay':'Play'
+   el('back').disabled=stage===0&&t===0
+   el('next').disabled=stage===5&&t>=keys[5]
+ }
+ function narrative(n){
+   const [,heading,copy]=scenes[n]
+   root.dataset.stage=n
+   el('count').textContent='0'+(n+1)+' / 06'
+   el('heading').textContent=heading
+   const pieces=copy.split(/\ba\b/)
+   el('text').replaceChildren(...pieces.flatMap((piece,j)=>{
+     if(!j)return [piece]
+     const variable=document.createElement('em');variable.textContent='a'
+     return [variable,piece]
+   }))
+   el('detail').textContent=heading+'. '+copy
+   const names=n===5?['Our site','Neighbor','Link']:['Unmarked','Marked','Signal']
+   Array.from(el('legend').children).forEach((item,j)=>item.textContent=names[j])
+   stops.forEach((button,i)=>set(button,'aria-pressed',n===i))
+   if(seen)el('notice').textContent=heading+'. '+copy
+ }
+ function paint(){
+   const n=stageAt(t),changed=n!==stage
+   if(changed){stage=n;narrative(n)}
+   const zoom=at(25.15,30.7),close=at(24,25.45)
+   const u=at(4,5.65),vis=[at(5.15,5.88),at(9.1,9.94),1,1,at(5.15,5.88),at(9.1,9.94),1,1,at(4.95,5.7)]
+   const step=(start)=>5*clamp((t-start)/4.06)
+   const progress=step(14.1)+step(19.1),k=Math.floor(progress+1e-6),part=Math.max(0,progress-k)
+   const s=frames[k].s,fresh=frames[k].changed[0],next=frames[k+1]?.changed[0]
+   const positions=nodes.map(({i,x,y})=>{
+     const [X,Y]=origin[i]||[x,y]
+     return [mix(X,x,u),mix(Y,y,u),origin[i]?mix(33,22,u):22]
+   })
+   const geometry=shape!==u
+   if(geometry){
+     for(const w of wires)route(w,positions,u)
+     shape=u
+   }
+   if(zoom!==lastZoom||changed){
+     const scale=mix(1,.232,zoom)
+     move(ring,0,0,scale);fade(space,at(25.15,28.5))
+     if(zoom>0)project(zoom)
+     set(shell,'stroke-width',2.6/scale)
+     lastZoom=zoom
+   }
+   fade(shell,close);fade(halo,1-zoom);fade(orbit,.65*at(10,12.3)*(1-zoom))
+   fade(labels,1-at(4,4.7))
+   const shift=part>0&&part<1, flash=shift||frameNo!==k
+   const quiet=stage<3&&!media.matches
+   for(const w of wires){
+     const arrive=w.loop?1:at(timeOf[w.key],timeOf[w.key]+1.05)
+     if(!arrive){fade(w.g,0);fade(w.dot,0);continue}
+     const active=shift&&fresh===w.src&&(next===w.dst||fresh===8)
+     const newWire=!w.loop&&t<timeOf[w.key]+1.65
+     const pathFocus=!w.loop&&((n===1&&timeOf[w.key]<9)||(n===2&&timeOf[w.key]>9))
+     const color=active||newWire||pathFocus?amber:w.loop?tint(w.src):'#b2cfe8'
+     const opacity=active||newWire?1:pathFocus?.88:w.loop?mix(1,.92,u):.62
+     fade(w.g,Math.min(1,arrive*6)*opacity)
+     if(geometry||w.color!==color||w.arrive!==arrive||w.active!==active){
+       trace(w,arrive,color,active?4.1:w.loop?2.9:2.35)
+       w.arrive=arrive;w.color=color;w.active=active
+     }
+     const drift=quiet&&w.loop&&stage===0
+     const moving=active||drift||newWire
+     fade(w.dot,moving?1:0)
+     if(moving){
+       const frac=active?part:drift?((t/2.35)%1):arrive*.88
+       const point=w.line.getPointAtLength(frac*Math.max(0,w.len-12))
+       move(w.dot,point.x,point.y,active?1.38:drift?1.24:1)
+       set(w.dot,'stroke',color);set(w.dot,'fill',s[w.src]?color:dark)
+     }
+   }
+   for(const {i,g,glow,outline,disc,text,color} of nodes){
+     const [x,y,r]=positions[i],blink=fresh===i&&k>0&&n<5
+     const pulse=blink?(1-part)*.1:0
+     move(g,x,y,(r/22)*(.7+.3*vis[i]+pulse)*(1+zoom*.18))
+     fade(g,vis[i]);fade(text,1-ease(zoom/.66))
+     fade(glow,blink?.9-.7*part:0);fade(outline,blink?.92:0)
+     if(flash||changed){
+       set(disc,'fill',s[i]?color:dark);set(text,'fill',s[i]?dark:color)
+       set(g,'data-bit',s[i])
+     }
+   }
+   if(k!==frameNo||changed){
+     frameNo=k;root.dataset.frame=k;root.dataset.values=s.join('')
+     for(const {i,b} of lights){
+       b.classList.toggle('on',!!s[i]);set(b,'aria-label',i+(s[i]?' marked':' unmarked'))
+     }
+     set(slider,'aria-valuetext',scenes[n][1]+'. Marked gates '+s.slice(0,8).flatMap((bit,i)=>bit?[i]:[]).filter(i=>vis[i]>0).join(', '))
+   }
+   slider.value=t
+   controls()
+ }
+ function queue(){handle=clock?clock.frame(tick):requestAnimationFrame(tick)}
+ function pause(){
+   if(clock)clock.cancel(handle);else cancelAnimationFrame(handle)
+   playing=false;handle=0;controls()
+ }
+ function seek(x){seen=true;pause();t=Math.min(32,Math.max(0,x));paint()}
+ function tick(stamp){
+   if(!playing)return
+   t=Math.min(32,t+Math.max(0,Math.min(100,stamp-previous))/1000);previous=stamp
+   paint()
+   if(t>=32)pause()
+   else queue()
+ }
+ function start(){
+   if(playing)return
+   if(t>=32)seek(0)
+   playing=true;seen=true;previous=now();controls();queue()
+ }
+ play.onclick=()=>playing?pause():start()
+ el('back').onclick=()=>seek(keys[Math.max(0,stage-1)])
+ el('next').onclick=()=>seek(keys[Math.min(5,stage+1)])
+ stops.forEach((b,n)=>b.onclick=()=>seek(keys[n]))
+ slider.oninput=()=>seek(Number(slider.value))
+ slider.onpointerdown=pause
+ media.addEventListener('change',()=>{pause();paint()})
+ root.hidden=false;paint()
+ if(clock)clock.start(start)
+ else{
+   let autoResume=false
+   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+     const e=entries[entries.length-1]
+     if(!e.isIntersecting){if(playing){autoResume=true;pause()}}
+     else if(e.intersectionRatio>=.35&&(autoResume||!seen&&!media.matches)){autoResume=false;start()}
+   },{threshold:[0,.35]}).observe(root)
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ }
+}
+twoMemories()
+
+
 })()

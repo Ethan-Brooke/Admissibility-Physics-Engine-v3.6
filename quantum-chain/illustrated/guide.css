@@ -733,3 +733,299 @@ section:not(#occupant){padding-block:clamp(32px,4.2vw,61px) 24px}
 }
 @media(max-width:365px){#pr-demo #pr-step{padding-inline:3px;font-size:12px}#pr-demo #pr-play{min-width:74px}}
 @media(max-height:700px) and (max-width:660px){#pr-demo[data-mode="3"] #pr-diagram{height:187px}}
+
+/* Coupled inverters. The two lights use the same vertical scale as the traces. */
+#pr-demo .pr-guide{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);font:400 .9375rem/1.2 "Segoe UI",system-ui,sans-serif;color:#dcebf6;--pitch:32px;--lamp:25px;margin:5px auto 0}
+#pr-demo .pr-arrows,#pr-demo .pr-rows{display:grid;grid-template-rows:repeat(2,var(--pitch));align-items:center}
+#pr-demo .pr-arrows>div{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#pr-demo .pr-arrows svg{height:16px;width:38px;fill:none;flex:none;stroke:#f6d08d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+#pr-demo .pr-invert svg{stroke:#91d3ff}
+#pr-diagram[data-phase="feed"]+.pr-guide .pr-pass{color:#ffda9d}
+#pr-diagram[data-phase="read"]+.pr-guide .pr-invert{color:#a9e2ff}
+#pr-diagram[data-phase="feed"]+.pr-guide .pr-pass svg,#pr-diagram[data-phase="read"]+.pr-guide .pr-invert svg{filter:drop-shadow(0 0 3px currentColor)}
+#pr-levels{display:flex;align-items:center;gap:7px;border-left:1px solid #36526a;padding-left:clamp(10px,1.5vw,22px)}
+#pr-demo .pr-rows{text-align:right;padding-right:3px}
+#pr-demo .pr-track{position:relative;width:var(--lamp);height:calc(2 * var(--pitch));background:linear-gradient(#45647e,#45647e) center / 1px var(--pitch) no-repeat}
+#pr-demo .pr-track:before,#pr-demo .pr-track:after{content:"";position:absolute;top:25%;left:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#648099}
+#pr-demo .pr-track:after{top:75%}
+#pr-demo .pr-track span{position:absolute;display:grid;place-items:center;z-index:1;top:calc((var(--pitch) - var(--lamp)) / 2);left:0;border-radius:50%;width:var(--lamp);height:var(--lamp);box-sizing:border-box;font:650 .875rem/1 "Segoe UI",system-ui,sans-serif;border:2px solid var(--signal);background:var(--signal);color:#102035;box-shadow:0 0 10px color-mix(in srgb,var(--signal) 27%,transparent)}
+#pr-lamp2{--signal:#90d0ff}
+#pr-lamp3,#pr-demo[data-mode="0"] #pr-lamp2{--signal:#a7f4d6}
+#pr-demo .pr-track span[data-value="0"]{transform:translateY(var(--pitch));color:var(--signal);background:#102035;box-shadow:none}
+#pr-demo[data-mode="0"] .pr-track:last-child,#pr-demo[data-mode="0"] .pr-key .pr-edit-key{display:none}
+#pr-demo .pr-key .pr-edit-key{gap:5px}
+#pr-demo .pr-key .pr-edit-key b{width:2px;height:15px;background:repeating-linear-gradient(#f6d08d 0 4px,transparent 4px 6px)}
+@media (prefers-reduced-motion:no-preference){
+ #pr-demo .pr-track span{transition:transform .18s ease-out,background-color .14s,color .14s}
+}
+@container pr-visual (max-width:345px){
+ #pr-demo .pr-guide{font-size:.875rem;gap:9px;--pitch:29px;--lamp:23px}
+ #pr-demo #pr-levels{padding-left:9px;gap:5px}
+ #pr-demo .pr-rows{padding-right:1px}
+ #pr-demo .pr-arrows>div{gap:6px}
+ #pr-demo .pr-arrows svg{width:30px}
+}
+@container pr-visual (max-width:266px){
+ #pr-demo .pr-guide{gap:6px}
+ #pr-demo #pr-levels{padding-left:6px;gap:4px}
+ #pr-demo .pr-arrows svg{width:25px}
+}
+#pr-demo .pr-visual{container:pr-visual / inline-size}
+#pr-demo .pr-log{container:pr-chart / inline-size}
+@container pr-chart (max-width:295px){
+ #pr-demo .pr-key{flex-wrap:wrap;row-gap:5px;column-gap:8px}
+ #pr-demo .pr-key .pr-edit-key{margin-inline:auto}
+}
+
+/* Give the two gold input traces their own space and retain the output scale. */
+#pr-demo[data-mode="2"] #pr-plot{max-height:303px}
+#pr-demo #pr-vertices .pr-port .pr-action{fill:#f6d08d;font-size:18px;font-weight:500}
+#pr-demo #pr-vertices .pr-port:hover .pr-action,#pr-demo #pr-vertices .pr-port:focus-visible .pr-action{fill:white}
+#pr-demo #pr-vertices .pr-port[role="button"]{touch-action:manipulation}
+#pr-demo #pr-vertices #pr-node-0 .pr-action{text-anchor:start}
+#pr-demo #pr-vertices #pr-node-4 .pr-action{text-anchor:end}
+@media(max-width:850px){
+ #pr-demo[data-mode="2"] #pr-plot{max-height:238px}
+}
+@media(max-width:660px){
+ #pr-demo[data-mode="2"] #pr-plot{max-height:192px}
+ #pr-demo #pr-vertices .pr-port .pr-action{font-size:19px}
+ #pr-demo[data-mode="2"] #pr-diagram{height:clamp(205px,27svh,254px)}
+}
+@media(max-width:660px) and (max-height:700px){
+ #pr-demo[data-mode="2"] #pr-plot{max-height:144px}
+ #pr-demo[data-mode="2"] #pr-diagram{height:185px}
+}
+/* From memory to the modulator */
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes button{min-width:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory{scroll-margin-top:12px;border-top:1px solid #31475c;padding-top:26px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(18px,4vw,64px)}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro h3{font-size:clamp(1.65rem,2.6vw,2.4rem);line-height:1.1;color:#f7fbff;margin:8px 0 0;max-width:21ch;letter-spacing:-.035em}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro p,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion p,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples p{margin:0;line-height:1.54;color:#d2e2f1;font-size:1.04rem}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion{align-items:start}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion strong{color:#fff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-ref,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples .rg-book{font-size:.9rem;line-height:1.48;color:#adbed0;margin-top:13px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo[hidden]{display:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory #mem-demo{border:1px solid #2b455e;background:linear-gradient(135deg,#13283d,#0c1b2a);border-radius:17px;padding:clamp(14px,2.2vw,28px);width:100%;max-width:none;margin:22px 0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-main{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:center}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo svg{display:block;width:100%;height:auto;max-height:295px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo svg text{font:600 19px "Segoe UI",system-ui,sans-serif}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-grid text{text-anchor:middle}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-port text{fill:#f7d38d;font-weight:500}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-note,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-buttons,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-seek,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-footer,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare{display:flex;align-items:center;gap:10px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-note{font-size:.9rem;color:#bbd1e2;justify-content:space-evenly;line-height:1.35;margin-top:6px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key span:first-child{color:#ffd992}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key span:nth-child(2){color:#91d3ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key span:last-child,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-story strong{color:#a7f4d6}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-footer,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare{border-top:1px solid #314961;padding-top:15px;margin-top:18px;justify-content:space-between}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-story{font-size:1rem;line-height:1.45;max-width:53ch;min-height:3em;color:#e4eff8}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;gap:8px;font:550 .95rem/1.2 "Segoe UI",system-ui,sans-serif;color:#d5e9f8;border:1px solid #395972;background:#12283c;border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button:disabled{opacity:.5;cursor:default}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button:hover,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button[aria-pressed=true],:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button:hover,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button[aria-pressed=true]{background:#234663;color:#fff;border-color:#77b5d8}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-play{min-width:96px;background:#a4dcff;color:#092035;border-color:transparent}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-seek{margin:6px 0 -6px;color:#bfd1df;font-size:.9rem;font-variant-numeric:tabular-nums}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-timeline{display:block;height:36px;flex:1;width:100%;min-width:0;margin:0;padding:0;cursor:pointer;accent-color:#a1d9ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-count{min-width:6em;text-align:right}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare>span{margin-right:auto;color:#d1e7f6;font-weight:500}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-bit,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-detail .rg-dot,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-lamp{display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid var(--signal);border-radius:50%;color:var(--signal);font-weight:650;line-height:1;font-size:14px;background:#102035}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo [data-i="2"]{--signal:#90d0ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo [data-i="3"]{--signal:#a7f4d6}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-bit[data-on="1"],:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-detail .rg-dot[data-on="1"],:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-lamp[data-on="1"]{color:#0b1d2d;background:var(--signal)}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-stage{grid-template-columns:46% 1fr;gap:4%;margin:8px 0 14px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network{height:auto;max-height:420px;scroll-margin-top:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first[hidden]{display:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first{display:flex;justify-content:space-between;position:relative;isolation:isolate;margin:8px 0;gap:4px;flex-wrap:nowrap}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first:before{content:"";position:absolute;z-index:-1;left:6%;right:6%;top:50%;height:1px;background:#496479}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button{display:inline-grid;place-items:center;background:#102236;border:1px solid #486681;font-size:1.03rem;color:#b8cbdf;border-radius:50%;padding:0;width:44px;min-width:44px;min-height:44px;height:44px;font-weight:600}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button:first-child{font:italic 1.4rem Georgia,serif;color:#ffdb94}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button[data-past=true]{background:#274157;color:#eff8ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button:hover,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button[aria-pressed=true]{color:#142238;background:#ffdc9b;border-color:#ffdc9b;box-shadow:0 0 18px #ffda991e}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-route-title,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b3cbdf;font-size:.9rem;line-height:1.35}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-route-title{margin-top:13px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-detail{display:flex;align-items:center;gap:9px;min-height:44px;color:#d7e8f7;font-size:1rem}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-detail span:nth-child(4){margin:0 3px 0 7px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-detail .rg-dot{width:27px;height:27px;font-size:16px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key{flex-wrap:wrap;justify-content:start;gap:8px 22px;margin-top:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key span{display:flex;align-items:center;gap:6px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key span:before{content:"";width:23px;border-top:2px solid #f6d08d}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key span+span:before{border-top:2px dashed #91d3ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope{border-top:1px solid #2c455d;padding-top:14px;margin-top:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope-head strong{font-weight:600;font-size:1.12rem;color:white}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope #rg-plot{width:100%;max-height:none;height:auto;display:block;overflow:visible}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope .rg-scale{margin-top:6px;font-size:.9rem}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples{border-block:1px solid #2b455e;padding:24px 0;grid-template-columns:1.25fr 1fr}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples h3{margin-bottom:10px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples .rg-book a{color:#9cdaff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples .rg-visit-head{color:#deecf8;font-weight:600;margin-bottom:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits{display:grid;grid-template-columns:auto repeat(5,1fr);gap:6px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-row-key,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button{display:grid;grid-template-rows:repeat(4,27px);gap:3px;justify-items:center;align-items:center;padding:4px 0;font-size:1rem}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-row-key{font-size:.88rem;color:#d8e9f9;border-block:1px solid transparent}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-lamp{width:15px;height:15px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples .rg-visit-key{font-size:.9rem;color:#bfd3e7;line-height:1.4;margin-top:10px}
+@media(max-width:900px){
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples{grid-template-columns:1fr;gap:13px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro h3{max-width:30ch}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-footer,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare{flex-wrap:wrap;justify-content:center;gap:9px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare>span,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-story{width:100%;max-width:none}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-buttons{width:100%}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button{flex:1}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-stage{grid-template-columns:1fr;gap:10px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network{height:clamp(260px,39svh,384px)}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-right{max-width:540px;width:100%;margin:auto}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples .rg-visits{width:100%;max-width:520px}
+}
+@media(max-width:660px){
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-main{grid-template-columns:1fr;gap:12px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory #mem-demo{margin:15px 0;padding:12px;border-radius:14px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-net{max-height:230px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-note,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key{font-size:.875rem;margin:0}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-footer,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare{padding-top:10px;margin-top:10px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button{font-size:.9rem;gap:6px;padding:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-play{min-width:78px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-buttons{gap:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-story{min-height:4.25em;font-size:.97rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare>span{font-size:.95rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key{margin-top:4px;font-size:.84rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-route-title{margin-top:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope-head{flex-wrap:wrap;font-size:.85rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope-head strong{font-size:1rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope .rg-scale{font-size:.86rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits{gap:4px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope{padding-top:10px;margin-top:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-walk{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-route-title{grid-column:1/-1}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first{grid-column:1/-1;margin-bottom:1px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-detail{grid-column:1/-1;justify-content:center}
+}
+@media(max-width:365px){
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory #mem-demo{padding:10px 8px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-main{gap:10px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare{gap:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare button{padding-inline:4px;gap:4px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-net{max-height:186px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-key{font-size:.84rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare>span{font-size:.9rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes button{font-size:12.5px}
+}
+@media print{#memory #mem-demo,#rg-demo .rg-scope{break-inside:avoid}}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first[hidden]{display:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button{background:#11243b}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button[data-past=true]{color:#c3dcea;background:#20374f}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button[aria-pressed="true"]{color:#15202d;background:#ffdb93;border-color:#ffdb93}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button:focus-visible,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button:focus-visible,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-plot{touch-action:pan-y;cursor:crosshair;max-height:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-hint{color:#bcd2e5;font-size:.9rem;margin:9px 0 0;line-height:1.4}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-read{padding-bottom:8px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-say{padding-top:9px;min-height:5em;line-height:1.45;margin:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network [data-path="past"]{stroke:#c4934e;opacity:.69;stroke-width:2.2}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network [data-path="live"]{stroke:#ffdb93;opacity:1;stroke-width:3.4;filter:drop-shadow(0 0 2px #e89d4460)}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network [data-path="other"]{stroke:#edc98e;opacity:.64;stroke-width:1.85}
+
+
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples>div{min-width:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button{min-width:0;border-radius:11px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-row-key{padding-right:3px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro h3{max-width:24ch}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare button[aria-pressed=true]{border-color:#94dfff;background:#1b415a}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-main{min-width:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-step:disabled{opacity:.7}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button{border-radius:9px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-plot{overflow:visible}
+@media(max-width:660px){
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network{height:clamp(232px,37svh,329px)}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key{justify-content:space-between;font-size:.83rem;gap:5px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scope-head strong{font-size:1rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-say{min-height:4.9em;font-size:.95rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-stage{gap:6px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first{gap:3px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-route-title{margin-top:5px;font-size:.875rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-controls{width:100%}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-read{padding-bottom:4px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-path-key span:before{width:17px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-legend{margin-top:0}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes{grid-template-columns:1fr 1fr 1.15fr}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes button{padding-inline:2px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits button,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-row-key{padding:3px 0}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-visits .rg-row-key{font-size:.83rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo button{font-size:.9rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro h3{margin-top:2px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-intro p,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #memory .mem-conclusion p,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo+.rg-samples p{font-size:1rem}
+}
+@media(max-width:365px){
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-network{height:244px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo #rg-first button{width:40px;min-width:40px;min-height:40px;height:40px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #rg-demo .rg-scale{font-size:.82rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #pr-demo .pr-modes button{font-size:12.5px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-compare button{font-size:.86rem}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-buttons button{padding-inline:4px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo .mem-bit{width:22px;height:22px}
+ :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #mem-demo #mem-play{min-width:71px}
+}
+
+#rg-demo #rg-network [data-path="dim"]{opacity:.24;stroke-width:1.45}
+
+:is(#walkthrough #lab-ring,#ring) #rg-demo+.rg-samples p+p{margin-top:12px}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-say{min-height:5.1em}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-plot{max-height:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories{display:block;container-type:inline-size;position:relative;grid-column:1/-1;width:100%;margin:clamp(42px,6vw,74px) auto 1.5rem;padding:0;scroll-margin-top:78px;max-width:1080px;text-align:left}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories .am-intro,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories .am-bottom{max-width:720px;margin:0 auto}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories .am-kicker{display:block;color:#94d6ff;font:700 12px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories #am-title{font:600 clamp(24px,2.4vw,33px)/1.16 system-ui,sans-serif;color:#f7fbff;letter-spacing:-.025em;margin:.35rem 0 .8rem}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories p{font:400 16px/1.58 system-ui,sans-serif;color:#deebf9;margin:.8rem 0 0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories a{color:#a4deff;text-decoration:underline;text-underline-offset:3px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #two-memories strong{color:#f4faff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo[hidden]{display:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo{margin:1.35rem 0 1rem;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(308px,1fr);padding:clamp(14px,2.4vw,26px);align-items:center;gap:clamp(16px,2.5vw,32px);background:radial-gradient(ellipse at 25% 35%,#17324a 0%,#12263a 41%,#0f1f30 83%);border:1px solid #304960;border-radius:18px;overflow:hidden;box-sizing:border-box;scroll-margin-top:72px;font:400 16px/1.45 system-ui,sans-serif;color:#e0effb;font-variant-numeric:tabular-nums}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo *{box-sizing:border-box}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-visual{min-width:0;position:relative}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-view{display:block;width:100%;height:auto;max-height:470px;overflow:visible;touch-action:pan-y}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo svg text{font-family:system-ui,sans-serif;text-anchor:middle;letter-spacing:0;user-select:none}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend{display:flex;justify-content:center;gap:clamp(10px,1.15vw,20px);font:500 13px/1.3 system-ui,sans-serif;align-items:center;margin-top:8px;min-height:18px;color:#dcebf8}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend span:before{content:"";display:inline-block;border:2px solid #a6edd6;border-radius:100%;width:9px;height:9px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend span:nth-child(2):before{background:#a6edd6}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend span:last-child:before{border:0;background:#ffd48c;clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%);width:20px;height:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo[data-stage="5"] .am-legend span:first-child:before{border-color:#ffd48c}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo[data-stage="5"] .am-legend span:nth-child(2):before{border-color:#9ad9ff;background:#9ad9ff}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo[data-stage="5"] .am-legend span:last-child:before{clip-path:none;height:2px;width:16px;border-radius:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-side{min-width:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-heading{display:block;font:600 clamp(21px,1.8vw,25px)/1.22 system-ui,sans-serif;margin:6px 0;color:white;letter-spacing:-.022em}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-text{font:400 16px/1.5 system-ui,sans-serif;color:#e3edf8;margin:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-copy{min-height:176px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values{display:flex;justify-content:space-evenly;align-items:center;gap:10px;border-block:1px solid #304961;padding:12px 0;color:#d9eaf9;font:500 14px/1.3 system-ui,sans-serif}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values div,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values span{display:flex;align-items:center;gap:6px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values b{display:grid;width:27px;height:27px;border:2px solid var(--am-color);border-radius:100%;place-items:center;font:650 15px/1 system-ui,sans-serif;color:var(--am-color)}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values b.on{background:var(--am-color);color:#0d1c2e}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-slider{appearance:auto;display:block;height:28px;background:none;accent-color:#a2dbff;padding:0;width:100%;margin:12px 0 0;cursor:pointer;touch-action:pan-y}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-stops,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-buttons{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;margin:0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo button{min-width:0;padding:0;cursor:pointer;background:none;border:1px solid transparent;border-radius:7px;min-height:38px;font:500 13px/1.15 system-ui,sans-serif;color:#bdd6eb;letter-spacing:0;white-space:nowrap;touch-action:manipulation}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-stops button[aria-pressed="true"]{color:#ffe0a6;background:#4c3e293f;border-color:#99794c}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-buttons{grid-template-columns:1.12fr 1fr 1fr;gap:8px;margin-top:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-buttons button{font:600 15px/1.2 system-ui,sans-serif;background:#12293e;color:#e8f1fc;border:1px solid #385b75;min-height:44px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-buttons #am-play{background:#a1dbff;color:#0b2133}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo button:disabled{opacity:.48;cursor:default}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo button:enabled:hover{background:#24445f}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo button:focus-visible,:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo input:focus-visible{outline:2px solid #ffc775;outline-offset:1px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container(max-width:726px){
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo{grid-template-columns:1fr;padding:14px;gap:16px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-view{max-height:345px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-copy{min-height:143px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values{padding:9px 0}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-buttons{margin-top:9px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-slider{margin-top:5px}
+}
+@media(max-width:420px){
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo{padding:11px;gap:13px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-copy{min-height:146px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-text{font-size:15px;line-height:1.43}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-stops button{font-size:12px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend{font-size:12px}
+}
+@media(max-width:360px){
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-legend{font-size:11px;gap:8px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-values b{width:23px;height:23px;font-size:14px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-copy{min-height:168px}
+:is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-stops button{font-size:11px}
+}

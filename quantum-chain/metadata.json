@@ -482,16 +482,16 @@
     {
       "path": "quantum-chain/illustrated/index.html",
       "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
-      "title": "From the strip to the quarter turn | Admissibility Physics",
+      "title": "From a distinction to a quarter turn | Admissibility Physics",
       "name": "From the strip to the quarter turn",
-      "description": "Follow a Möbius strip through two laps, watch a mark alternate, then build a ring of eight marks. Six interactive chapters introduce the Quantum Chain.",
+      "description": "Cross a boundary, follow an arrow on a Möbius strip and explore feedback, coupled gates and quarter turns in six interactive demonstrations.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "LearningResource",
         "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
-        "name": "From the strip to the quarter turn",
-        "description": "Follow a Möbius strip through two laps, watch a mark alternate, then build a ring of eight marks. Six interactive chapters introduce the Quantum Chain.",
+        "name": "From a distinction to a quarter turn",
+        "description": "Cross a boundary, follow an arrow on a Möbius strip and explore feedback, coupled gates and quarter turns in six interactive demonstrations.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
@@ -505,42 +505,42 @@
           "url": "https://admissibilityphysics.com/quantum-chain/"
         },
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-23",
         "learningResourceType": "Interactive walkthrough",
         "hasPart": [
           {
             "@type": "WebPageElement",
-            "name": "The occupant",
-            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#occupant",
+            "name": "Crossing and Boolean inversion",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#crossing",
             "position": 1
           },
           {
             "@type": "WebPageElement",
-            "name": "The law of crossing",
-            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#crossing",
+            "name": "Position and orientation on a Möbius strip",
+            "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#occupant",
             "position": 2
           },
           {
             "@type": "WebPageElement",
-            "name": "Re-entry",
+            "name": "Feedback and oscillation",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#re-entry",
             "position": 3
           },
           {
             "@type": "WebPageElement",
-            "name": "The pair",
+            "name": "Two coupled inverters",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#pair",
             "position": 4
           },
           {
             "@type": "WebPageElement",
-            "name": "The ring",
+            "name": "A ring of eight logic gates",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#ring",
             "position": 5
           },
           {
             "@type": "WebPageElement",
-            "name": "The quarter turn",
+            "name": "A quarter turn in the complex plane",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#turn",
             "position": 6
           }

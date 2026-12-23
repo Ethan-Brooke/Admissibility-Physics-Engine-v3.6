@@ -3,7 +3,7 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const menu = $('apf-menu'), nav = $('apf-links')
-const compact = matchMedia('(max-width: 940px)')
+const compact = matchMedia('(max-width: 990px)')
 function navState(open) {
   menu.hidden = !compact.matches
   menu.setAttribute('aria-expanded', String(open))
@@ -17,20 +17,17 @@ nav.addEventListener('click',event=>{if(event.target.closest('a')) navState(fals
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && compact.matches && !nav.hidden) {navState(false); menu.focus()}
 })
-const box = $('apf-view'), trigger = $('apf-open'), canvas = $('stage')
-if (typeof box.showModal!=='function') return
+const box = $('strip-model'), trigger = $('apf-open'), canvas = $('stage')
 trigger.hidden=false
+trigger.onclick=()=>{if(location.hash==='#strip-model')box.scrollIntoView();else location.hash='strip-model'}
 let ready=false, loading=false, render=()=>{}
-$('apf-close').onclick=()=>box.close()
-box.addEventListener('click', event=>{if(event.target===box)box.close()})
 const unready=()=>{
   $('model').hidden=true
   $('apf-still').hidden=false
   $('apf-status').textContent='The interactive view is unavailable in this browser. The original rendering and 3D file are available below.'
 }
 canvas.addEventListener('webglcontextlost',unready)
-trigger.onclick=async()=>{
-  box.showModal()
+async function loadModel(){
   if(ready) { render(); return }
   if(loading)return
   loading=true
@@ -44,10 +41,11 @@ trigger.onclick=async()=>{
     setup(data)
     ready=true
     $('apf-status').textContent=''
-    if(box.open) canvas.focus({preventScroll:true})
+
   } catch {unready()}
   finally {loading=false}
 }
+window.addEventListener('load',loadModel,{once:true})
 const vert=`
 precision highp float;
 attribute vec3 P,N;
@@ -127,7 +125,7 @@ function setup(data){
  gl.clearColor(8/255,8/255,8/255,1);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE)
  let turned=0,tilted=20,wire=false,drag=null
  render=function(){
-  if(!box.open || canvas.clientWidth===0)return;
+  if(canvas.clientWidth===0)return;
   const dpr=Math.max(1,Math.min(2,window.devicePixelRatio*1.4)),width=Math.round(canvas.clientWidth*dpr),height=Math.round(canvas.clientHeight*dpr)
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}
   const yr=turned*Math.PI/180,pr=tilted*Math.PI/180
@@ -150,8 +148,12 @@ function setup(data){
  const mark=loc('lap')
  let lap=0,job=0,dest=null
  const descriptions=['Start with the arrow pointing across the strip. Call this positive (+).','One lap. Same place, opposite direction. The orientation is negative (−).','Two laps. The arrow points the original way again. The orientation is positive (+).']
+ const local=APFReader.scene(box)
+ const chart=APFReader.waveform(box,progress.parentElement.querySelector('#lap-state'),'Direction at each return','Reversed','Same',2)
+ local.start(()=>travel(1))
  function trace(x) {
    lap=x
+   chart([0,1,0].slice(0,1+Math.floor(x)))
    const stop=Number.isInteger(x)
    places.forEach(b=>b.setAttribute('aria-pressed',String(stop&&Number(b.dataset.lap)===x)))
    progress.value=String(Math.round(x*1000))
@@ -160,24 +162,23 @@ function setup(data){
    progress.setAttribute('aria-valuetext',stop?state:Math.floor(x*100)/100+' laps')
    render()
  }
- function halt(){cancelAnimationFrame(job);job=0;dest=null}
+ function halt(){local.cancel(job);job=0;dest=null}
  function travel(to) {
    const was=dest
    halt()
    if(was===to||to===0||lap===to||matchMedia('(prefers-reduced-motion: reduce)').matches){trace(to);return}
-   const from=lap,start=performance.now(),duration=Math.max(390,Math.abs(to-from)*3400)
+   const from=lap,start=local.now(),duration=Math.max(390,Math.abs(to-from)*3400)
    dest=to
    function move(t){
      const v=Math.min(1,Math.max(0,(t-start)/duration))
      trace(v===1?to:from+(to-from)*(v*v*(3-2*v)))
-     if(v<1)job=requestAnimationFrame(move)
-     else halt()
+     if(v<1)job=local.frame(move)
+     else {halt();if(to===1&&local.handsOff())local.later(()=>{if(local.handsOff())travel(2)},1750)}
    }
-   job=requestAnimationFrame(move)
+   job=local.frame(move)
  }
  places.forEach(b=>b.onclick=()=>travel(+b.dataset.lap))
  progress.oninput=()=>{halt();trace(Number(progress.value)/1000)}
- box.addEventListener('close',()=>{halt();trace(0)})
  trace(0)
 
  window.addEventListener('resize',render);render()
@@ -185,26 +186,3 @@ function setup(data){
 
 })();
 
-;
-(() => {
-  const button = document.getElementById('apf-open')
-  const dialog = document.getElementById('apf-view')
-  function openLinkedModel(){
-    if (location.hash !== '#strip-model' || dialog.open) return
-    if (button.hidden || typeof dialog.showModal !== 'function') {
-      document.getElementById('occupant').scrollIntoView()
-      return
-    }
-    button.scrollIntoView({block:'center'})
-    button.focus({preventScroll:true})
-    button.click()
-  }
-  dialog.addEventListener('close', () => {
-    if (location.hash === '#strip-model') {
-      try { history.replaceState(history.state, '', location.href.split('#')[0]) }
-      catch { location.replace('#occupant') }
-    }
-  })
-  window.addEventListener('hashchange', openLinkedModel)
-  window.addEventListener('pageshow', openLinkedModel)
-})()

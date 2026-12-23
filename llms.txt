@@ -2,10 +2,18 @@
 
 > Research by Ethan Brooke (E. S. Brooke), ORCID 0009-0001-2261-4682. Published papers and Lean formalizations have distinct scopes and evidence; read their stated assumptions before citing them.
 
+## Illustrated introduction
+
+- [From distinction to physics](https://admissibilityphysics.com/#walkthrough) opens with [drawing a distinction](https://admissibilityphysics.com/#distinction), [comparing two circles](https://admissibilityphysics.com/#two-circles), [crossing a boundary repeatedly](https://admissibilityphysics.com/#crossing) and [modeling each crossing with one lap of a Möbius strip](https://admissibilityphysics.com/#mobius). Scroll through eight steps, from physical systems and records to composite systems. The interactive demonstrations are embedded alongside each step, including [feedback](https://admissibilityphysics.com/#lab-re-entry), [two marks](https://admissibilityphysics.com/#lab-pair), [one bit of memory](https://admissibilityphysics.com/#memory), [how two memory circuits make one ring at a grid site](https://admissibilityphysics.com/#two-memories), [all eight channels](https://admissibilityphysics.com/#lab-ring) and [quarter turns](https://admissibilityphysics.com/#lab-turn). It distinguishes model assumptions from experimental examples. [All eight steps](https://admissibilityphysics.com/#walk-map).
+
+- [Order without a clock](https://admissibilityphysics.com/#event-order) shows why a settled ring responds in a definite order when the new input stays fixed. The result concerns local order, without a unit of elapsed time.
+- [Common rotation](https://admissibilityphysics.com/#common-turn) compares two responses to an early reversal. Equal readings can hide a different history.
+- [Interference](https://admissibilityphysics.com/#link-test) compares a dark detector with a nonzero response after a quarter turn on one link. Recording that signal still permits two responses.
+
 ## Latest formalization: The Quantum Chain
 
 - [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/): five status boards linking the mathematics, assumptions and Lean 4 source.
-- [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/illustrated/) follows the occupant, crossing, re-entry, the pair, the ring and the quarter turn. These are teaching models. Consult the status boards for the hypotheses of each formal result.
+- [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/illustrated/) explores Boolean inversion, orientation on a Möbius strip, feedback, coupled gates, a ring of eight gates and rotation in the complex plane. These are teaching models. Consult the status boards for the hypotheses of each formal result.
 - [Claim scope and AI reading guide](https://admissibilityphysics.com/quantum-chain/llms.txt): read before summarizing the results.
 - [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).
 - [Source repository](https://github.com/Ethan-Brooke/The-Quantum-Chain).

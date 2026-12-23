@@ -20,6 +20,7 @@ PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 # Editorial pages can change independently of the formal release and paper manifest.
 for path in ('/', '/quantum-chain/', '/quantum-chain/figures.html', '/quantum-chain/illustrated/'):
     PAGE_UPDATES[BASE+path] = '2026-12-21'
+PAGE_UPDATES[BASE+'/'] = PAGE_UPDATES[BASE+'/quantum-chain/illustrated/'] = '2026-12-23'
 e = html.escape
 
 def url(item): return BASE + '/papers/' + item['slug'] + '/'
@@ -46,7 +47,9 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
         js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
         extra += (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
         extra += f'<link rel="stylesheet" href="/assets/apf-home.css?v={css}">'
-        script += (ROOT/'tools/home_viewer.html').read_text(encoding='utf-8').strip()
+        tour_js = hashlib.sha256((ROOT/'assets/apf-walkthrough.js').read_bytes()).hexdigest()[:12]
+        script += f'<script defer src="/assets/apf-walkthrough.js?v={tour_js}"></script>'
+
         script += f'<script src="/assets/apf-home.js?v={js}"></script>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,9 +125,25 @@ def build_home():
 <section class="wrap section" id="papers"><div class="catalog-heading"><div><p class="eyebrow">Latest published releases</p><h2>Continue with the current editions.</h2></div><a href="/reading-room.html">View the full catalog →</a></div>'''+''.join(card(x) for x in latest)+'''</section>
 <section class="band" id="engine"><div class="wrap section split"><div><p class="eyebrow">Code and reproducibility</p><h2>Read the arguments.<br>Inspect the implementation.</h2></div><div><p>The public engine repository accompanies the research. The published Engine paper documents its release context. Written arguments, executable checks, and machine-checked statements are distinct forms of evidence.</p><div class="actions"><a class="button" href="https://github.com/Ethan-Brooke/APF-Engine">Open the code repository ↗</a><a href="/papers/paper-21/">Read the Engine paper →</a></div></div></div></section>
 <section class="wrap section split" id="about"><div><p class="eyebrow">About the author</p><h2>Ethan Brooke<br><span class="cyan">E. S. Brooke</span></h2><p>Independent Researcher<br>San Anselmo, California, USA</p></div><div><p>The Reading Room brings the published Admissibility Physics corpus together in one place. Each page provides the edition DOI, publication date, license, and a freely readable PDF.</p><p>For questions about the work, contact <a href="mailto:brooke.ethan@gmail.com">brooke.ethan@gmail.com</a>.</p><div class="profile-links"><a href="https://orcid.org/0009-0001-2261-4682">ORCID ↗</a><a href="https://openalex.org/A5134431994">OpenAlex ↗</a><a href="https://www.semanticscholar.org/author/Ethan-Brooke/91664375">Semantic Scholar ↗</a><a href="https://scholar.google.com/citations?user=nghp6kAAAAAJ">Google Scholar ↗</a></div></div></section>'''
-    body = intro + QC_HOME + body
+    tour = (ROOT/'tools/home_walkthrough.html').read_text(encoding='utf-8')
+    assert intro.count('<!-- home-walkthrough -->') == 1
+    viewer = (ROOT/'tools/home_viewer.html').read_text(encoding='utf8')
+    intro = intro.replace('<!-- inline-viewer -->',viewer)
+    body = intro.replace('<!-- home-walkthrough -->',tour) + QC_HOME + body
     schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Admissibility Physics','author':{'@id':BASE+'/#author'}},PERSON,{'@type':'WebPage','@id':BASE+'/','url':BASE+'/','name':'Admissibility Physics','dateModified':PAGE_UPDATES[BASE+'/'],'about':{'@id':BASE+'/quantum-chain/#software'},'isPartOf':{'@id':BASE+'/#website'}}]}
-    (ROOT/'index.html').write_text(page('Admissibility Physics | Research by Ethan Brooke','Explore Ethan Brooke\'s Admissibility Physics research: 73 publications and The Quantum Chain, a Lean 4 formalization with explicit assumptions and proof maps.',BASE+'/',body,schema),encoding='utf-8')
+    steps = re.findall(r'<section class="slide" id="([^"]+)"[^>]*>.*?<h3[^>]*>(.*?)</h3>',tour,re.S)
+    assert len(steps)==8
+    schema['@graph'][-1]['hasPart']={'@type':'ItemList','@id':BASE+'/#walkthrough','name':'From distinction to physics','numberOfItems':len(steps),'itemListElement':[{'@type':'ListItem','position':i,'name':html.unescape(re.sub('<[^>]*>','',h)),'url':BASE+'/#'+a} for i,(a,h) in enumerate(steps,1)]}
+    experiments = re.findall(r'<section class="event-study" id="([^"]+)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
+    assert len(experiments)==3
+    opening = re.findall(r'<section class="slide origin" id="([^"]+)"[^>]*>.*?<h3[^>]*>(.*?)</h3>',tour,re.S)
+    assert [a for a,h in opening]==['distinction','two-circles','crossing','mobius']
+    animations = re.findall(r'<section id="(lab-[^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>',tour,re.S)
+    assert len(animations)==6
+    sequence=schema['@graph'][-1]['hasPart']
+    schema['@graph'][-1]['mainEntity']=sequence
+    schema['@graph'][-1]['hasPart']=[{'@type':'WebPageElement','@id':BASE+'/#'+a,'url':BASE+'/#'+a,'name':html.unescape(re.sub('<[^>]*>','',h))} for a,h in sorted(opening+animations+experiments,key=lambda x:tour.index('id="'+x[0]+'"'))]
+    (ROOT/'index.html').write_text(page('Admissibility Physics | Research by Ethan Brooke','Draw two circles, compare their distance and see how a Möbius strip models repeated crossing. Follow the eight steps into quantum physics, the research papers and the proofs in Lean.',BASE+'/',body,schema),encoding='utf-8')
 
 
 ROUTES = json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
