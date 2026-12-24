@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-11",
-  "version": "V1.3",
-  "basis": "54",
+  "updated": "2026-12-23",
+  "version": "V1.7",
+  "basis": "71",
   "concept_doi": "10.5281/zenodo.25022021",
-  "version_doi": "10.5281/zenodo.25113821",
+  "version_doi": "10.5281/zenodo.25551543",
   "software": {
     "@type": "SoftwareSourceCode",
     "@id": "https://admissibilityphysics.com/quantum-chain/#software",
     "name": "The Quantum Chain",
-    "description": "Lean 4 formalization of the APF quantum chain under stated hypotheses and author rulings. Results are proved as stated in a supplied world. Nothing here is derived from the six foundational inputs; no foundation-only derivation of the Born rule or discharge of K1–K5 is claimed.",
+    "description": "Lean 4 formalization under stated assumptions. K1 through K5 hold on one fragment of held rings. The trace gives shares of whole bills. Nothing here is derived from the six foundational inputs. The Born rule remains open.",
     "url": "https://admissibilityphysics.com/quantum-chain/",
     "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
     "programmingLanguage": "Lean 4",
     "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "version": "V1.3",
-    "datePublished": "2026-12-11",
+    "version": "V1.7",
+    "datePublished": "2026-12-22",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
       "@type": "Person",
@@ -32,11 +32,12 @@
       {
         "@type": "PropertyValue",
         "propertyID": "Version DOI",
-        "value": "10.5281/zenodo.25113821"
+        "value": "10.5281/zenodo.25551543"
       }
     ],
     "sameAs": [
-      "https://doi.org/10.5281/zenodo.25022021"
+      "https://doi.org/10.5281/zenodo.25022021",
+      "https://doi.org/10.5281/zenodo.25551543"
     ],
     "isAccessibleForFree": true,
     "keywords": [
@@ -60,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "Explore Lean 4 proofs of APF quantum structure under stated assumptions, with theorem maps, source code, axiom audits and the versioned Zenodo archive.",
+      "description": "Explore five Lean 4 proof maps for the Quantum Chain V1.7. See which quantum structures hold on a fixed system of rings and where the assumptions enter.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -69,7 +70,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "Explore Lean 4 proofs of APF quantum structure under stated assumptions, with theorem maps, source code, axiom audits and the versioned Zenodo archive.",
+            "description": "Explore five Lean 4 proof maps for the Quantum Chain V1.7. See which quantum structures hold on a fixed system of rings and where the assumptions enter.",
             "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
@@ -147,13 +148,13 @@
             "@type": "SoftwareSourceCode",
             "@id": "https://admissibilityphysics.com/quantum-chain/#software",
             "name": "The Quantum Chain",
-            "description": "Lean 4 formalization of the APF quantum chain under stated hypotheses and author rulings. Results are proved as stated in a supplied world. Nothing here is derived from the six foundational inputs; no foundation-only derivation of the Born rule or discharge of K1–K5 is claimed.",
+            "description": "Lean 4 formalization under stated assumptions. K1 through K5 hold on one fragment of held rings. The trace gives shares of whole bills. Nothing here is derived from the six foundational inputs. The Born rule remains open.",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
             "programmingLanguage": "Lean 4",
             "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-            "version": "V1.3",
-            "datePublished": "2026-12-11",
+            "version": "V1.7",
+            "datePublished": "2026-12-22",
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": {
               "@type": "Person",
@@ -170,11 +171,12 @@
               {
                 "@type": "PropertyValue",
                 "propertyID": "Version DOI",
-                "value": "10.5281/zenodo.25113821"
+                "value": "10.5281/zenodo.25551543"
               }
             ],
             "sameAs": [
-              "https://doi.org/10.5281/zenodo.25022021"
+              "https://doi.org/10.5281/zenodo.25022021",
+              "https://doi.org/10.5281/zenodo.25551543"
             ],
             "isAccessibleForFree": true,
             "keywords": [
@@ -200,7 +202,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
       "title": "K1–K2: Quantum Scores and Readout Algebra in Lean 4",
       "name": "K1 and K2: the score and the readout algebra",
-      "description": "Follow the K1 score and K2 readout algebra in The Quantum Chain, with Lean 4 theorem statements, assumptions, proof links and current scope.",
+      "description": "K1 gives a score from completed experiments. K2 compares measurements with a fixed reference. Read both Lean 4 proofs for the held rings in V1.7.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -209,8 +211,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
             "name": "K1 and K2: the score and the readout algebra",
-            "description": "Follow the K1 score and K2 readout algebra in The Quantum Chain, with Lean 4 theorem statements, assumptions, proof links and current scope.",
-            "dateModified": "2026-12-11",
+            "description": "K1 gives a score from completed experiments. K2 compares measurements with a fixed reference. Read both Lean 4 proofs for the held rings in V1.7.",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -254,7 +256,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
       "title": "K3: From Laws of Form to the Complex Unit | Lean 4",
       "name": "K3: from the re-entering mark to the complex unit",
-      "description": "Explore the Lean 4 chain from Spencer-Brown's re-entering mark to the complex unit, with named hypotheses and the limits of the one-site result.",
+      "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families on held rings in Lean 4.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -263,8 +265,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "name": "K3: from the re-entering mark to the complex unit",
-            "description": "Explore the Lean 4 chain from Spencer-Brown's re-entering mark to the complex unit, with named hypotheses and the limits of the one-site result.",
-            "dateModified": "2026-12-11",
+            "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families on held rings in Lean 4.",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -308,7 +310,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
       "title": "K4: Composite Systems and Tensor Products | The Quantum Chain",
       "name": "K4: two systems together",
-      "description": "Read the K4 composite-system and tensor-product target, the tube-form world and its recorded assumptions, with Lean proofs and open obligations.",
+      "description": "See how two members of one system share a complex unit. Read the K4 proof in Lean 4 and why P10 for independent systems remains open.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -317,8 +319,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k4.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
             "name": "K4: two systems together",
-            "description": "Read the K4 composite-system and tensor-product target, the tube-form world and its recorded assumptions, with Lean proofs and open obligations.",
-            "dateModified": "2026-12-11",
+            "description": "See how two members of one system share a complex unit. Read the K4 proof in Lean 4 and why P10 for independent systems remains open.",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -360,9 +362,9 @@
     {
       "path": "quantum-chain/far-end.html",
       "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
-      "title": "Effects, States and the Trace Rule in Lean 4 | The Quantum Chain",
+      "title": "K5, Complete Positivity and the Trace Rule | The Quantum Chain",
       "name": "The far end: effects, states and the trace rule",
-      "description": "Inspect effects, states and the trace-rule endpoint in the tube-form model, its Lean 4 assembly proof, and the open route for an arbitrary fragment.",
+      "description": "See the K5 proof of complete positivity alongside a reference and the trace formula for cost shares on held rings. Outcome probabilities remain open.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -371,8 +373,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html",
             "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
             "name": "The far end: effects, states and the trace rule",
-            "description": "Inspect effects, states and the trace-rule endpoint in the tube-form model, its Lean 4 assembly proof, and the open route for an arbitrary fragment.",
-            "dateModified": "2026-12-11",
+            "description": "See the K5 proof of complete positivity alongside a reference and the trace formula for cost shares on held rings. Outcome probabilities remain open.",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -414,9 +416,9 @@
     {
       "path": "quantum-chain/calls.html",
       "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
-      "title": "Assumptions and Proof Scope | The Quantum Chain in Lean 4",
+      "title": "Quantum Chain Assumptions and Proof Scope | BASIS 71",
       "name": "The calls: what the chain stands on",
-      "description": "Trace the assumptions behind The Quantum Chain: BASIS 54, twelve inputs and the calculus, author rulings, open conditions and Lean 4 source links.",
+      "description": "Explore the 13 inputs, 18 statement readings and six rulings behind the V1.7 held-ring results. Check Lean sources, audits and open questions at BASIS 71.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -425,8 +427,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "name": "The calls: what the chain stands on",
-            "description": "Trace the assumptions behind The Quantum Chain: BASIS 54, twelve inputs and the calculus, author rulings, open conditions and Lean 4 source links.",
-            "dateModified": "2026-12-11",
+            "description": "Explore the 13 inputs, 18 statement readings and six rulings behind the V1.7 held-ring results. Check Lean sources, audits and open questions at BASIS 71.",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -606,6 +608,57 @@
           "https://admissibilityphysics.com/papers/paper-5/"
         ]
       }
+    }
+  ],
+  "source_commit": "f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea",
+  "results": [
+    {
+      "stage": "K1",
+      "row": 4127,
+      "record": 253,
+      "board": "https://admissibilityphysics.com/quantum-chain/k1k2.html#k1",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFBuilder_on_every_occupant_of_B06_in_held_rings_K1s_classes_are_the_original_objects_and_each_score_is_the_bill_of_a_protocol_that_draws_what_two_objects_have_alike.lean#L235",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-253"
+    },
+    {
+      "stage": "K2",
+      "row": 4157,
+      "record": 255,
+      "board": "https://admissibilityphysics.com/quantum-chain/k1k2.html#k2",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K2_on_the_rebuilt_occupant_with_each_question_carrying_its_own_fixed_reference_so_what_is_returned_is_of_the_merged_classes.lean#L227",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-255"
+    },
+    {
+      "stage": "K3",
+      "row": 4208,
+      "record": 256,
+      "board": "https://admissibilityphysics.com/quantum-chain/k3.html#k3",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K3_with_the_circle_exact_on_the_rebuilt_occupant_the_settled_families_of_loops_of_one_ring_are_SO2_and_the_other_clauses_together.lean#L50",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-256"
+    },
+    {
+      "stage": "K4",
+      "row": 4273,
+      "record": 257,
+      "board": "https://admissibilityphysics.com/quantum-chain/k4.html#k4",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K4_on_the_rebuilt_occupant_its_four_clauses_together_for_two_members_of_one_context_of_held_rings_read_against_ring_0.lean#L77",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-257"
+    },
+    {
+      "stage": "K5",
+      "row": 4321,
+      "record": 258,
+      "board": "https://admissibilityphysics.com/quantum-chain/far-end.html#k5",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K5_on_the_rebuilt_occupant_its_four_clauses_together_for_every_event_of_the_fragment_on_a_member_beside_a_reference_of_the_occupants_own_rings.lean#L220",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-258"
+    },
+    {
+      "stage": "Closing theorem",
+      "row": 4344,
+      "record": 259,
+      "board": "https://admissibilityphysics.com/quantum-chain/far-end.html#closing",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_the_closing_theorem_on_the_rebuilt_occupant_Paper_5s_six_items_together_on_members_of_every_number_of_rings_with_the_share_of_whole_bills_as_the_trace_rule.lean#L79",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#record-259"
     }
   ]
 }

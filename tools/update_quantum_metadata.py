@@ -63,6 +63,23 @@ def update_pages(check=False):
     assert data['software']['identifier'][1]['value'] == data['version_doi']
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
         assert data['version_doi'] in (ROOT/name).read_text(encoding='utf-8'), name
+    # Check the proof and ruling deep links independently of their use on other pages.
+    from urllib.parse import urlsplit
+    root='https://admissibilityphysics.com/quantum-chain/'
+    assert len(data['results'])==len({v['row'] for v in data['results']})==6
+    for row in data['results']:
+        for kind in ('board','scope'):
+            target=row[kind]
+            assert target.startswith(root)
+            u=urlsplit(target)
+            body=(ROOT/u.path[1:]).read_text(encoding='utf-8')
+            assert 'id="'+u.fragment+'"' in body, target
+            assert 'href="'+row['lean']+'"' in body, target
+        assert '/blob/'+data['source_commit']+'/Chain/Theorems/' in row['lean']
+    assert data['version'] in (ROOT/'quantum-chain/citation.bib').read_text(encoding='utf-8')
+    for pg in data['pages'][:6]:
+        t=(ROOT/pg['path']).read_text(encoding='utf-8').split('</head>')[-1]
+        assert data['version'] in t and 'BASIS '+data['basis'] in t, pg['path']
     print(f"Quantum Chain metadata: {len(data['pages'])} pages, structured data, unique sitemap URLs, DOI and AI routes checked.")
 
 if __name__ == '__main__':

@@ -22,12 +22,12 @@
 - [Claim scope and AI reading guide](https://admissibilityphysics.com/quantum-chain/llms.txt): read before summarizing the results.
 - [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).
 - [Source repository](https://github.com/Ethan-Brooke/The-Quantum-Chain).
-- [V1.7 release](https://doi.org/10.5281/zenodo.25551543) and [its source guide](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/README.md), BASIS 71, 22 December 2026. Use this source for the E4 results.
+- [V1.7 release](https://doi.org/10.5281/zenodo.25551543) and [its source guide](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/README.md), BASIS 71, 22 December 2026. Use this source for all five boards and the E4 results.
 - [Version V1.3 archive](https://doi.org/10.5281/zenodo.25113821), BASIS 54, 11 December 2026.
 - [All versions](https://doi.org/10.5281/zenodo.25022021).
 - [Structured software metadata](https://admissibilityphysics.com/quantum-chain/metadata.json).
 
-The V1.3 boards on this site describe the chain in a supplied world on the author's rulings, readings and inputs. Nothing here is derived from the six inputs. No claim that the transfer is forced, that the carrier gap is closed or narrowed, that the Born rule is derived, or that K1–K5 or any of their clauses is discharged. Follow each theorem's statement and hypotheses. The software archive is separate from the 73-item paper catalog.
+V1.7, BASIS 71 uses 13 inputs plus the calculus and discloses 18 statement readings. The author accepted K1–K5 only on one fixed fragment of held rings. [Six results and their exact scopes](https://admissibilityphysics.com/quantum-chain/calls.html#records). Two members of a shared context do not settle P10 for independently prepared systems. The trace gives a share of whole bills. The proofs use a supplied model and stated assumptions. A derivation from the six foundational inputs remains open. The results do not force the quantum transfer, narrow the carrier gap or derive the Born rule. Follow each theorem's statement and hypotheses. The software archive is separate from the 73-item paper catalog.
 
 ## Published corpus
 
