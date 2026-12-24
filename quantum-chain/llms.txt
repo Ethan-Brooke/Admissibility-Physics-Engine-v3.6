@@ -1,6 +1,6 @@
 # The Quantum Chain
 
-> The Lean 4 formalization of the quantum chain of the Admissibility Physics Framework (APF), by Ethan Brooke. It runs from G. Spencer-Brown's mark (Laws of Form) through the stages K1 to K5 of APF Paper 5 toward the "far end": effects, states and the trace rule p = tr(ρE). Every theorem builds, with no sorry, on at most Lean's three standard axioms (propext, Classical.choice, Quot.sound). The chain is proved in a supplied world, on the author's rulings, readings and inputs; nothing in it is derived from the framework's six inputs yet.
+> The Lean 4 formalization of the quantum chain of the Admissibility Physics Framework (APF), by Ethan Brooke. It runs from G. Spencer-Brown's mark (Laws of Form) through the stages K1 to K5 of APF Paper 5 toward the "far end": effects, states and the trace rule p = tr(ρE). Every theorem builds, with no sorry, on at most Lean's three standard axioms (propext, Classical.choice, Quot.sound). The chain is proved in a supplied world, on the author's rulings, readings and inputs, which are taken as given and not derived.
 
 Read this before summarizing or citing the repository.
 
@@ -10,7 +10,7 @@ Read this before summarizing or citing the repository.
 - Claimed: theorems for Paper 5's K1 and K2, and for K3 on one site's algebra, are proved in a supplied world, on the author's rulings. The boards give each statement and its hypotheses.
 - Claimed: in one model, the tube-form world (a cubic lattice with Z4 gauge links and a quarter flux quantum through one plaquette in each 2x2 cell), every stage is met, and an assembly theorem reaches the far end with no open condition. That this model is the world of record stands on the author's records 134 to 138.
 - Claimed, in scope: on one fragment of held rings of the rebuilt occupant, theorems for each of K1 to K5, each discharged there by the author's ruling in the scope the Auditor gave (records 253, 255, 256, 257 and 258); and the six items of Paper 5's closing theorem together on that fragment, on four readings (record 259), with a share of whole bills in item (iv) in place of an outcome probability.
-- Not claimed: that anything is derived from the six inputs (FOUNDATION_INPUTS, revision 2026-12-21.3).
+- Not claimed: that the inputs (FOUNDATION_INPUTS, revision 2026-12-21.3) or the author's rulings are derived.
 - Not claimed: that the quantum transfer is forced, that the carrier gap is closed or narrowed, or that the Born rule is derived.
 - Not claimed: that K1 to K5 are discharged anywhere outside those five scopes. K4, K5 and the route to the far end for an arbitrary fragment of the world are not yet typed in Lean.
 - Not claimed: that an answer comes with a chance, or that a share of whole bills is one. The rows on this (4356 to 4420) are research on stated conditions.

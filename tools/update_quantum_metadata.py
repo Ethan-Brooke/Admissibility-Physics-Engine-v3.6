@@ -58,7 +58,10 @@ def update_pages(check=False):
     locs = [n.text for n in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc', ns)]
     assert len(locs) == len(set(locs)), 'Duplicate sitemap URLs'
     assert all(p['url'] in locs for p in data['pages']), 'Missing Quantum Chain sitemap page'
-    assert 'Nothing here is derived from the six foundational inputs' in data['software']['description']
+    assert 'The inputs are taken as given and not derived' in data['software']['description']
+    # The author retired this phrase on 24 December 2026. Name what a result stands on instead.
+    for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/metadata.json'] + [p['path'] for p in data['pages']]:
+        assert not re.search(r'\bsix (foundational |foundation )?inputs\b', (ROOT/name).read_text(encoding='utf-8'), re.I), name
     assert data['software']['version'] == data['version']
     assert data['software']['identifier'][1]['value'] == data['version_doi']
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
