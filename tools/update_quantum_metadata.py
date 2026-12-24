@@ -81,7 +81,23 @@ def update_pages(check=False):
         assert all(data['source_commit'] in (ROOT/f).read_text(encoding='utf-8') for f in ('llms.txt', 'quantum-chain/llms.txt','tools/home_walkthrough.html'))
         for f in ('tools/quantum_home_card.html','tools/quantum_companion.html','quantum-chain/figures.html','quantum-chain/illustrated/index.html'):
             text = (ROOT/f).read_text(encoding='utf-8')
-            assert data['version'] in text and '13 inputs' not in text, f
+            assert data['version'] in text, f
+        # Check every reader and AI route, including tables, collapsed notes and metadata.
+        retired_count = re.compile(
+            r'\b(?:13|thirteen)[\s–—-]+(?:foundational\s+|physical\s+)?(?:inputs?|premises?|assumptions?)\b'
+            r'|\b(?:from|was|uses|requires|rests on)\s+(?:13|thirteen)\b(?![,:]\d)', re.I)
+        routes = {p['path'] for p in data['pages']} | {
+            'llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/metadata.json', 'walkthrough.json',
+            'tools/home_walkthrough.html', 'tools/quantum_home_card.html', 'tools/quantum_companion.html',
+            'index.html', 'reading-room.html', 'papers/paper-5/index.html', 'papers/paper-5-supplement/index.html'}
+        for name in sorted(routes):
+            text = html.unescape((ROOT/name).read_text(encoding='utf-8'))
+            if name.endswith('.html'):
+                text = re.sub(r'<[^>]+>', ' ', text)
+            match = retired_count.search(text)
+            assert not match, (name, match.group())
+        calls = (ROOT/'quantum-chain/calls.html').read_text(encoding='utf-8')
+        assert 'V1.8 uses two premises' in calls and '#how-the-count-has-moved' in calls
     for row in data['results']:
         for kind in ('board','scope'):
             target=row[kind]

@@ -6,7 +6,7 @@ Read this before summarizing or citing the repository.
 
 ## Read the APF website
 
-V1.8 (BASIS 79, 24 December 2026) proves K1–K5 and the closing theorem together on one constructed example of settled eight-mark circuits with a shared reference. [Two premises](https://admissibilityphysics.com/quantum-chain/calls.html#basis79) concern joint service and record cost (B06), and reversible changes respecting the common quarter turn (record 193). Spencer-Brown’s calculus and 29 statement notes are disclosed separately. The decrease from 13 premises mostly reflects a narrower setting and replacement of earlier results. [Six Lean statements](https://admissibilityphysics.com/quantum-chain/calls.html#current) share row 5615. Composition covers two members of one context. Independently prepared systems are outside the result. The trace gives a cost share. The Born rule remains open. The inputs are taken as given and not derived.
+V1.8 (BASIS 79, 24 December 2026) proves K1–K5 and the closing theorem together on one constructed example of settled eight-mark circuits with a shared reference. [Two premises](https://admissibilityphysics.com/quantum-chain/calls.html#basis79) concern joint service and record cost (B06), and reversible changes respecting the common quarter turn (record 193). Spencer-Brown’s calculus and 29 statement notes are disclosed separately. The two-premise result applies to this constructed example. Its narrower scope accounts for most of the change in assumptions. [Six Lean statements](https://admissibilityphysics.com/quantum-chain/calls.html#current) share row 5615. Composition covers two members of one context. Independently prepared systems are outside the result. The trace gives a cost share. The Born rule remains open. The inputs are taken as given and not derived.
 
 - [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) and [the five proof maps](https://admissibilityphysics.com/quantum-chain/#boards).
 - [Walkthrough](https://admissibilityphysics.com/#two-memories), [why eight marks](https://admissibilityphysics.com/#why-eight), [illustrated guide](https://admissibilityphysics.com/quantum-chain/illustrated/) and [Figures 0–7](https://admissibilityphysics.com/quantum-chain/figures.html).
@@ -35,7 +35,7 @@ V1.8 (BASIS 79, 24 December 2026) proves K1–K5 and the closing theorem togethe
 
 ## What the ends stand on (BASIS version 79, 24 December 2026)
 
-The chain's twenty ends of record rest on 2 inputs and the calculus, read as one list. One is a sentence of FOUNDATION_INPUTS, B06; the other is the author's record 193. Twenty-nine statement readings, which say how a clause of Paper 5's targets is read or what the example is, are disclosed and not counted (record 222). No item is open.
+The chain's twenty ends of record rest on two premises and Spencer-Brown’s calculus. One is a sentence of FOUNDATION_INPUTS, B06; the other is the author's record 193. Twenty-nine statement readings, which say how a clause of Paper 5's targets is read or what the example is, are disclosed and not counted (record 222). No item is open.
 
 - The two:
   - B06 (the world is instantiated; records and what they cost), whose text is at https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/master-ledger/Inputs/FOUNDATION_INPUTS.json ;
@@ -49,14 +49,14 @@ The chain's twenty ends of record rest on 2 inputs and the calculus, read as one
   - the exchange of two rings is their heading turn then the first knocked twice, and the ring knocks and heading turns generate every complex map (row 752);
   - K2's ends on tallies read on S's raw form (row 923), and K1's end on tallies (row 920);
   - the far end on n rings, its states rank-one (row 2287), and item (vi), its runs as the fragment's processes, each by one Kraus operator (row 2291).
-- How it came from 13 (V1.7, BASIS 71) to 2: mostly by narrowing the setting and replacing earlier results; in some cases a proof supplied what had been assumed. Leaving the count is not a withdrawal and mostly not a derivation. B01, oriented multiplicity, a kept record as a mark that stays drawn, calls 7, 8 and 30, records 107 and 165, P8, P10 and the ruling of 19 November 13:31 stay of record, and no end uses them. The Calls board gives each step and what it gave up.
+- [Why V1.8 uses two premises](https://admissibilityphysics.com/quantum-chain/calls.html#changes). We narrowed the setting and replaced earlier results. In some cases a proof supplied what had been assumed. Leaving the count is not a withdrawal and mostly not a derivation. B01, oriented multiplicity, a kept record as a mark that stays drawn, calls 7, 8 and 30, records 107 and 165, P8, P10 and the ruling of 19 November 13:31 stay of record, and no end uses them. The Calls board gives each step and what it gave up.
 - The example is a choice. That every physical context or link has its form is not claimed; call 8 (a context is held rings) governs any such claim.
 
 ## Gauge content, plainly
 
 Abelian only. Links carry Gaussian integers and act as their numbers (row 933, record 191; on links drawn in modulators, row 5616); their turns come near every point of the circle, U(1); the knock is its quarter turn. A change of frame is local (each place knocked its own count, links turned by the difference; rows 423, 424); a loop's number is unchanged (row 541); flux closes on unit cubes for quarter-turn links (row 490), checked on the supplied tube form. The knocks and heading turns of n rings generate every complex map on them (row 752): a non-commuting algebra on the rings of one context, carried by no link. Not in the tree: a non-abelian gauge group on links, any gauge dynamics, any derivation of a gauge symmetry from the inputs. The ends of record reach the circle on links drawn in modulators (row 5616) and the complex maps on rings (row 752); rows 421 to 424, 490 and 541 are in the tree under no end.
 
-The count changes as the work proceeds. The Calls board has the current count and its history.
+See the [current premises](https://admissibilityphysics.com/quantum-chain/calls.html#basis79) and [archived counts by version](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/Calls/README.md#how-the-count-has-moved).
 
 ## Public website routes
 
