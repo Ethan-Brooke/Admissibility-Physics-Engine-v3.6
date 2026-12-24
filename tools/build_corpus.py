@@ -179,6 +179,12 @@ def build_home():
     proof_part={'@type':'WebPageElement','@id':e4_link,'url':e4_link,'name':'Why eight?',
                 'description':e4_summary+' '+unique,'citation':[r['url'] for r in refs]}
     next(v for v in parts if v['url'].endswith('#two-memories'))['hasPart']=proof_part
+    # Cite the pair operation at the turn, separately from the E4 wiring proofs.
+    turn_url=BASE+'/quantum-chain/k3.html#quarter-turn-sources'
+    turn_refs=next(x for x in QC['pages'] if x['path']=='quantum-chain/k3.html')['jsonld']['@graph']
+    turn_refs=next(x['citation'] for x in turn_refs if x.get('url')==BASE+'/quantum-chain/k3.html')[:2]
+    turn_part=next(v for v in parts if v['url'].endswith('#lab-turn'))
+    turn_part.update(citation=turn_refs,relatedLink=turn_url)
     page_data.update(description=WALK_DESCRIPTION, inLanguage='en', isAccessibleForFree=True,
         primaryImageOfPage={'@type':'ImageObject','url':WALK_IMAGE,'width':1200,'height':630,'caption':WALK_ALT},
         mainEntity=sequence,hasPart=parts,author={'@id':BASE+'/#author'},
@@ -199,6 +205,8 @@ def build_home():
                       'sources':refs},
                 'circuit':BASE+'/quantum-chain/figures.html#fig-2','waveforms':BASE+'/#lab-ring',
                 'grid':BASE+'/#step-7-places'},
+        'quarterTurn':{'url':turn_part['url'],'sources':turn_refs,'explanation':turn_url,
+            'operation':'(u, v) → (−v, u)','bibliography':BASE+'/quantum-chain/quarter-turn.bib'},
         'reading':{'illustratedGuide':BASE+'/quantum-chain/illustrated/', 'overview':BASE+'/papers/paper-0/',
             'quantumStructure':BASE+'/papers/paper-5/', 'startingCommitments':BASE+'/papers/paper-13/',
             'proofs':BASE+'/quantum-chain/','assumptions':BASE+'/quantum-chain/calls.html',

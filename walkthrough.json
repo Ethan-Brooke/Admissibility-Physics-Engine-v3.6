@@ -169,6 +169,44 @@
     "waveforms": "https://admissibilityphysics.com/#lab-ring",
     "grid": "https://admissibilityphysics.com/#step-7-places"
   },
+  "quarterTurn": {
+    "url": "https://admissibilityphysics.com/#lab-turn",
+    "sources": [
+      {
+        "@type": "Book",
+        "name": "Laws of Form",
+        "author": {
+          "@type": "Person",
+          "name": "George Spencer-Brown"
+        },
+        "datePublished": "1969",
+        "publisher": {
+          "@type": "Organization",
+          "name": "George Allen & Unwin"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "name": "The BF Calculus and the Square Root of Negation",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Louis H. Kauffman"
+          },
+          {
+            "@type": "Person",
+            "name": "Arthur M. Collings"
+          }
+        ],
+        "url": "https://arxiv.org/abs/1905.12891",
+        "datePublished": "2019-05-30",
+        "dateModified": "2020-04-27"
+      }
+    ],
+    "explanation": "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources",
+    "operation": "(u, v) → (−v, u)",
+    "bibliography": "https://admissibilityphysics.com/quantum-chain/quarter-turn.bib"
+  },
   "reading": {
     "illustratedGuide": "https://admissibilityphysics.com/quantum-chain/illustrated/",
     "overview": "https://admissibilityphysics.com/papers/paper-0/",

@@ -66,6 +66,18 @@ def update_pages(check=False):
     assert data['software']['identifier'][1]['value'] == data['version_doi']
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/citation.bib']:
         assert data['version_doi'] in (ROOT/name).read_text(encoding='utf-8'), name
+    # Keep the published attribution visible when regenerating the proof boards.
+    turn='k3.html#quarter-turn-sources'
+    for path in ('tools/home_walkthrough.html','quantum-chain/index.html',
+                 'quantum-chain/illustrated/index.html','quantum-chain/figures.html'):
+        body=(ROOT/path).read_text(encoding='utf8').split('</head>')[-1]
+        assert turn in body and 'Kauffman' in body and 'Collings' in body, path
+    board=(ROOT/'quantum-chain/k3.html').read_text(encoding='utf8').split('</head>')[-1]
+    refs=(ROOT/'quantum-chain/quarter-turn.bib').read_text(encoding='utf8')
+    assert 'id="quarter-turn-sources"' in board and 'quarter-turn.bib' in board
+    assert 'Louis H. Kauffman and Arthur M. Collings' in board and 'Collings, Arthur M.' in refs
+    for key in ('1905.12891','1109.1892','1406.1929'):
+        assert key in board and key in refs, key
     # Check the proof and ruling deep links independently of their use on other pages.
     from urllib.parse import urlsplit
     root='https://admissibilityphysics.com/quantum-chain/'

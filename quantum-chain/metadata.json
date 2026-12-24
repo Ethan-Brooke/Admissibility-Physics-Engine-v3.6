@@ -129,6 +129,38 @@
                 "name": "What we’ve proved",
                 "url": "https://admissibilityphysics.com/quantum-chain/#proof"
               }
+            ],
+            "citation": [
+              {
+                "@type": "Book",
+                "name": "Laws of Form",
+                "author": {
+                  "@type": "Person",
+                  "name": "George Spencer-Brown"
+                },
+                "datePublished": "1969",
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "George Allen & Unwin"
+                }
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "The BF Calculus and the Square Root of Negation",
+                "author": [
+                  {
+                    "@type": "Person",
+                    "name": "Louis H. Kauffman"
+                  },
+                  {
+                    "@type": "Person",
+                    "name": "Arthur M. Collings"
+                  }
+                ],
+                "url": "https://arxiv.org/abs/1905.12891",
+                "datePublished": "2019-05-30",
+                "dateModified": "2020-04-27"
+              }
             ]
           },
           {
@@ -282,7 +314,66 @@
             },
             "breadcrumb": {
               "@id": "https://admissibilityphysics.com/quantum-chain/k3.html#breadcrumb"
-            }
+            },
+            "citation": [
+              {
+                "@type": "Book",
+                "name": "Laws of Form",
+                "author": {
+                  "@type": "Person",
+                  "name": "George Spencer-Brown"
+                },
+                "datePublished": "1969",
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "George Allen & Unwin"
+                }
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "The BF Calculus and the Square Root of Negation",
+                "author": [
+                  {
+                    "@type": "Person",
+                    "name": "Louis H. Kauffman"
+                  },
+                  {
+                    "@type": "Person",
+                    "name": "Arthur M. Collings"
+                  }
+                ],
+                "url": "https://arxiv.org/abs/1905.12891",
+                "datePublished": "2019-05-30",
+                "dateModified": "2020-04-27"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Eigenforms and Quantum Physics",
+                "author": {
+                  "@type": "Person",
+                  "name": "Louis H. Kauffman"
+                },
+                "url": "https://arxiv.org/abs/1109.1892",
+                "datePublished": "2011-09-09"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Iterants, Fermions and the Dirac Equation",
+                "author": {
+                  "@type": "Person",
+                  "name": "Louis H. Kauffman"
+                },
+                "url": "https://arxiv.org/abs/1406.1929",
+                "datePublished": "2014-06-07"
+              }
+            ],
+            "hasPart": [
+              {
+                "@type": "WebPageElement",
+                "url": "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources",
+                "name": "Why a quarter turn is a square root of negation"
+              }
+            ]
           },
           {
             "@type": "BreadcrumbList",
@@ -504,8 +595,58 @@
         "hasPart": [
           {
             "@type": "WebPageElement",
+            "name": "Figure 5 · The knock is a quarter turn",
+            "url": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-5",
+            "citation": [
+              "https://arxiv.org/abs/1905.12891",
+              "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"
+            ]
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "Figure 6 · From rings to the complex unit",
+            "url": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-6",
+            "citation": [
+              "https://arxiv.org/abs/1905.12891",
+              "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"
+            ]
+          },
+          {
+            "@type": "WebPageElement",
             "name": "Figure 7 · From records to quantum structure",
             "url": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-7"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "Book",
+            "name": "Laws of Form",
+            "author": {
+              "@type": "Person",
+              "name": "George Spencer-Brown"
+            },
+            "datePublished": "1969",
+            "publisher": {
+              "@type": "Organization",
+              "name": "George Allen & Unwin"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "The BF Calculus and the Square Root of Negation",
+            "author": [
+              {
+                "@type": "Person",
+                "name": "Louis H. Kauffman"
+              },
+              {
+                "@type": "Person",
+                "name": "Arthur M. Collings"
+              }
+            ],
+            "url": "https://arxiv.org/abs/1905.12891",
+            "datePublished": "2019-05-30",
+            "dateModified": "2020-04-27"
           }
         ]
       }
@@ -598,7 +739,11 @@
             "@type": "WebPageElement",
             "name": "A quarter turn in the complex plane",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#turn",
-            "position": 6
+            "position": 6,
+            "citation": [
+              "https://arxiv.org/abs/1905.12891",
+              "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"
+            ]
           }
         ],
         "image": {
@@ -618,7 +763,37 @@
         ],
         "citation": [
           "https://admissibilityphysics.com/quantum-chain/figures.html#fig-2",
-          "https://admissibilityphysics.com/papers/paper-5/"
+          "https://admissibilityphysics.com/papers/paper-5/",
+          {
+            "@type": "Book",
+            "name": "Laws of Form",
+            "author": {
+              "@type": "Person",
+              "name": "George Spencer-Brown"
+            },
+            "datePublished": "1969",
+            "publisher": {
+              "@type": "Organization",
+              "name": "George Allen & Unwin"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "The BF Calculus and the Square Root of Negation",
+            "author": [
+              {
+                "@type": "Person",
+                "name": "Louis H. Kauffman"
+              },
+              {
+                "@type": "Person",
+                "name": "Arthur M. Collings"
+              }
+            ],
+            "url": "https://arxiv.org/abs/1905.12891",
+            "datePublished": "2019-05-30",
+            "dateModified": "2020-04-27"
+          }
         ]
       }
     }

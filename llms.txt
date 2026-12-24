@@ -17,6 +17,8 @@
 
 ## The Quantum Chain · releases and proof maps
 
+- [Sources for the quarter turn](https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources). G. Spencer-Brown’s *Laws of Form*, Chapter 11, E4 supplies the circuit. Louis H. Kauffman and Arthur M. Collings define the square root of negation on a pair in [The BF Calculus and the Square Root of Negation](https://arxiv.org/abs/1905.12891), Definition 4.2. APF checks that the settled circuit implements this operation. With signed outputs it acts as multiplication by i. The BF comparison adds no physical premise. [Four references in BibTeX](https://admissibilityphysics.com/quantum-chain/quarter-turn.bib).
+
 - [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/): five status boards linking the mathematics, assumptions and Lean 4 source.
 - [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) states the model, operating rules and scope in physics terms. The trace gives a normalized share of calibrated recording costs. A frequency interpretation is open.
 - [Figure 7 · From records to quantum structure](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares interference with and without a distinguishing record at four phases. The example uses unnormalized weights. [Wider assumptions](https://admissibilityphysics.com/quantum-chain/figures.html#f7-assumptions).
