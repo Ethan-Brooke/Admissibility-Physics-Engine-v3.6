@@ -28,6 +28,7 @@ for path in ('/start-here.html','/reading-room.html','/topics.html','/papers/pap
 # Apply the installed software release date after historical page updates.
 PAGE_UPDATES.update({BASE+path: QC['updated'] for path in ('/', '/reading-room.html', '/papers/paper-5/', '/papers/paper-5-supplement/')})
 PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
+PAGE_UPDATES[BASE+'/start-here.html'] = '2026-12-24'
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
 WALK_DESCRIPTION = 'Explore the Admissibility Physics Framework with Ethan Brooke. Follow eight illustrated steps from distinctions and memory to quantum structure, papers and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
@@ -51,6 +52,10 @@ FOOT = '<footer><div class="wrap footer-grid"><div><a class="brand" href="/">Adm
 def page(page_title, description, canonical, body, schema, extra='', script=''):
     is_home = canonical == BASE + '/'
     nav, body_tag = NAV, '<body>'
+    if canonical == BASE + '/start-here.html':
+        nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
+        nav = nav.replace('href="#top"', 'href="/"').replace('href="#about"', 'href="/#about"')
+        nav = nav.replace('href="#walkthrough">Walkthrough', 'href="/start-here.html" aria-current="page">Start here')
     image = WALK_IMAGE if is_home else BASE+'/assets/corpus-share.png'
     alt = WALK_ALT if is_home else 'Admissibility Physics — research by Ethan Brooke'
     if is_home:
@@ -222,12 +227,19 @@ assert {d['version_doi'] for p in ROUTES['papers'] for d in p['documents']} == {
 assert ROUTES['publication_manifest_sha256'] == hashlib.sha256((ROOT/'corpus.json').read_bytes()).hexdigest()
 
 def build_reader_routes():
-    body = '''<header class="hero"><div class="wrap"><p class="eyebrow">A guide to the corpus</p><h1>Find your way<br><span class="cyan">into the work.</span></h1><p class="lede">Begin with the commitments, follow a question, and read the argument at its stated scope. Every published work is freely available with its exact edition and companion documents.</p><div class="actions"><a class="button primary" href="/#walkthrough">Try the illustrated walkthrough</a><a class="button" href="/papers/paper-0/">Read the overview</a><a class="button" href="/topics.html">Choose a topic</a></div></div></header>
-<section class="wrap section"><p class="eyebrow">First reading</p><h2>Start with the commitments and the core argument.</h2><div class="feature-grid"><article><span class="feature-number">00</span><h3>What Physics Permits</h3><p>Paper 0 introduces the programme, its adopted starting points, and the physical connections that remain conditional.</p><a href="/papers/paper-0/">Read Paper 0 →</a></article><article><span class="feature-number">13</span><h3>The Minimal Admissibility Core</h3><p>Paper 13 separates the commitments, the accounting results, and what the quantum, gauge, matter and spacetime routes consume.</p><a href="/papers/paper-13/">Read Paper 13 →</a><p><a href="/papers/paper-13-supplement/">Its Technical Supplement →</a></p></article><article><span class="feature-number">→</span><h3>Follow your question</h3><p>Watch <a href="/#memory">a pair of gates remember one bit</a>, then see <a href="/#two-memories">how two pairs connect at a grid site</a>. Follow the paper and its supplement for the argument.</p><a href="/topics.html">Browse the topic routes →</a></article></div></section>
-<section class="band"><div class="wrap section"><p class="eyebrow">Reading evidence</p><h2>Ask what each source establishes.</h2><div class="feature-grid"><article><h3>The written argument</h3><p>Read the conclusion together with its definitions, hypotheses and imported results. The Technical Supplement gives the detailed argument.</p></article><article><h3>The executable check</h3><p>Inspect the actual implementation, inputs and tested cases at a recorded repository version. A passing computation establishes the computation it performs.</p></article><article><h3>The formal statement</h3><p>Read <a href="/quantum-chain/#proof">what we’ve proved in Lean</a> for a system of rings. Then <a href="/quantum-chain/figures.html#fig-7">change the phase in Figure 7</a> to see how a record affects interference.</p></article></div><p>The further physical question is whether the required premises follow from the programme’s adopted starting points. Keep that connection explicit when a result is conditional. Paper 13 explains these distinctions in its opening discussion.</p><a href="https://github.com/Ethan-Brooke/APF-Engine">Inspect the public code →</a></div></section>
-<section class="wrap section split"><div><p class="eyebrow">Citation</p><h2>Cite the edition you read.</h2></div><div><p>Every publication page provides the exact edition DOI, publication date, PDF and BibTeX citation. The all-versions DOI opens the publication history and may lead to a later edition. Main papers, Technical Supplements and application notes have separate records linked as companion works.</p><p>The catalog describes published editions. A newer local manuscript is a different source and should be identified separately.</p><a href="/reading-room.html">Open the complete Reading Room →</a></div></section>'''
-    schema={'@context':'https://schema.org','@type':'WebPage','@id':BASE+'/start-here.html','url':BASE+'/start-here.html','name':'A guide to the Admissibility Physics corpus','dateModified':PAGE_UPDATES[BASE+'/start-here.html'],'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
-    (ROOT/'start-here.html').write_text(page('Start Here | Admissibility Physics','A reading guide to the published APF corpus: starting commitments, topic routes, evidence and exact-edition citations.',BASE+'/start-here.html',body,schema),encoding='utf-8')
+    body = (ROOT/'tools/start_here.html').read_text(encoding='utf-8').strip()
+    url_start = BASE+'/start-here.html'
+    guide_title = 'Start Here | Admissibility Physics'
+    description = 'Try a two-detector experiment, follow a distinction from memory to interference, and see what APF proves in Lean about a system of rings.'
+    schema = {'@context':'https://schema.org','@type':'WebPage','@id':url_start,'url':url_start,
+              'name':guide_title,'description':description,'dateModified':PAGE_UPDATES[url_start],
+              'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
+    css = hashlib.sha256((ROOT/'assets/start-here.css').read_bytes()).hexdigest()[:12]
+    js = hashlib.sha256((ROOT/'assets/start-here.js').read_bytes()).hexdigest()[:12]
+    extra = (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
+    extra += f'<link rel="stylesheet" href="/assets/start-here.css?v={css}">'
+    script = f'<script defer src="/assets/start-here.js?v={js}"></script>'
+    (ROOT/'start-here.html').write_text(page(guide_title,description,url_start,body,schema,extra,script),encoding='utf-8')
     groups={}
     for paper in ROUTES['papers']:
         for topic in paper['topics']: groups.setdefault(topic,[]).append(paper)

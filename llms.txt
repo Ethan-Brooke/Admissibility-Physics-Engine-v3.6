@@ -35,7 +35,7 @@ V1.8 (BASIS 79, 24 December 2026) proves K1–K5 and the closing theorem togethe
 
 ## Published corpus
 
-- [Reading guide](https://admissibilityphysics.com/start-here.html).
+- [Start here](https://admissibilityphysics.com/start-here.html) illustrates why rereading a saved result and keeping a second detector’s result count differently. It links to the walkthrough, Papers 0 and 13, and the scope of the Lean proof.
 - [Reading Room](https://admissibilityphysics.com/reading-room.html): 73 publications verified against Zenodo on December 23, 2026. The Quantum Chain is cataloged separately as software.
 - [Topics](https://admissibilityphysics.com/topics.html).
 - [Paper 0: program overview](https://admissibilityphysics.com/papers/paper-0/).

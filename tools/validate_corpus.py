@@ -131,3 +131,16 @@ for i in range(7):
 assert quantum['version_doi'] in figures and quantum['version_doi'] in (ROOT/'tools/quantum_companion.html').read_text(encoding='utf8')
 assert 'id="proof"' in (ROOT/'quantum-chain/index.html').read_text(encoding='utf8')
 print('Catalog dates, figure versions, formal release and companion links: PASS')
+
+# Direct entry points from the reading guide must still land on the right experiment.
+guide = (ROOT/'start-here.html').read_text(encoding='utf-8')
+assert (ROOT/'tools/start_here.html').read_text(encoding='utf-8').strip() in guide
+for target in docs[ROOT/'start-here.html'].links:
+    if '#' not in target or not target.startswith(('/', '#')):
+        continue
+    path, anchor = target.split('#', 1)
+    local = ROOT / (path.lstrip('/') if path else 'start-here.html')
+    if local.is_dir():
+        local = local/'index.html'
+    assert f'id="{anchor}"' in local.read_text(encoding='utf-8'), target
+print('Start Here template and walkthrough links: PASS')
