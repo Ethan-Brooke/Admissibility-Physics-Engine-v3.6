@@ -37,3 +37,9 @@ Keep the Figures page and the six-chapter walkthrough registered in quantum-chai
 Run tools/build_corpus.py, tools/update_quantum_metadata.py --check and tools/validate_corpus.py. The sitemap should include 85 distinct URLs at this edition, including the eight section pages. Test the links from the homepage, Figures and the Quantum Chain overview, the return from the 3D viewer and the individual chapter controls on a phone.
 
 The homepage uses tools/home_navigation.html, tools/home_intro.html, tools/quantum_home_card.html, tools/home_viewer.html and tools/home_icons.html. Its CSS and JavaScript are under assets/apf-home.*. Update the source templates before rebuilding. The catalog, the Paper 0 quotation, the latest papers, webmaster tags, analytics and original footer still come from the generator.
+
+## Walkthrough discovery
+
+The homepage and the six-chapter illustrated guide have different reading orders. Keep the section IDs stable. The homepage generator builds walkthrough.json from the visible headings, ring transcript and public links to Lean. When the animation changes, check the six transcript entries against both scripts. Run the corpus build, the Quantum Chain metadata check and the corpus validator. The public share images are 1200 × 630 PNGs. Use the strip for the homepage and the actual circuit wiring for the illustrated guide.
+
+The E4 references point to V1.7. The five proof boards and their citation files here describe V1.3. Preserve that distinction until the boards themselves are updated.

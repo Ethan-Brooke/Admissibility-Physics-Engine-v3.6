@@ -1054,3 +1054,22 @@ body,#walkthrough .gallery,#walkthrough,#walkthrough .finals figure{background:#
 :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo .am-copy{min-height:168px}
 :is(#walkthrough #lab-ring,#walkthrough #lab-pair,#ring,#pair) #am-demo #am-stops button{font-size:11px}
 }
+#two-memories #ring-transcript{margin:1em 0;padding:0;background:transparent;color:#dfedfa;font:400 16px/1.55 system-ui,sans-serif}
+#two-memories #ring-transcript summary{display:list-item;cursor:pointer;list-style:disclosure-closed;color:#a4deff;font-weight:550;padding:.45rem 0}
+#two-memories #ring-transcript[open] summary{list-style:disclosure-open}
+#two-memories #ring-transcript summary::-webkit-details-marker{display:inline-block}
+#two-memories #ring-transcript ol{display:block;margin:.5rem 0 1.4rem;padding:0 0 0 1.6rem;list-style:decimal}
+#two-memories #ring-transcript li{display:list-item;margin:0 0 .6rem}
+#two-memories #ring-transcript li::marker{color:#ffd188}
+
+#two-memories #why-eight{scroll-margin-top:90px;margin-top:22px;border-top:1px solid #304961;padding:22px 0 0}
+:is(#walkthrough #lab-pair,#pair) #two-memories #why-eight h3{display:block;font:600 clamp(23px,2vw,29px)/1.22 system-ui,sans-serif;letter-spacing:-.025em;color:#f6faff;margin:0}
+#two-memories #why-eight .e4-cycle{display:flex;align-items:center;justify-content:space-evenly;gap:2px;max-width:450px;margin:18px auto;color:#88bcd7;font:500 18px/1.1 system-ui,sans-serif}
+#two-memories .e4-cycle b{font:600 clamp(15px,3.8vw,20px)/1.3 ui-monospace,Consolas,monospace;color:#b4f6dc;padding:7px clamp(5px,1.8vw,13px);background:#10283a;border:1px solid #31536b;border-radius:8px}
+#two-memories .e4-cycle b:first-child,#two-memories .e4-cycle b:last-child{color:#ffdc9c;border-color:#957341}
+#two-memories #why-eight #e4-proof{margin:1.1em 0 1.4em;background:#102236;border:1px solid #344f65;border-radius:12px;padding:0 16px;color:#def0ff;font:400 16px/1.52 system-ui,sans-serif}
+#two-memories #e4-proof summary{display:list-item;list-style:disclosure-closed;color:#b9e2ff;font:600 16px/1.48 system-ui,sans-serif;cursor:pointer;padding:13px 0}
+#two-memories #e4-proof[open] summary{list-style:disclosure-open;border-bottom:1px solid #304961}
+#two-memories #e4-proof summary,#two-memories #ring-transcript summary{list-style-position:inside}
+#two-memories #e4-proof summary::after,#two-memories #ring-transcript summary::after{content:none}
+#two-memories #why-eight #e4-proof .e4-source{font-size:14px;color:#c0d4e5;margin-bottom:1em}

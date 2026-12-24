@@ -21,6 +21,12 @@ PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 for path in ('/', '/quantum-chain/', '/quantum-chain/figures.html', '/quantum-chain/illustrated/'):
     PAGE_UPDATES[BASE+path] = '2026-12-21'
 PAGE_UPDATES[BASE+'/'] = PAGE_UPDATES[BASE+'/quantum-chain/illustrated/'] = '2026-12-23'
+for path in ('/start-here.html','/reading-room.html','/topics.html','/papers/paper-0/','/papers/paper-5/', '/quantum-chain/', '/quantum-chain/figures.html'):
+    PAGE_UPDATES[BASE+path] = '2026-12-23'
+WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
+WALK_DESCRIPTION = 'Explore the Admissibility Physics Framework with Ethan Brooke. Follow eight illustrated steps from distinctions and memory to quantum structure, papers and Lean proofs.'
+WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
+WALK_ALT = 'Eight marks on a silver Möbius strip. From the logic of distinction to the laws of physics.'
 e = html.escape
 
 def url(item): return BASE + '/papers/' + item['slug'] + '/'
@@ -40,9 +46,14 @@ FOOT = '<footer><div class="wrap footer-grid"><div><a class="brand" href="/">Adm
 def page(page_title, description, canonical, body, schema, extra='', script=''):
     is_home = canonical == BASE + '/'
     nav, body_tag = NAV, '<body>'
+    image = WALK_IMAGE if is_home else BASE+'/assets/corpus-share.png'
+    alt = WALK_ALT if is_home else 'Admissibility Physics — research by Ethan Brooke'
     if is_home:
         nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
         body_tag = '<body id="top">'
+        extra += meta('og:site_name','Admissibility Physics',True) + meta('author','Ethan Brooke')
+        extra += ''.join(meta('twitter:'+k,v) for k,v in [('title',page_title),('description',description),('image',image),('image:alt',alt)])
+        extra += '<link rel="alternate" type="application/json" href="/walkthrough.json" title="APF walkthrough and experiment index">'
         css = hashlib.sha256((ROOT/'assets/apf-home.css').read_bytes()).hexdigest()[:12]
         js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
         extra += (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
@@ -56,7 +67,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 <title>{e(page_title)}</title>{meta('description',description)}
 <link rel="canonical" href="{e(canonical)}">{meta('theme-color','#fbf8f0')}
 {meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
-{meta('og:image',BASE+'/assets/corpus-share.png',True)}{meta('og:image:width','1200',True)}{meta('og:image:height','630',True)}{meta('og:image:alt','Admissibility Physics — research by Ethan Brooke',True)}{meta('twitter:card','summary_large_image')}
+{meta('og:image',image,True)}{meta('og:image:width','1200',True)}{meta('og:image:height','630',True)}{meta('og:image:alt',alt,True)}{meta('twitter:card','summary_large_image')}
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
 <link rel="stylesheet" href="/assets/corpus.css?v={CSS_VERSION}">{extra}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
@@ -72,7 +83,7 @@ def paper_schema(item):
 def walkthrough_link(item, button=False):
     if item['slug'] != 'paper-0': return ''
     css = ' class="button"' if button else ''
-    return f'<a{css} href="{WALKTHROUGH_URL}">Visual guide · 8 chapters →</a>'
+    return f'<a{css} href="{WALKTHROUGH_URL}">Paper 0 visual guide · 8 chapters →</a>'
 
 def write_paper(item):
     extra=''.join([meta('citation_title',item['title']),meta('citation_author','Brooke, Ethan'),meta('citation_publication_date',item['publication_date'].replace('-','/')),meta('citation_doi',item['version_doi']),meta('citation_pdf_url',pdf_url(item)),meta('citation_abstract_html_url',url(item)),meta('citation_language','en'),meta('DC.identifier','doi:'+item['version_doi'])])
@@ -84,6 +95,8 @@ def write_paper(item):
 <header class="paper-heading"><p class="eyebrow">{e(number(item))} · {e(kind(item))}</p><h1>{e(title(item))}</h1><p class="byline"><a href="https://orcid.org/0009-0001-2261-4682">Ethan Brooke (E. S. Brooke)</a></p><p class="muted">Version {e(item['version'])} · Published <time datetime="{item['publication_date']}">{item['publication_date']}</time> · Open access</p><div class="actions"><a class="button primary" href="{pdf_url(item)}">Read the PDF <span class="button-note">{item['pdf']['size']/1000000:.2f} MB</span></a><a class="button" href="https://doi.org/{item['version_doi']}">Published record ↗</a>{walkthrough_link(item, True)}</div></header>
 <div class="paper-grid"><article class="reading-copy">{abstract}<section class="citation"><h2>Cite this edition</h2><p>{e(cite)}</p><a href="citation.bib" download>Download BibTeX</a></section>{'<section><h2>Companion works</h2><ul class="related">'+related_html+'</ul></section>' if related else ''}</article>
 <aside aria-label="Publication details"><h2>Publication details</h2><dl><dt>Version</dt><dd>{e(item['version'])}</dd><dt>Published</dt><dd>{item['publication_date']}</dd><dt>Edition DOI</dt><dd><a href="https://doi.org/{item['version_doi']}">{item['version_doi']}</a></dd><dt>All versions</dt><dd><a href="https://doi.org/{item['concept_doi']}">{item['concept_doi']}</a></dd><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd><dt>Repository</dt><dd>Zenodo</dd></dl><p class="small">This page hosts the latest published edition listed in the December 5, 2026 corpus catalog. The all-versions DOI provides the publication history.</p><a href="/reading-room.html">← All 73 publications</a></aside></div></div>'''
+    if item['slug']=='paper-0':
+        body=body.replace('</article>\n<aside','<section><h2>Explore the framework</h2><p>Start with <a href="/#distinction">a single distinction</a> and follow the <a href="/#walkthrough">eight-step APF walkthrough</a> from physical records to composite systems.</p></section></article>\n<aside')
     if item['slug'] == 'paper-5': body = body.replace('</article>\n<aside', QC_COMPANION + '</article>\n<aside')
     path=ROOT/'papers'/item['slug']; path.mkdir(parents=True,exist_ok=True)
     (path/'index.html').write_text(page(item['title']+' | Admissibility Physics',f"{item['title']}. Ethan Brooke. Version {item['version']}, published {item['publication_date']}. Open-access PDF, publication details, and citation.",url(item),body,paper_schema(item),extra),encoding='utf-8')
@@ -110,7 +123,7 @@ def build_reading_room():
     for n,(label,subset) in enumerate([('Papers 0–10',[x for x in ITEMS if x['paper']<=10]),('Papers 11–28',[x for x in ITEMS if 10<x['paper']<=28]),('Papers 29–39',[x for x in ITEMS if 28<x['paper']<=39]),('Papers 40–48',[x for x in ITEMS if 39<x['paper']])]):
         entries.append(f'<section class="catalog-group" id="range-{n}"><h2>{label}</h2>'+''.join(card(x) for x in subset)+'</section>')
     body='''<header class="hero"><div class="wrap"><p class="eyebrow">The Admissibility Physics Reading Room</p><h1>The whole corpus.<br><span class="cyan">A place for every paper.</span></h1><p class="lede">Read the published papers, follow their technical supplements, and cite the exact edition. Every publication is freely available here and on Zenodo.</p><div class="stats"><span><strong>73</strong> publications</span><span><strong>43</strong> main works</span><span><strong>29</strong> supplements</span><span><strong>1</strong> application note</span></div><p class="small">Published editions checked December 5, 2026.</p></div></header>
-<div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
+<div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/#walkthrough">Start with the illustrated walkthrough</a> to see how a distinction leads to questions about measurement and memory.</p><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
 <section id="guide" class="catalog"><div id="extensions"></div><div class="catalog-heading"><h2>All publications</h2><div class="downloads"><a href="/corpus.bib">BibTeX</a><a href="/corpus.json">JSON</a></div></div><form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a publication</label><input id="search" type="search" placeholder="Title, paper number, version, or DOI" autocomplete="off"></div><div><label for="kind">Publication type</label><select id="kind"><option value="all">All publications</option><option value="main">Main papers</option><option value="supp">Technical supplements</option><option value="note">Application note</option></select></div></form><p id="result-count" class="small" role="status" aria-live="polite">Showing all 73 publications</p><div class="jump-links" aria-label="Jump to paper range"><a href="#range-0">0–10</a><a href="#range-1">11–28</a><a href="#range-2">29–39</a><a href="#range-3">40–48</a></div>'''+''.join(entries)+'''<p id="empty" hidden>No publications match. Try a shorter title or another publication type.</p></section></div>'''
     body = body.replace('<section id="guide" class="catalog">', QC_COMPANION + '\n<section id="guide" class="catalog">')
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':PAGE_UPDATES.get(BASE+'/reading-room.html',DATE),'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
@@ -140,10 +153,53 @@ def build_home():
     assert [a for a,h in opening]==['distinction','two-circles','crossing','mobius']
     animations = re.findall(r'<section id="(lab-[^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>',tour,re.S)
     assert len(animations)==6
-    sequence=schema['@graph'][-1]['hasPart']
-    schema['@graph'][-1]['mainEntity']=sequence
-    schema['@graph'][-1]['hasPart']=[{'@type':'WebPageElement','@id':BASE+'/#'+a,'url':BASE+'/#'+a,'name':html.unescape(re.sub('<[^>]*>','',h))} for a,h in sorted(opening+animations+experiments,key=lambda x:tour.index('id="'+x[0]+'"'))]
-    (ROOT/'index.html').write_text(page('Admissibility Physics | Research by Ethan Brooke','Draw two circles, compare their distance and see how a Möbius strip models repeated crossing. Follow the eight steps into quantum physics, the research papers and the proofs in Lean.',BASE+'/',body,schema),encoding='utf-8')
+    memories = re.findall(r'<div [^>]*id="(memory|two-memories)"[^>]*>.*?<h3[^>]*>(.*?)</h3>',tour,re.S)
+    assert [a for a,_ in memories] == ['memory','two-memories']
+    page_data = schema['@graph'][-1]
+    sequence = page_data.pop('hasPart')
+    def plain(t):
+        return ' '.join(html.unescape(re.sub('<[^>]*>','',t)).split())
+    def element(item):
+        slug,h=item
+        link=BASE+'/#'+slug
+        return {'@type':'WebPageElement','@id':link,'url':link,'name':plain(h)}
+    examples=sorted(opening+animations+memories+experiments,key=lambda x:tour.index('id="'+x[0]+'"'))
+    parts=[element(item) for item in examples]
+    e4_link=BASE+'/#why-eight'
+    evidence=tour.split('id="why-eight"',1)[1].split('</details>',1)[0]
+    refs=[{'name':plain(label),'url':link} for link,label in re.findall('<a href="(https://[^"]+)">(.*?)</a>',evidence)]
+    assert len(refs)==6
+    e4_summary=plain(re.search(r'<p><strong>Eight is the minimum\..*?</p>',evidence,re.S)[0])
+    unique=plain(re.search(r'<p>Now let each mark.*?</p>',evidence,re.S)[0])
+    proof_part={'@type':'WebPageElement','@id':e4_link,'url':e4_link,'name':'Why eight?',
+                'description':e4_summary+' '+unique,'citation':[r['url'] for r in refs]}
+    next(v for v in parts if v['url'].endswith('#two-memories'))['hasPart']=proof_part
+    page_data.update(description=WALK_DESCRIPTION, inLanguage='en', isAccessibleForFree=True,
+        primaryImageOfPage={'@type':'ImageObject','url':WALK_IMAGE,'width':1200,'height':630,'caption':WALK_ALT},
+        mainEntity=sequence,hasPart=parts,author={'@id':BASE+'/#author'},
+        relatedLink=[BASE+'/quantum-chain/illustrated/',BASE+'/reading-room.html',BASE+'/quantum-chain/'])
+    schema['@graph'][0]['alternateName']='Admissibility Physics Framework'
+    # Use the titles, order and captions readers actually see, with ordinary URLs.
+    transcript=tour.split('id="ring-transcript"',1)[1].split('</details>',1)[0]
+    captions=[plain(row) for row in re.findall('<li>(.*?)</li>',transcript,re.S)]
+    assert len(captions)==6
+    resource={'title':sequence['name'],'url':sequence['@id'],'updated':page_data['dateModified'],
+        'description':WALK_DESCRIPTION,'language':'en','author':PERSON['name'],
+        'scope':'Illustrations of the APF model. For formal conclusions consult each theorem and its hypotheses. The grid is supplied separately.',
+        'steps':sequence['itemListElement'],
+        'demonstrations':[{'name':part['name'],'url':part['url']} for part in parts],
+        'ring':{'url':BASE+'/#two-memories','stages':captions,
+                'E4':{'url':e4_link,'minimum':e4_summary,'uniqueness':unique,
+                      'criteria':[plain(t) for t in re.findall(r'<p(?: class="e4-cycle"[^>]*)?>(.*?)</p>',evidence,re.S)[:4]],
+                      'sources':refs},
+                'circuit':BASE+'/quantum-chain/figures.html#fig-2','waveforms':BASE+'/#lab-ring',
+                'grid':BASE+'/#step-7-places'},
+        'reading':{'illustratedGuide':BASE+'/quantum-chain/illustrated/', 'overview':BASE+'/papers/paper-0/',
+            'quantumStructure':BASE+'/papers/paper-5/', 'startingCommitments':BASE+'/papers/paper-13/',
+            'proofs':BASE+'/quantum-chain/','assumptions':BASE+'/quantum-chain/calls.html',
+            'formalScope':BASE+'/quantum-chain/llms.txt','publishedEditions':BASE+'/corpus.json'}}
+    (ROOT/'walkthrough.json').write_text(json.dumps(resource,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'index.html').write_text(page(WALK_TITLE,WALK_DESCRIPTION,BASE+'/',body,schema),encoding='utf-8')
 
 
 ROUTES = json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
@@ -152,11 +208,11 @@ assert {d['version_doi'] for p in ROUTES['papers'] for d in p['documents']} == {
 assert ROUTES['publication_manifest_sha256'] == hashlib.sha256((ROOT/'corpus.json').read_bytes()).hexdigest()
 
 def build_reader_routes():
-    body = '''<header class="hero"><div class="wrap"><p class="eyebrow">A guide to the corpus</p><h1>Find your way<br><span class="cyan">into the work.</span></h1><p class="lede">Begin with the commitments, follow a question, and read the argument at its stated scope. Every published work is freely available with its exact edition and companion documents.</p><div class="actions"><a class="button primary" href="/papers/paper-0/">Read the overview</a><a class="button" href="/topics.html">Choose a topic</a></div></div></header>
-<section class="wrap section"><p class="eyebrow">First reading</p><h2>Start with the commitments and the core argument.</h2><div class="feature-grid"><article><span class="feature-number">00</span><h3>What Physics Permits</h3><p>Paper 0 introduces the programme, its adopted starting points, and the physical connections that remain conditional.</p><a href="/papers/paper-0/">Read Paper 0 →</a></article><article><span class="feature-number">13</span><h3>The Minimal Admissibility Core</h3><p>Paper 13 separates the commitments, the accounting results, and what the quantum, gauge, matter and spacetime routes consume.</p><a href="/papers/paper-13/">Read Paper 13 →</a><p><a href="/papers/paper-13-supplement/">Its Technical Supplement →</a></p></article><article><span class="feature-number">→</span><h3>Follow your question</h3><p>Choose a topic, open a paper, then follow its definitions and hypotheses into the relevant Technical Supplement.</p><a href="/topics.html">Browse the topic routes →</a></article></div></section>
+    body = '''<header class="hero"><div class="wrap"><p class="eyebrow">A guide to the corpus</p><h1>Find your way<br><span class="cyan">into the work.</span></h1><p class="lede">Begin with the commitments, follow a question, and read the argument at its stated scope. Every published work is freely available with its exact edition and companion documents.</p><div class="actions"><a class="button primary" href="/#walkthrough">Try the illustrated walkthrough</a><a class="button" href="/papers/paper-0/">Read the overview</a><a class="button" href="/topics.html">Choose a topic</a></div></div></header>
+<section class="wrap section"><p class="eyebrow">First reading</p><h2>Start with the commitments and the core argument.</h2><div class="feature-grid"><article><span class="feature-number">00</span><h3>What Physics Permits</h3><p>Paper 0 introduces the programme, its adopted starting points, and the physical connections that remain conditional.</p><a href="/papers/paper-0/">Read Paper 0 →</a></article><article><span class="feature-number">13</span><h3>The Minimal Admissibility Core</h3><p>Paper 13 separates the commitments, the accounting results, and what the quantum, gauge, matter and spacetime routes consume.</p><a href="/papers/paper-13/">Read Paper 13 →</a><p><a href="/papers/paper-13-supplement/">Its Technical Supplement →</a></p></article><article><span class="feature-number">→</span><h3>Follow your question</h3><p>Watch <a href="/#memory">a pair of gates remember one bit</a>, then see <a href="/#two-memories">how two pairs connect at a grid site</a>. Follow the paper and its supplement for the argument.</p><a href="/topics.html">Browse the topic routes →</a></article></div></section>
 <section class="band"><div class="wrap section"><p class="eyebrow">Reading evidence</p><h2>Ask what each source establishes.</h2><div class="feature-grid"><article><h3>The written argument</h3><p>Read the conclusion together with its definitions, hypotheses and imported results. The Technical Supplement gives the detailed argument.</p></article><article><h3>The executable check</h3><p>Inspect the actual implementation, inputs and tested cases at a recorded repository version. A passing computation establishes the computation it performs.</p></article><article><h3>The formal statement</h3><p>Where a formal proof is available, inspect the exact statement, premises and imports. A code label does not supply that proof.</p></article></div><p>The further physical question is whether the required premises follow from the programme’s adopted starting points. Keep that connection explicit when a result is conditional. Paper 13 explains these distinctions in its opening discussion.</p><a href="https://github.com/Ethan-Brooke/APF-Engine">Inspect the public code →</a></div></section>
 <section class="wrap section split"><div><p class="eyebrow">Citation</p><h2>Cite the edition you read.</h2></div><div><p>Every publication page provides the exact edition DOI, publication date, PDF and BibTeX citation. The all-versions DOI opens the publication history and may lead to a later edition. Main papers, Technical Supplements and application notes have separate records linked as companion works.</p><p>The catalog describes published editions. A newer local manuscript is a different source and should be identified separately.</p><a href="/reading-room.html">Open the complete Reading Room →</a></div></section>'''
-    schema={'@context':'https://schema.org','@type':'WebPage','@id':BASE+'/start-here.html','url':BASE+'/start-here.html','name':'A guide to the Admissibility Physics corpus','dateModified':DATE,'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
+    schema={'@context':'https://schema.org','@type':'WebPage','@id':BASE+'/start-here.html','url':BASE+'/start-here.html','name':'A guide to the Admissibility Physics corpus','dateModified':PAGE_UPDATES[BASE+'/start-here.html'],'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
     (ROOT/'start-here.html').write_text(page('Start Here | Admissibility Physics','A reading guide to the published APF corpus: starting commitments, topic routes, evidence and exact-edition citations.',BASE+'/start-here.html',body,schema),encoding='utf-8')
     groups={}
     for paper in ROUTES['papers']:
@@ -170,10 +226,14 @@ def build_reader_routes():
             related=[x for x in ITEMS if x['paper']==p['paper'] and x['family']!='main']
             companions=' · '.join('<a href="'+href(x)+'">'+e(kind(x))+' v'+e(x['version'])+'</a>' for x in related)
             entries.append('<article class="catalog-entry"><div class="entry-number">Paper '+str(p['paper'])+'</div><div><h3><a href="'+href(main)+'">'+e(title(main))+'</a></h3><p class="entry-meta">Published v'+e(main['version'])+' · '+e(main['publication_date'])+'</p><div class="entry-links">'+companions+'</div></div></article>')
-        sections.append('<section class="wrap section" id="'+e(topic,quote=True)+'"><h2>'+e(labels.get(topic,topic.replace('-',' ').title()))+'</h2>'+''.join(entries)+'</section>')
+        example={
+            'foundational':'<p>Try drawing <a href="/#distinction">one distinction</a> and then <a href="/#two-circles">two circles</a>. What would it take to record their separation?</p>',
+            'quantum':'<p>Follow <a href="/#two-memories">two memories into an eight-mark ring</a>, explore <a href="/#lab-turn">quarter turns</a> and test <a href="/#link-test">interference at a detector</a>.</p>'
+        }.get(topic,'')
+        sections.append('<section class="wrap section" id="'+e(topic,quote=True)+'"><h2>'+e(labels.get(topic,topic.replace('-',' ').title()))+'</h2>'+example+''.join(entries)+'</section>')
     links=' · '.join('<a href="#'+e(t,quote=True)+'">'+e(labels.get(t,t.replace('-',' ').title()))+'</a>' for t in sorted(groups))
     body='<header class="hero"><div class="wrap"><p class="eyebrow">Published corpus · topic routes</p><h1>Follow a question<br><span class="cyan">through the papers.</span></h1><p class="lede">Choose a subject to reach its published main papers and companion works. Topics organize the reading; each source carries its own hypotheses and conclusions.</p><p>'+links+'</p><p><a href="/start-here.html">New to the programme? Start with the reading guide →</a></p></div></header>'+''.join(sections)
-    schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/topics.html','url':BASE+'/topics.html','name':'Admissibility Physics topics','dateModified':DATE,'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ROUTES['papers']),'itemListElement':[{'@type':'ListItem','position':i+1,'url':next(d['url'] for d in p['documents'] if d['family']=='main'),'name':p['title']} for i,p in enumerate(ROUTES['papers'])]}}
+    schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/topics.html','url':BASE+'/topics.html','name':'Admissibility Physics topics','dateModified':PAGE_UPDATES[BASE+'/topics.html'],'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ROUTES['papers']),'itemListElement':[{'@type':'ListItem','position':i+1,'url':next(d['url'] for d in p['documents'] if d['family']=='main'),'name':p['title']} for i,p in enumerate(ROUTES['papers'])]}}
     (ROOT/'topics.html').write_text(page('Topics | Admissibility Physics','Browse all published APF paper families by topic, with exact editions, technical supplements and companion notes.',BASE+'/topics.html',body,schema),encoding='utf-8')
 
 for item in ITEMS: write_paper(item)

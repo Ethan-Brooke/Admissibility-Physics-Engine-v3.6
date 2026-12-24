@@ -2,7 +2,17 @@
 
 The public website for the Admissibility Physics research programme by Ethan Brooke.
 
-**Start reading:** [Reading guide](https://admissibilityphysics.com/start-here.html) · [Topics](https://admissibilityphysics.com/topics.html) · [Reading Room](https://admissibilityphysics.com/reading-room.html)
+## Illustrated walkthrough
+
+[Start with a distinction](https://admissibilityphysics.com/#walkthrough) and follow the eight steps from physical records to composite systems.
+
+- [See how two inverters remember a bit](https://admissibilityphysics.com/#memory).
+- [Connect two memory circuits into an eight-mark ring](https://admissibilityphysics.com/#two-memories) and [follow all eight waveforms](https://admissibilityphysics.com/#lab-ring).
+- [Why eight marks?](https://admissibilityphysics.com/#why-eight) See the Lean proofs of the minimum under half-turn symmetry and the conditions that make E4 unique up to relabeling.
+- [Explore the six interactive demonstrations](https://admissibilityphysics.com/quantum-chain/illustrated/) alongside the [published figures](https://admissibilityphysics.com/quantum-chain/figures.html#fig-2).
+- [Check the Lean statements and their assumptions](https://admissibilityphysics.com/quantum-chain/). The illustrations explain the model. Each theorem carries its own hypotheses.
+
+**Start reading** [Reading guide](https://admissibilityphysics.com/start-here.html) · [Topics](https://admissibilityphysics.com/topics.html) · [Reading Room](https://admissibilityphysics.com/reading-room.html)
 
 The Reading Room connects published papers, technical supplements, and an application note to abstracts, PDFs, and exact-edition DOI citations. Its reviewed catalog contains 73 publications as of December 5, 2026.
 
@@ -20,6 +30,9 @@ This repository retains its original GitHub name and older engine files. Those f
 
 ## Machine-readable discovery
 
+- [Walkthrough index and six-stage ring transcript](https://admissibilityphysics.com/walkthrough.json)
+- [Site reading guide for AI](https://admissibilityphysics.com/llms.txt)
+- [Quantum Chain claim scope](https://admissibilityphysics.com/quantum-chain/llms.txt)
 - [Publication catalog](https://admissibilityphysics.com/corpus.json)
 - [Published topic routes](https://admissibilityphysics.com/corpus-routes.json)
 - [Sitemap](https://admissibilityphysics.com/sitemap.xml)

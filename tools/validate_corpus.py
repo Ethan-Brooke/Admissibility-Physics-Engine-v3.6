@@ -82,3 +82,36 @@ for x in items:
     assert x['url'].replace(BASE,'') in docs[ROOT/'topics.html'].links
 assert 'papers/paper-13-supplement/' in (ROOT/'start-here.html').read_text(encoding='utf-8')
 print('Public topic coverage, exact editions and public-only field projection: PASS')
+
+# The walkthrough is embedded in real pages. Check the visible anchors as
+# well as the index and the social images on every rebuild.
+tour = json.loads((ROOT/'walkthrough.json').read_text(encoding='utf-8'))
+front = docs[ROOT/'index.html']
+resource = docs[guide]
+home_ld = front.ld[0]['@graph'][-1]
+assert len(tour['steps']) == 8 and len(tour['ring']['stages']) == 6
+assert tour['steps'] == home_ld['mainEntity']['itemListElement']
+assert [v['url'] for v in tour['demonstrations']] == [v['url'] for v in home_ld['hasPart']]
+assert len(tour['demonstrations']) == 15
+assert len(tour['ring']['E4']['sources']) == 6
+for page in [front,resource]:
+    assert {'memory','two-memories','why-eight','ring-transcript'} <= page.ids
+    assert page.meta['twitter:card']=='summary_large_image'
+    assert page.meta['twitter:image']==page.meta['og:image']
+    image=ROOT/urlparse(page.meta['og:image']).path.lstrip('/')
+    header=image.read_bytes()[:24]
+    assert header[1:4]==b'PNG' and int.from_bytes(header[16:20],'big')==1200 and int.from_bytes(header[20:24],'big')==630
+    assert page.meta['og:image:alt'] == page.meta['twitter:image:alt']
+    for link in tour['ring']['E4']['sources']: assert link['url'] in page.links
+    assert '#why-eight' in page.links
+    assert '#two-memories' in page.links
+for f in ['llms.txt','quantum-chain/llms.txt','README.md','walkthrough.json']:
+    source=(ROOT/f).read_text(encoding='utf-8')
+    assert '#why-eight' in source and '#two-memories' in source
+    for ref in re.findall(r'https://admissibilityphysics\.com/[^()\s"\]\']+',source):
+        u=urlparse(ref.rstrip('.,'))
+        dest=ROOT/u.path.lstrip('/')
+        if dest.is_dir():dest=dest/'index.html'
+        assert dest.is_file(),(f,ref)
+        if u.fragment: assert u.fragment in docs[dest].ids,(f,ref)
+print('Walkthrough index, E4 sources, reading routes and share images: PASS')

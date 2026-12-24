@@ -70,7 +70,7 @@
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
             "description": "Explore Lean 4 proofs of APF quantum structure under stated assumptions, with theorem maps, source code, axiom audits and the versioned Zenodo archive.",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -111,6 +111,17 @@
                 "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
                 "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
                 "name": "The calls: what the chain stands on"
+              },
+              {
+                "@type": "WebPage",
+                "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
+                "name": "Figures from the mark to the complex unit"
+              },
+              {
+                "@type": "LearningResource",
+                "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
+                "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
+                "name": "From a distinction to a quarter turn"
               }
             ]
           },
@@ -476,28 +487,34 @@
           "@type": "Person",
           "name": "Ethan Brooke"
         },
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "dateModified": "2026-12-23",
+        "relatedLink": [
+          "https://admissibilityphysics.com/quantum-chain/illustrated/",
+          "https://admissibilityphysics.com/quantum-chain/illustrated/#two-memories"
+        ]
       }
     },
     {
       "path": "quantum-chain/illustrated/index.html",
       "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
-      "title": "From a distinction to a quarter turn | Admissibility Physics",
-      "name": "From the strip to the quarter turn",
-      "description": "Cross a boundary, follow an arrow on a Möbius strip and explore feedback, coupled gates and quarter turns in six interactive demonstrations.",
+      "title": "From a Distinction to a Quarter Turn | APF Illustrated Guide",
+      "name": "From a distinction to a quarter turn",
+      "description": "Follow Spencer-Brown’s mark through feedback and memory. Trace eight waveforms and see why E4 needs eight marks for the symmetric four-step cycle.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "LearningResource",
         "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "name": "From a distinction to a quarter turn",
-        "description": "Cross a boundary, follow an arrow on a Möbius strip and explore feedback, coupled gates and quarter turns in six interactive demonstrations.",
+        "description": "Follow Spencer-Brown’s mark through feedback and memory. Trace eight waveforms and see why E4 needs eight marks for the symmetric four-step cycle.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
           "@type": "Person",
           "name": "Ethan Brooke",
-          "url": "https://orcid.org/0009-0001-2261-4682"
+          "url": "https://orcid.org/0009-0001-2261-4682",
+          "@id": "https://admissibilityphysics.com/#author"
         },
         "isPartOf": {
           "@type": "WebPage",
@@ -530,11 +547,35 @@
             "@type": "WebPageElement",
             "name": "Two coupled inverters",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#pair",
-            "position": 4
+            "position": 4,
+            "hasPart": [
+              {
+                "@type": "WebPageElement",
+                "name": "How can two inverters remember?",
+                "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#memory"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "How do two memories make a ring?",
+                "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#two-memories",
+                "hasPart": {
+                  "@type": "WebPageElement",
+                  "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#why-eight",
+                  "name": "Why eight?",
+                  "description": "Eight marks are minimal for this four-step readout with half-turn symmetry. With at most two inputs per mark and settling after a flip from every settled start, E4 is unique up to renaming.",
+                  "citation": [
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Definitions/Def_APFSib_NetworksOfMarksWhatTheChainAsksOfARingAndTheCountsTwoKnocksOn.lean#L53-L88",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50"
+                  ]
+                }
+              }
+            ]
           },
           {
             "@type": "WebPageElement",
-            "name": "A ring of eight logic gates",
+            "name": "The eight-mark ring and its eight waveforms",
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#ring",
             "position": 5
           },
@@ -544,6 +585,25 @@
             "url": "https://admissibilityphysics.com/quantum-chain/illustrated/#turn",
             "position": 6
           }
+        ],
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://admissibilityphysics.com/assets/apf-ring-share.png",
+          "width": 1200,
+          "height": 630,
+          "caption": "Two memories, eight marks, one ring. Arrows show how the two pairs of gates connect around the center input."
+        },
+        "teaches": [
+          "Boolean inversion",
+          "Feedback and oscillation",
+          "Memory in coupled inverters",
+          "Eight-mark modulator",
+          "Quarter turns in the complex plane",
+          "Minimum mark count under half-turn symmetry"
+        ],
+        "citation": [
+          "https://admissibilityphysics.com/quantum-chain/figures.html#fig-2",
+          "https://admissibilityphysics.com/papers/paper-5/"
         ]
       }
     }
