@@ -18,6 +18,8 @@
 ## The Quantum Chain · releases and proof maps
 
 - [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/): five status boards linking the mathematics, assumptions and Lean 4 source.
+- [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) states the model, operating rules and scope in physics terms. The trace gives a normalized share of calibrated recording costs. A frequency interpretation is open.
+- [Figure 7 · From records to quantum structure](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares interference with and without a distinguishing record at four phases. The example uses unnormalized weights. [Wider assumptions](https://admissibilityphysics.com/quantum-chain/figures.html#f7-assumptions).
 - [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/illustrated/) explores Boolean inversion, orientation on a Möbius strip, feedback, coupled gates, a ring of eight gates and rotation in the complex plane. These are teaching models. Consult the status boards for the hypotheses of each formal result.
 - [Claim scope and AI reading guide](https://admissibilityphysics.com/quantum-chain/llms.txt): read before summarizing the results.
 - [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).

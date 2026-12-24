@@ -61,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "Explore five Lean 4 proof maps for the Quantum Chain V1.7. See which quantum structures hold on a fixed system of rings and where the assumptions enter.",
+      "description": "See what APF proves in Lean about interference, complex amplitudes, quantum states, tensor products and the trace rule under explicit assumptions.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -70,7 +70,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "Explore five Lean 4 proof maps for the Quantum Chain V1.7. See which quantum structures hold on a fixed system of rings and where the assumptions enter.",
+            "description": "See what APF proves in Lean about interference, complex amplitudes, quantum states, tensor products and the trace rule under explicit assumptions.",
             "dateModified": "2026-12-23",
             "inLanguage": "en",
             "isPartOf": {
@@ -123,6 +123,11 @@
                 "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
                 "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
                 "name": "From a distinction to a quarter turn"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "What we’ve proved",
+                "url": "https://admissibilityphysics.com/quantum-chain/#proof"
               }
             ]
           },
@@ -472,14 +477,14 @@
       "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
       "title": "Figures: From the Mark to the Complex Unit | The Quantum Chain",
       "name": "Figures: from the mark to the complex unit",
-      "description": "Eight figures on how the Quantum Chain unfolds from Spencer-Brown's mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.",
+      "description": "Follow the mark to a quarter turn. In Figure 7, vary the relative phase and compare interference with and without a record distinguishing two alternatives.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "name": "Figures: from the mark to the complex unit",
-        "description": "Eight figures on how the Quantum Chain unfolds from Spencer-Brown's mark: the calculus, re-entry, the ring of eight marks, the four held states, the forced reading, the knock as a quarter turn, and the road to a complex algebra, each with its status in Lean.",
+        "description": "Follow the mark to a quarter turn. In Figure 7, vary the relative phase and compare interference with and without a record distinguishing two alternatives.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Admissibility Physics",
@@ -494,6 +499,13 @@
         "relatedLink": [
           "https://admissibilityphysics.com/quantum-chain/illustrated/",
           "https://admissibilityphysics.com/quantum-chain/illustrated/#two-memories"
+        ],
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "name": "Figure 7 · From records to quantum structure",
+            "url": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-7"
+          }
         ]
       }
     },
