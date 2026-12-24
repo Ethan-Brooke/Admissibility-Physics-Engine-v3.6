@@ -477,14 +477,14 @@
       "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
       "title": "Figures: From the Mark to the Complex Unit | The Quantum Chain",
       "name": "Figures: from the mark to the complex unit",
-      "description": "Follow the mark to a quarter turn. In Figure 7, vary the relative phase and compare interference with and without a record distinguishing two alternatives.",
+      "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. See the V1.7 results for composite systems and trace weights.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "name": "Figures: from the mark to the complex unit",
-        "description": "Follow the mark to a quarter turn. In Figure 7, vary the relative phase and compare interference with and without a record distinguishing two alternatives.",
+        "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. See the V1.7 results for composite systems and trace weights.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Admissibility Physics",
@@ -514,14 +514,14 @@
       "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
       "title": "From a Distinction to a Quarter Turn | APF Illustrated Guide",
       "name": "From a distinction to a quarter turn",
-      "description": "Follow Spencer-Brown’s mark through feedback and memory. Trace eight waveforms and see why E4 needs eight marks for the symmetric four-step cycle.",
+      "description": "Follow six illustrated chapters from a distinction through feedback and memory to the quarter turn. Test the eight-mark ring and continue to interference.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "LearningResource",
         "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "name": "From a distinction to a quarter turn",
-        "description": "Follow Spencer-Brown’s mark through feedback and memory. Trace eight waveforms and see why E4 needs eight marks for the symmetric four-step cycle.",
+        "description": "Follow six illustrated chapters from a distinction through feedback and memory to the quarter turn. Test the eight-mark ring and continue to interference.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {

@@ -115,3 +115,19 @@ for f in ['llms.txt','quantum-chain/llms.txt','README.md','walkthrough.json']:
         assert dest.is_file(),(f,ref)
         if u.fragment: assert u.fragment in docs[dest].ids,(f,ref)
 print('Walkthrough index, E4 sources, reading routes and share images: PASS')
+
+# Verify current release and catalog information separately from historical publication dates.
+from datetime import date
+day = date.fromisoformat(data['updated'])
+label = f"{day:%B} {day.day}, {day.year}"
+assert routes['publication_manifest_reviewed'] == data['updated']
+for f in [ROOT/'index.html', ROOT/'reading-room.html', ROOT/'topics.html', ROOT/'start-here.html'] + [ROOT/'papers'/x['slug']/'index.html' for x in items]:
+    assert 'Editions checked against Zenodo on '+label in f.read_text(encoding='utf8'), f
+figures=(ROOT/'quantum-chain/figures.html').read_text(encoding='utf8')
+assert figures.count('<figure id="fig-')==8
+for i in range(7):
+    panel=figures.split('<figure id="fig-'+str(i)+'"')[1].split('</figure>')[0]
+    assert quantum['version'] in panel and 'Nor are K4, K5 or the trace rule' not in panel
+assert quantum['version_doi'] in figures and quantum['version_doi'] in (ROOT/'tools/quantum_companion.html').read_text(encoding='utf8')
+assert 'id="proof"' in (ROOT/'quantum-chain/index.html').read_text(encoding='utf8')
+print('Catalog dates, figure versions, formal release and companion links: PASS')

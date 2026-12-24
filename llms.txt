@@ -25,7 +25,7 @@
 - [Assumptions and current obligations](https://admissibilityphysics.com/quantum-chain/calls.html).
 - [Source repository](https://github.com/Ethan-Brooke/The-Quantum-Chain).
 - [V1.7 release](https://doi.org/10.5281/zenodo.25551543) and [its source guide](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/README.md), BASIS 71, 22 December 2026. Use this source for all five boards and the E4 results.
-- [Version V1.3 archive](https://doi.org/10.5281/zenodo.25113821), BASIS 54, 11 December 2026.
+- [Historical V1.3 archive](https://doi.org/10.5281/zenodo.25113821), BASIS 54, 11 December 2026.
 - [All versions](https://doi.org/10.5281/zenodo.25022021).
 - [Structured software metadata](https://admissibilityphysics.com/quantum-chain/metadata.json).
 
@@ -34,7 +34,7 @@ V1.7, BASIS 71 uses 13 inputs plus the calculus and discloses 18 statement readi
 ## Published corpus
 
 - [Reading guide](https://admissibilityphysics.com/start-here.html).
-- [Reading Room](https://admissibilityphysics.com/reading-room.html): 73 published works in the December 5, 2026 catalog.
+- [Reading Room](https://admissibilityphysics.com/reading-room.html): 73 publications verified against Zenodo on December 23, 2026. The Quantum Chain is cataloged separately as software.
 - [Topics](https://admissibilityphysics.com/topics.html).
 - [Paper 0: program overview](https://admissibilityphysics.com/papers/paper-0/).
 - [Paper 5: quantum structure](https://admissibilityphysics.com/papers/paper-5/): companion paper; its published abstract and scope remain authoritative for that edition.

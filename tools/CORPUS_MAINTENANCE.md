@@ -2,7 +2,7 @@
 
 The website is served from the root of this repository by GitHub Pages. The custom domain is recorded in `CNAME`. The public engine source remains in its separate APF-Engine repository.
 
-`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The 2026-12-05 snapshot contains 43 main works, 29 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
+`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The catalog verified against Zenodo on 2026-12-23 contains 43 main works, 29 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
 
 For a new edition, resolve the concept DOI to the current published Zenodo record, verify the title, date, version, creators and license, and download the published PDF into the corresponding `papers/paper-N/` directory. Verify its MD5 against the repository record. Do not substitute an unpublished local PDF. Update the abstract from that exact published PDF, preserving scope and corrections. Nine supplements in this snapshot have no separate abstract; their pages link directly to the complete published text.
 
@@ -10,7 +10,7 @@ Run `python tools/build_corpus.py` and `python tools/validate_corpus.py`. Inspec
 
 Commit only the intended site files, push to the existing Pages branch, wait for the Pages deployment, then check the live HTML, metadata, sitemap, and PDF checksums. Search Console sitemap submission is separate from deployment. A crawlable page or a successful submission does not establish that Google Scholar or another search engine has indexed it.
 
-The sitemap `lastmod` uses the manifest's reviewed update date. Change that date only when publishing substantive updates. The catalog is complete and navigable without JavaScript; the script only adds filtering.
+The manifest review date drives the catalog verification note. Advance it only after checking all current Zenodo records, edition metadata and PDF checksums. Update the route timestamp and manifest checksum together. Change sitemap dates for substantive page updates. A catalog check leaves the publication dates and article metadata intact. The catalog is complete and navigable without JavaScript; the script only adds filtering.
 
 Preserve the original website typography at the author's request (2026-12-05): the Segoe UI/system sans stack for prose and headings, and the ui-monospace/Cascadia Code/Segoe UI Mono/Consolas stack for the brand, labels, buttons and bibliographic details. The shared stylesheet retains the earlier heading weights, italic hero accent and text proportions. The generator fingerprints the stylesheet URL so a visual update is not hidden behind a cached CSS file.
 
@@ -42,6 +42,6 @@ The homepage uses tools/home_navigation.html, tools/home_intro.html, tools/quant
 
 The homepage and the six-chapter illustrated guide have different reading orders. Keep the section IDs stable. The homepage generator builds walkthrough.json from the visible headings, ring transcript and public links to Lean. When the animation changes, check the six transcript entries against both scripts. Run the corpus build, the Quantum Chain metadata check and the corpus validator. The public share images are 1200 × 630 PNGs. Use the strip for the homepage and the actual circuit wiring for the illustrated guide.
 
-The five boards, source links, E4 references, software metadata and citation now describe V1.7 at BASIS 71. Preserve Figures 0–6 as V1.3. Figure 7 and the proof summary reflect V1.7. Retain the homepage link to /quantum-chain/#proof and the interference demonstration at /quantum-chain/figures.html#fig-7. The six results on held rings are in the Calls audit. Use the board index for distinct counts, since audits overlap. The release date and the site edit date are separate.
+The five boards, source links, E4 references, software metadata and citation now describe V1.7 at BASIS 71. The drawings for Figures 0–6 originated with V1.3. All eight figures, the proof summary and the boards reflect V1.7. Keep historical attribution separate from current scope. Retain the homepage link to /quantum-chain/#proof and the interference demonstration at /quantum-chain/figures.html#fig-7. The six results on held rings are in the Calls audit. Use the board index for distinct counts, since audits overlap. The release date and the site edit date are separate.
 
 On an update, check the Lean headers and the later scope rulings together. Keep the individual record anchors on Calls and the result anchors linked from the homepage. Update the maps, theorem cards, audit counts, both AI guides, BibTeX, the Paper 5 companion and metadata.json together. Run both generators and both checks. Maintain the published URLs.

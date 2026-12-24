@@ -68,7 +68,7 @@ The count changes as the work proceeds. The Calls board has the current count an
 
 ## V1.7 held-ring sources and rulings
 
-The six source files are audited under Calls. Figures 0–6 accompany V1.3. Figure 7 accompanies V1.7. For current scope use these links.
+The six source files are audited under Calls. Figures 0–6 retain the original diagrams with updated status notes. All eight figures now describe V1.7. The earlier V1.3 edition is historical. For current scope use these links.
 
 - [K1 on held rings](https://admissibilityphysics.com/quantum-chain/k1k2.html#k1) · [row 4127](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFBuilder_on_every_occupant_of_B06_in_held_rings_K1s_classes_are_the_original_objects_and_each_score_is_the_bill_of_a_protocol_that_draws_what_two_objects_have_alike.lean#L235) · [record 253](https://admissibilityphysics.com/quantum-chain/calls.html#record-253)
 - [K2 on held rings](https://admissibilityphysics.com/quantum-chain/k1k2.html#k2) · [row 4157](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K2_on_the_rebuilt_occupant_with_each_question_carrying_its_own_fixed_reference_so_what_is_returned_is_of_the_merged_classes.lean#L227) · [record 255](https://admissibilityphysics.com/quantum-chain/calls.html#record-255)
