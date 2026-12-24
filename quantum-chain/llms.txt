@@ -1,81 +1,62 @@
 # The Quantum Chain
 
-> The Lean 4 formalization of the quantum chain of the Admissibility Physics Framework (APF), by Ethan Brooke. It runs from G. Spencer-Brown's mark (Laws of Form) through the stages K1 to K5 of APF Paper 5 toward the "far end": effects, states and the trace rule p = tr(ρE). Every theorem builds, with no sorry, on at most Lean's three standard axioms (propext, Classical.choice, Quot.sound). The chain is proved in a supplied world, on the author's rulings, readings and inputs, which are taken as given and not derived.
+> The Lean 4 formalization of the quantum chain of the Admissibility Physics Framework (APF), by Ethan Brooke. It runs from G. Spencer-Brown's mark (Laws of Form) through the stages K1 to K5 of APF Paper 5 toward the "far end": effects, states and the trace rule p = tr(ρE). Every theorem builds, with no sorry, on at most Lean's three standard axioms (propext, Classical.choice, Quot.sound). The chain is proved in a supplied world, on the author's rulings, readings and inputs. Its ends stand on two premises and the calculus; neither premise is derived.
 
 Read this before summarizing or citing the repository.
+
+## Read the APF website
+
+V1.8 (BASIS 79, 24 December 2026) proves K1–K5 and the closing theorem together on one constructed example of settled eight-mark circuits with a shared reference. [Two premises](https://admissibilityphysics.com/quantum-chain/calls.html#basis79) concern joint service and record cost (B06), and reversible changes respecting the common quarter turn (record 193). Spencer-Brown’s calculus and 29 statement notes are disclosed separately. The decrease from 13 premises mostly reflects a narrower setting and replacement of earlier results. [Six Lean statements](https://admissibilityphysics.com/quantum-chain/calls.html#current) share row 5615. Composition covers two members of one context. Independently prepared systems are outside the result. The trace gives a cost share. The Born rule remains open. The inputs are taken as given and not derived.
+
+- [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) and [the five proof maps](https://admissibilityphysics.com/quantum-chain/#boards).
+- [Walkthrough](https://admissibilityphysics.com/#two-memories), [why eight marks](https://admissibilityphysics.com/#why-eight), [illustrated guide](https://admissibilityphysics.com/quantum-chain/illustrated/) and [Figures 0–7](https://admissibilityphysics.com/quantum-chain/figures.html).
+- [Compare recorded and unrecorded alternatives](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) and [inspect the assumptions](https://admissibilityphysics.com/quantum-chain/figures.html#f7-assumptions).
+- [What changed in V1.8](https://admissibilityphysics.com/quantum-chain/calls.html#changes), [metadata](https://admissibilityphysics.com/quantum-chain/metadata.json), [BibTeX](https://admissibilityphysics.com/quantum-chain/citation.bib) and [Paper 5](https://admissibilityphysics.com/papers/paper-5/).
+- The board index has 1,842 modules and 13,248 theorem entries. The individual boards overlap. Lean checks the formal statements. Interpretation and release checks are internal to the project. [How this was made](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/README.md#how-this-was-made).
+- [The score](https://admissibilityphysics.com/quantum-chain/k1k2.html#k1) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L51).
+- [Equivalent measurements](https://admissibilityphysics.com/quantum-chain/k1k2.html#k2) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L54).
+- [The circle of turns](https://admissibilityphysics.com/quantum-chain/k3.html#k3) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L57).
+- [A shared complex unit](https://admissibilityphysics.com/quantum-chain/k4.html#k4) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L61).
+- [Complete positivity](https://admissibilityphysics.com/quantum-chain/far-end.html#k5) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L66).
+- [What the trace measures](https://admissibilityphysics.com/quantum-chain/far-end.html#closing) · [Lean statement](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L70).
 
 ## What it claims, and what it does not
 
 - Claimed: each theorem is proved in Lean exactly as its statement says, on the hypotheses named there. The boards' axiom audits show no theorem outside the standard three axioms.
 - Claimed: theorems for Paper 5's K1 and K2, and for K3 on one site's algebra, are proved in a supplied world, on the author's rulings. The boards give each statement and its hypotheses.
 - Claimed: in one model, the tube-form world (a cubic lattice with Z4 gauge links and a quarter flux quantum through one plaquette in each 2x2 cell), every stage is met, and an assembly theorem reaches the far end with no open condition. That this model is the world of record stands on the author's records 134 to 138.
-- Claimed, in scope: on one fragment of held rings of the rebuilt occupant, theorems for each of K1 to K5, each discharged there by the author's ruling in the scope the Auditor gave (records 253, 255, 256, 257 and 258); and the six items of Paper 5's closing theorem together on that fragment, on four readings (record 259), with a share of whole bills in item (iv) in place of an outcome probability.
-- Not claimed: that the inputs (FOUNDATION_INPUTS, revision 2026-12-21.3) or the author's rulings are derived.
+- Claimed, in scope: on one fragment of held rings, since BASIS 79 said of one example drawn in Spencer-Brown's modulators, theorems for each of K1 to K5, each discharged there by the author's ruling in the scope the Auditor gave (records 253, 255, 256, 257 and 258); and the six items of Paper 5's closing theorem together on that fragment, on four readings (record 259), with a share of whole bills in item (iv) in place of an outcome probability.
+- Not claimed: that either premise behind the ends, B06 (a sentence of FOUNDATION_INPUTS, revision 2026-12-21.3) or record 193 (the author's ruling), is derived, or that the ends follow from the two alone.
 - Not claimed: that the quantum transfer is forced, that the carrier gap is closed or narrowed, or that the Born rule is derived.
 - Not claimed: that K1 to K5 are discharged anywhere outside those five scopes. K4, K5 and the route to the far end for an arbitrary fragment of the world are not yet typed in Lean.
 - Not claimed: that an answer comes with a chance, or that a share of whole bills is one. The rows on this (4356 to 4420) are research on stated conditions.
+- Not claimed: that every physical context, or every link, has the form of the example. Two systems prepared apart and then brought together are outside the claim (record 266).
 - Do not describe this repository as deriving quantum mechanics, the Hilbert space or the Born rule from first principles.
 
-## What the ends stand on (BASIS version 71, 22 December 2026)
+## What the ends stand on (BASIS version 79, 24 December 2026)
 
-The chain's ends of record rest on 13 inputs and the calculus, read as one list. Four of the 13 are sentences of FOUNDATION_INPUTS; the other 9 are the author's calls, readings and records, which the inputs file also states as the premises P1 to P11 since revision 2026-12-21.1. Eighteen statement readings, which say how a clause of Paper 5's targets is read, are disclosed and not counted (record 222). One item is open: at the older K4 and K5 ends (rows 2272 and 2277), the relay's specific law and the tick law are supplied model choices. Three ends (one tally, K3, the grid) are also proved on the original occupant, with B01's premise proved; the record premise there is exactly D-OM, still open.
+The chain's twenty ends of record rest on 2 inputs and the calculus, read as one list. One is a sentence of FOUNDATION_INPUTS, B06; the other is the author's record 193. Twenty-nine statement readings, which say how a clause of Paper 5's targets is read or what the example is, are disclosed and not counted (record 222). No item is open.
 
-- The ends of record (twenty-one theorems in seventeen files):
-  - one drawing, a family's number as its members' sum, K3's end at a place, and the field, for families with no member repeated (row 814);
-  - the grid, on the places that runs that can be made reach, with record 108 read in the edge form (row 1572, record 219);
-  - the circle, with each link acting as its number: crossing a link multiplies by its number, so no walking back is needed (row 933);
-  - the exchange of two rings is their heading turn then the first knocked twice, and the ring knocks and heading turns generate every complex map (row 752);
-  - K2's ends on tallies with clause 5, and read on S's raw form, where a round is the knock and K2's clauses 7, 9 and 11 hold (rows 2283 and 923);
-  - K1's end on tallies: the score read from the tallies' numbers meets K1's three hypotheses (row 920);
-  - the K4 end at a pair of places and the K5 end, on two whole Gaussian numbers per heading (rows 2272 and 2277);
-  - the far end on n rings: the occupant's fragment has the far end's sound form, its states rank-one, its effects and measurements saturated (row 2287); and item (vi), its runs as the fragment's processes, each by one Kraus operator (row 2291);
-  - on one fragment of held rings of the rebuilt occupant: K1 (row 4127, record 253), K2 (row 4157, record 255), K3 (row 4208, record 256), K4 for two members of one context (row 4273, record 257), K5 for each member beside the other member of its context (row 4321, record 258);
-  - on the same fragment, the closing theorem's six items together, item (iv) about shares of whole bills and not chances (row 4344, record 259).
-- Sentences of FOUNDATION_INPUTS (4): B01; B06; oriented multiplicity, said of records; a kept record is a mark that stays drawn.
-- Calls, readings and records (9):
-  - a reading of an input: call 7 (records tell profiles apart);
-  - the occupant: call 8 (record 141), with call 28, call 1 (by theorem, row 881) and a link acting as its number (record 191) counted under it; record 107; record 165 (the carrier is the raw form of the occupant);
-  - sum: call 30 as J3 (some link carries ways both of whose sides survive, in unequal amounts);
-  - holds: record 193, a hold of a context rearranges the listed outputs of its held rings, each turned over or not, respecting the common knock; adopted, not derived;
-  - two ways at a place: P8, the grid of contexts has three directions, in call 27's place (record 240); 19 Nov 13:31 (one two-part number at a place); P10 (the ruling of 20 November, reworded by record 240: two occupants at one place hold pairs and sums of pairs, and a turn of either is a turn of what they hold, the same way round), charged once, with the author's direction to derive it.
-- Statement readings (18, not counted): five at the older ends (call 37 and record 218, K5; record 207, K4; Sib 550's fragment typing and Sib 551's runs as processes, the far end), and thirteen at the six ends on held rings. None claims to exhaust the physical states, instruments or processes.
-- Since BASIS 64 (V1.5 and V1.6): the six ends on held rings joined (records 253 to 259), with nothing in and nothing out.
-- From BASIS 58 to 64: record 108 left the open list (record 219); the K4 and K5 ends joined (record 221); statement readings are reported apart (record 222); K2's end on tallies carries clause 5 (record 223); the far end on n rings and its item (vi) joined, and record 165 came back (records 224 and 225).
+- The two:
+  - B06 (the world is instantiated; records and what they cost), whose text is at https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/master-ledger/Inputs/FOUNDATION_INPUTS.json ;
+  - record 193: a hold of a context rearranges the listed outputs of its held rings, each turned over or not, respecting the common knock. It is adopted, not derived.
 - The calculus: Laws of Form, shown and not counted.
+- The ends of record (twenty theorems in nine files):
+  - on one example, an occupant drawn in Spencer-Brown's eight-mark modulators, started settled, side by side beside a reference: K1, K2, K3, K4 for two members of one context, K5 for each member beside the other member of its context, and the closing theorem's six items together, item (iv) about shares of whole bills and not chances (row 5615, record 278);
+  - on contexts drawn in modulators: one drawing, one number, a family's number as its members' sum, and the circle (row 5616);
+  - K2's ends with clause 5, on whole Gaussian numbers, twice any of which is the number of a family drawn in modulators (row 5617);
+  - the grid said in forms, the field on held rings, and the older K5 end on two held rings (row 5608);
+  - the exchange of two rings is their heading turn then the first knocked twice, and the ring knocks and heading turns generate every complex map (row 752);
+  - K2's ends on tallies read on S's raw form (row 923), and K1's end on tallies (row 920);
+  - the far end on n rings, its states rank-one (row 2287), and item (vi), its runs as the fragment's processes, each by one Kraus operator (row 2291).
+- How it came from 13 (V1.7, BASIS 71) to 2: mostly by narrowing the setting and replacing earlier results; in some cases a proof supplied what had been assumed. Leaving the count is not a withdrawal and mostly not a derivation. B01, oriented multiplicity, a kept record as a mark that stays drawn, calls 7, 8 and 30, records 107 and 165, P8, P10 and the ruling of 19 November 13:31 stay of record, and no end uses them. The Calls board gives each step and what it gave up.
+- The example is a choice. That every physical context or link has its form is not claimed; call 8 (a context is held rings) governs any such claim.
 
 ## Gauge content, plainly
 
-Abelian only. Links carry Gaussian integers and act as their numbers (row 933, record 191); with J3 their turns come near every point of the circle, U(1); the knock is its quarter turn. A change of frame is local (each place knocked its own count, links turned by the difference; rows 423, 424); a loop's number is unchanged (row 541); flux closes on unit cubes for quarter-turn links (row 490), checked on the supplied tube form. The knocks and heading turns of n rings generate every complex map on them (row 752): a non-commuting algebra on the rings of one context, carried by no link. Not in the tree: a non-abelian gauge group on links, any gauge dynamics, any derivation of a gauge symmetry from the inputs. The ends of record reach rows 933 (through 539, 550) and 752; rows 421 to 424, 490 and 541 are in the tree under no end.
+Abelian only. Links carry Gaussian integers and act as their numbers (row 933, record 191; on links drawn in modulators, row 5616); their turns come near every point of the circle, U(1); the knock is its quarter turn. A change of frame is local (each place knocked its own count, links turned by the difference; rows 423, 424); a loop's number is unchanged (row 541); flux closes on unit cubes for quarter-turn links (row 490), checked on the supplied tube form. The knocks and heading turns of n rings generate every complex map on them (row 752): a non-commuting algebra on the rings of one context, carried by no link. Not in the tree: a non-abelian gauge group on links, any gauge dynamics, any derivation of a gauge symmetry from the inputs. The ends of record reach the circle on links drawn in modulators (row 5616) and the complex maps on rings (row 752); rows 421 to 424, 490 and 541 are in the tree under no end.
 
 The count changes as the work proceeds. The Calls board has the current count and its history.
-
-## Website status boards
-
-- [The Quantum Chain](https://admissibilityphysics.com/quantum-chain/)
-- [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) states the model, operating rules and scope in physics terms. The trace gives a normalized share of calibrated recording costs. A frequency interpretation is open.
-- [Figure 7 · From records to quantum structure](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares interference with and without a distinguishing record at four phases. The example uses unnormalized weights. [Wider assumptions](https://admissibilityphysics.com/quantum-chain/figures.html#f7-assumptions).
-- [K1 and K2: the score and the readout algebra](https://admissibilityphysics.com/quantum-chain/k1k2.html)
-- [K3: from the re-entering mark to the complex unit](https://admissibilityphysics.com/quantum-chain/k3.html)
-- [K4: two systems together](https://admissibilityphysics.com/quantum-chain/k4.html)
-- [The far end: effects, states and the trace rule](https://admissibilityphysics.com/quantum-chain/far-end.html)
-- [The calls: what the chain stands on](https://admissibilityphysics.com/quantum-chain/calls.html)
-- [Full APF walkthrough](https://admissibilityphysics.com/#walkthrough) and [machine-readable index](https://admissibilityphysics.com/walkthrough.json). These teaching examples have a separate scope from the formal results.
-- [One bit of memory](https://admissibilityphysics.com/quantum-chain/illustrated/#memory) leads to [two circuits at one grid site](https://admissibilityphysics.com/quantum-chain/illustrated/#two-memories). Compare [Figure 2](https://admissibilityphysics.com/quantum-chain/figures.html#fig-2) with [the eight waveforms](https://admissibilityphysics.com/quantum-chain/illustrated/#ring).
-- [Why eight marks?](https://admissibilityphysics.com/#why-eight) In the simultaneous mark-update model a shared input flips and stays fixed until the circuit settles. Two outputs distinguish four successive states, changing one output per turn. A fixed relabeling preserves all wires and advances every state on that cycle by two turns. [Eight is the minimum](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128) with that symmetry. [Seven can give the readout](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_exactly_four_held_states_does_not_force_eight_six_marks_meet_A_B_Q_C_with_exactly_four_so_do_seven_crosses_over_two_things_sevenNet_has_five_E4_has_four.lean#L67-L79) without it.
-- [Unique E4 wiring](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50) requires the same conditions plus [at most two inputs per mark and settling after a flip from every settled start](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25). Uniqueness is up to relabeling. Efficiency here counts internal marks. The proofs concern the circuit, independently of its layout on the page or placement on a grid. [V1.7 release](https://doi.org/10.5281/zenodo.25551543).
-- [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/illustrated/) explores Boolean inversion, orientation on a Möbius strip, feedback, coupled gates, a ring of eight gates and rotation in the complex plane. These are teaching models. Consult the status boards for the hypotheses of each formal result.
-- [Figures: from the mark to the complex unit](https://admissibilityphysics.com/quantum-chain/figures.html): eight figures on how the chain unfolds from Spencer-Brown's mark, each step with its status.
-
-## V1.7 held-ring sources and rulings
-
-The six source files are audited under Calls. Figures 0–6 retain the original diagrams with updated status notes. All eight figures now describe V1.7. The earlier V1.3 edition is historical. For current scope use these links.
-
-- [K1 on held rings](https://admissibilityphysics.com/quantum-chain/k1k2.html#k1) · [row 4127](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFBuilder_on_every_occupant_of_B06_in_held_rings_K1s_classes_are_the_original_objects_and_each_score_is_the_bill_of_a_protocol_that_draws_what_two_objects_have_alike.lean#L235) · [record 253](https://admissibilityphysics.com/quantum-chain/calls.html#record-253)
-- [K2 on held rings](https://admissibilityphysics.com/quantum-chain/k1k2.html#k2) · [row 4157](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K2_on_the_rebuilt_occupant_with_each_question_carrying_its_own_fixed_reference_so_what_is_returned_is_of_the_merged_classes.lean#L227) · [record 255](https://admissibilityphysics.com/quantum-chain/calls.html#record-255)
-- [K3 on held rings](https://admissibilityphysics.com/quantum-chain/k3.html#k3) · [row 4208](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K3_with_the_circle_exact_on_the_rebuilt_occupant_the_settled_families_of_loops_of_one_ring_are_SO2_and_the_other_clauses_together.lean#L50) · [record 256](https://admissibilityphysics.com/quantum-chain/calls.html#record-256)
-- [K4 on held rings](https://admissibilityphysics.com/quantum-chain/k4.html#k4) · [row 4273](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K4_on_the_rebuilt_occupant_its_four_clauses_together_for_two_members_of_one_context_of_held_rings_read_against_ring_0.lean#L77) · [record 257](https://admissibilityphysics.com/quantum-chain/calls.html#record-257)
-- [K5 on held rings](https://admissibilityphysics.com/quantum-chain/far-end.html#k5) · [row 4321](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_K5_on_the_rebuilt_occupant_its_four_clauses_together_for_every_event_of_the_fragment_on_a_member_beside_a_reference_of_the_occupants_own_rings.lean#L220) · [record 258](https://admissibilityphysics.com/quantum-chain/calls.html#record-258)
-- [Closing theorem on held rings](https://admissibilityphysics.com/quantum-chain/far-end.html#closing) · [row 4344](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_the_closing_theorem_on_the_rebuilt_occupant_Paper_5s_six_items_together_on_members_of_every_number_of_rings_with_the_share_of_whole_bills_as_the_trace_rule.lean#L79) · [record 259](https://admissibilityphysics.com/quantum-chain/calls.html#record-259)
 
 ## Public website routes
 
@@ -85,19 +66,19 @@ The six source files are audited under Calls. Figures 0–6 retain the original 
 
 ## Pages
 
-- [README](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/README.md): status, the chain's diagram, layout and building.
-- [K1 and K2](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Boards/K1K2/README.md): the score (a bilinear form on pairs of outcomes) and the readout algebra.
-- [The K3 chain](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Boards/K3Chain/README.md): from the re-entering mark to the complex unit, a central J with J² = −1.
-- [K4](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Boards/K4/README.md): two systems together, the tensor product; the tube-form world and the world of record.
-- [The map to the far end](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Boards/Map/README.md): K5, the Choi corner, the far end, and the assembly theorem.
-- [The calls](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Boards/Calls/README.md): what the ends stand on, and how the count has moved.
-- [Notation](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/NOTATION.md): one symbol, one meaning, with the Lean name for each.
+- [README](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/README.md): status, the chain's diagram, layout and building.
+- [K1 and K2](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/K1K2/README.md): the score (a bilinear form on pairs of outcomes) and the readout algebra.
+- [The K3 chain](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/K3Chain/README.md): from the re-entering mark to the complex unit, a central J with J² = −1.
+- [K4](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/K4/README.md): two systems together, the tensor product; the tube-form world and the world of record.
+- [The map to the far end](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/Map/README.md): K5, the Choi corner, the far end, and the assembly theorem.
+- [The calls](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Boards/Calls/README.md): what the ends stand on, and how the count has moved.
+- [Notation](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/NOTATION.md): one symbol, one meaning, with the Lean name for each.
 
 ## Machine-readable
 
-- [index.json](https://raw.githubusercontent.com/Ethan-Brooke/The-Quantum-Chain/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/index.json): every module under the five boards, with its path, sha256, boards, header title and status, and each theorem with the axioms it depends on.
-- [AGENTS.md](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/AGENTS.md): how to build, audit and work in the tree.
-- [CITATION.cff](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/CITATION.cff): citation metadata.
+- [index.json](https://raw.githubusercontent.com/Ethan-Brooke/The-Quantum-Chain/238098bf15e098c700c93badc4e16cd46958b72b/index.json): every module under the five boards, with its path, sha256, boards, header title and status, and each theorem with the axioms it depends on.
+- [AGENTS.md](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/AGENTS.md): how to build, audit and work in the tree.
+- [CITATION.cff](https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/CITATION.cff): citation metadata.
 
 ## Citing
 
@@ -106,6 +87,7 @@ The six source files are audited under Calls. Figures 0–6 retain the original 
 - V1.5 (BASIS 64): https://doi.org/10.5281/zenodo.25330324
 - V1.6 (BASIS 64): https://doi.org/10.5281/zenodo.25464915
 - V1.7 (BASIS 71): https://doi.org/10.5281/zenodo.25551543
+- V1.8 (BASIS 79): https://doi.org/10.5281/zenodo.25605293
 - V1.3 (BASIS 54): https://doi.org/10.5281/zenodo.25113821
 - V1.2 (BASIS 44): https://doi.org/10.5281/zenodo.25077561
 - V1.1 (BASIS 38): https://doi.org/10.5281/zenodo.25027938

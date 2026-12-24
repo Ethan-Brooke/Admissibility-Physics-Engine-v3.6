@@ -35,7 +35,7 @@
      select(card);
      card.scrollIntoView({block:'nearest'});
    } else if (!cards.some(node=>node.hidden)) {
-     select(cards.find(c=>['E71','E8'].includes(c.dataset.point)) || cards[0]);
+     select(cards.find(c=>['E79','E8'].includes(c.dataset.point)) || cards[0]);
    }
  }
  document.querySelector('.chart').addEventListener('click', e=>{

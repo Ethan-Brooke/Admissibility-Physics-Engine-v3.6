@@ -19,15 +19,15 @@ PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternat
 QC = json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
 QC_COMPANION = (ROOT/'tools/quantum_companion.html').read_text(encoding='utf-8').strip()
 QC_HOME = (ROOT/'tools/quantum_home_card.html').read_text(encoding='utf-8').strip() + '\n'
-PAGE_UPDATES.update({BASE+'/': QC['updated'], BASE+'/reading-room.html': QC['updated'], BASE+'/papers/paper-5/': QC['updated']})
-PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 # Editorial pages can change independently of the formal release and paper manifest.
 for path in ('/', '/quantum-chain/', '/quantum-chain/figures.html', '/quantum-chain/illustrated/'):
     PAGE_UPDATES[BASE+path] = '2026-12-21'
 PAGE_UPDATES[BASE+'/'] = PAGE_UPDATES[BASE+'/quantum-chain/illustrated/'] = '2026-12-23'
 for path in ('/start-here.html','/reading-room.html','/topics.html','/papers/paper-0/','/papers/paper-5/', '/quantum-chain/', '/quantum-chain/figures.html'):
     PAGE_UPDATES[BASE+path] = '2026-12-23'
-PAGE_UPDATES[BASE+'/papers/paper-5-supplement/'] = '2026-12-23'
+# Apply the installed software release date after historical page updates.
+PAGE_UPDATES.update({BASE+path: QC['updated'] for path in ('/', '/reading-room.html', '/papers/paper-5/', '/papers/paper-5-supplement/')})
+PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
 WALK_DESCRIPTION = 'Explore the Admissibility Physics Framework with Ethan Brooke. Follow eight illustrated steps from distinctions and memory to quantum structure, papers and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'

@@ -1,7 +1,7 @@
 {
   "title": "From distinction to physics",
   "url": "https://admissibilityphysics.com/#walkthrough",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "description": "Explore the Admissibility Physics Framework with Ethan Brooke. Follow eight illustrated steps from distinctions and memory to quantum structure, papers and Lean proofs.",
   "language": "en",
   "author": "Ethan Brooke",
@@ -141,27 +141,27 @@
       "sources": [
         {
           "name": "Seven marks can do that",
-          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_exactly_four_held_states_does_not_force_eight_six_marks_meet_A_B_Q_C_with_exactly_four_so_do_seven_crosses_over_two_things_sevenNet_has_five_E4_has_four.lean#L67-L79"
+          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_exactly_four_held_states_does_not_force_eight_six_marks_meet_A_B_Q_C_with_exactly_four_so_do_seven_crosses_over_two_things_sevenNet_has_five_E4_has_four.lean#L67-L79"
         },
         {
           "name": "Network and symmetry",
-          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Definitions/Def_APFSib_NetworksOfMarksWhatTheChainAsksOfARingAndTheCountsTwoKnocksOn.lean#L53-L88"
+          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Definitions/Def_APFSib_NetworksOfMarksWhatTheChainAsksOfARingAndTheCountsTwoKnocksOn.lean#L53-L88"
         },
         {
           "name": "Minimum of eight",
-          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128"
+          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128"
         },
         {
           "name": "Settling condition",
-          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25"
+          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25"
         },
         {
           "name": "Unique wiring",
-          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/f2dadfdcd554cd8b3f68fdf110b7d700ce7cecea/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50"
+          "url": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50"
         },
         {
-          "name": "The Quantum Chain V1.7",
-          "url": "https://doi.org/10.5281/zenodo.25551543"
+          "name": "The Quantum Chain V1.8",
+          "url": "https://doi.org/10.5281/zenodo.25605293"
         }
       ]
     },

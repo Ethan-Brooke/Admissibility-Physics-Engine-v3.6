@@ -69,7 +69,19 @@ def update_pages(check=False):
     # Check the proof and ruling deep links independently of their use on other pages.
     from urllib.parse import urlsplit
     root='https://admissibilityphysics.com/quantum-chain/'
-    assert len(data['results'])==len({v['row'] for v in data['results']})==6
+    # V1.8 has six distinct declarations in one file under a shared row.
+    assert len(data['results']) == len({v['stage'] for v in data['results']}) == 6
+    assert len({v['lean'] for v in data['results']}) == 6
+    if data['version'] == 'V1.8':
+        assert data['basis'] == '79'
+        assert {(v['row'],v['record']) for v in data['results']} == {(5615,278)}
+        assert all(re.search(r'#L[1-9][0-9]*$',v['lean']) for v in data['results'])
+        assert len({v['lean'].split('#')[0] for v in data['results']}) == 1
+        assert data['version_doi'] == '10.5281/zenodo.25605293'
+        assert all(data['source_commit'] in (ROOT/f).read_text(encoding='utf-8') for f in ('llms.txt', 'quantum-chain/llms.txt','tools/home_walkthrough.html'))
+        for f in ('tools/quantum_home_card.html','tools/quantum_companion.html','quantum-chain/figures.html','quantum-chain/illustrated/index.html'):
+            text = (ROOT/f).read_text(encoding='utf-8')
+            assert data['version'] in text and '13 inputs' not in text, f
     for row in data['results']:
         for kind in ('board','scope'):
             target=row[kind]
