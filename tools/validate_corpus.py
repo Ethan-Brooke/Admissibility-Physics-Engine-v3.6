@@ -7,11 +7,14 @@ BASE='https://admissibilityphysics.com'
 data=json.loads((ROOT/'corpus.json').read_text(encoding='utf-8'))
 class Document(HTMLParser):
     def __init__(self,text):
-        super().__init__(); self.links=[]; self.meta={}; self.canonical=[]; self.ids=set(); self.h1=0; self.ld=[]; self.current_ld=None; self.feed(text)
+        super().__init__(); self.main_nav=[]; self.in_main_nav=False; self.links=[]; self.meta={}; self.canonical=[]; self.ids=set(); self.h1=0; self.ld=[]; self.current_ld=None; self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if 'id' in a: assert a['id'] not in self.ids; self.ids.add(a['id'])
-        if tag=='a' and 'href' in a: self.links.append(a['href'])
+        if tag=='nav': self.in_main_nav=a.get('aria-label')=='Main navigation'
+        if tag=='a' and 'href' in a:
+            self.links.append(a['href'])
+            if self.in_main_nav: self.main_nav.append(a['href'])
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a['href'])
         if tag=='meta': self.meta[a.get('name',a.get('property'))]=a.get('content')
         if tag=='h1': self.h1+=1
@@ -19,6 +22,7 @@ class Document(HTMLParser):
     def handle_data(self,value):
         if self.current_ld is not None: self.current_ld+=value
     def handle_endtag(self,tag):
+        if tag=='nav': self.in_main_nav=False
         if tag=='script' and self.current_ld is not None: self.ld.append(json.loads(self.current_ld)); self.current_ld=None
 
 items=data['publications']; assert len(items)==73
@@ -34,6 +38,12 @@ assert {ROOT/'quantum-chain/figures.html',ROOT/'quantum-chain/illustrated/index.
 pages+=sorted(quantum_pages)
 docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
 for p,doc in docs.items():
+    if p != ROOT/'quantum-chain/illustrated/index.html':
+        home = p == ROOT/'index.html'
+        expected = ['#top' if home else '/', '/start-here.html', '/quantum-chain/',
+                    '/topics.html', '/reading-room.html', '#about' if home else '/#about',
+                    'https://github.com/Ethan-Brooke']
+        assert doc.main_nav == expected, (p,'main navigation',doc.main_nav)
     assert doc.h1==1,(p,'h1')
     assert len(doc.canonical)==1 and doc.ld,(p,'canonical/schema')
     if p not in quantum_pages: assert doc.meta.get('google-site-verification')=='6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw'

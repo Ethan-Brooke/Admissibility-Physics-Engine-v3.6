@@ -46,7 +46,7 @@ def meta(name, value, prop=False): return f'<meta {"property" if prop else "name
 def ld(value): return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 
 LOGO = '<img src="/assets/esb-symbol.svg" width="56" height="56" alt="" style="display:block">'
-NAV = f'<a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/">{LOGO}<span>Admissibility<span class="cyan"> Physics</span></span></a><div class="nav-links"><a href="/start-here.html">Start here</a><a href="/topics.html">Topics</a><a href="/reading-room.html">Reading Room</a><a href="/quantum-chain/">The Quantum Chain</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke/APF-Engine">Code ↗</a></div></nav></header>'
+NAV = f'<a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/">{LOGO}<span>Admissibility<span class="cyan"> Physics</span></span></a><div class="nav-links"><a href="/start-here.html">Start here</a><a href="/quantum-chain/">The Quantum Chain</a><a href="/topics.html">Topics</a><a href="/reading-room.html">Reading Room</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke">Code ↗</a></div></nav></header>'
 FOOT = '<footer><div class="wrap footer-grid"><div><a class="brand" href="/">Admissibility Physics</a><p>Research by Ethan Brooke · E. S. Brooke<br><a href="https://orcid.org/0009-0001-2261-4682">ORCID 0009-0001-2261-4682</a></p></div><div><a href="/start-here.html">Reading guide</a><a href="/topics.html">Browse by topic</a><a href="/reading-room.html">Complete Reading Room</a><a href="/corpus.bib">Bibliography (BibTeX)</a><a href="/corpus.json">Publication metadata (JSON)</a><a href="/sitemap.xml">Sitemap</a></div><div><a href="https://github.com/Ethan-Brooke/APF-Engine">Public code repository ↗</a><a href="https://zenodo.org/communities/admissibility_physics/records">Zenodo community ↗</a><a href="mailto:brooke.ethan@gmail.com">Contact the author</a></div></div><div class="wrap footer-note">Published editions are preserved as deposited on Zenodo. Each work carries its own premises, scope, and publication history. · Editions checked against Zenodo on '+CATALOG_CHECK+'.</div></footer>'
 
 def page(page_title, description, canonical, body, schema, extra='', script=''):
@@ -55,7 +55,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
     if canonical == BASE + '/start-here.html':
         nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
         nav = nav.replace('href="#top"', 'href="/"').replace('href="#about"', 'href="/#about"')
-        nav = nav.replace('href="#walkthrough">Walkthrough', 'href="/start-here.html" aria-current="page">Start here')
+        nav = nav.replace('href="/start-here.html"', 'href="/start-here.html" aria-current="page"')
     image = WALK_IMAGE if is_home else BASE+'/assets/corpus-share.png'
     alt = WALK_ALT if is_home else 'Admissibility Physics — research by Ethan Brooke'
     if is_home:
