@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start Here | Admissibility Physics</title><meta name="description" content="Try a two-detector experiment, follow a distinction from memory to interference, and see what APF proves in Lean about a system of rings.">
+<title>Start Here | Admissibility Physics</title><meta name="description" content="Try the APF experiments and follow the V1.9 Lean proof from one system of marks, rings and records to quantum measurements and the trace rule for cost shares.">
 <link rel="canonical" href="https://admissibilityphysics.com/start-here.html"><meta name="theme-color" content="#fbf8f0">
-<meta property="og:type" content="website"><meta property="og:title" content="Start Here | Admissibility Physics"><meta property="og:description" content="Try a two-detector experiment, follow a distinction from memory to interference, and see what APF proves in Lean about a system of rings."><meta property="og:url" content="https://admissibilityphysics.com/start-here.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Start Here | Admissibility Physics"><meta property="og:description" content="Try the APF experiments and follow the V1.9 Lean proof from one system of marks, rings and records to quantum measurements and the trace rule for cost shares."><meta property="og:url" content="https://admissibilityphysics.com/start-here.html">
 <meta property="og:image" content="https://admissibilityphysics.com/assets/corpus-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Admissibility Physics — research by Ethan Brooke"><meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw">
 <link rel="stylesheet" href="/assets/corpus.css?v=90cb13650b5c"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="APF">
-<link rel="stylesheet" href="/assets/start-here.css?v=57cf5a47da1a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://admissibilityphysics.com/start-here.html", "url": "https://admissibilityphysics.com/start-here.html", "name": "Start Here | Admissibility Physics", "description": "Try a two-detector experiment, follow a distinction from memory to interference, and see what APF proves in Lean about a system of rings.", "dateModified": "2026-12-24", "author": {"@type": "Person", "@id": "https://admissibilityphysics.com/#author", "name": "Ethan Brooke", "alternateName": "E. S. Brooke", "identifier": "https://orcid.org/0009-0001-2261-4682", "sameAs": ["https://orcid.org/0009-0001-2261-4682", "https://openalex.org/A5134431994", "https://www.semanticscholar.org/author/Ethan-Brooke/91664375", "https://scholar.google.com/citations?user=nghp6kAAAAAJ"]}, "isPartOf": {"@id": "https://admissibilityphysics.com/#website"}}</script>
+<link rel="stylesheet" href="/assets/start-here.css?v=57cf5a47da1a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://admissibilityphysics.com/start-here.html", "url": "https://admissibilityphysics.com/start-here.html", "name": "Start Here | Admissibility Physics", "description": "Try the APF experiments and follow the V1.9 Lean proof from one system of marks, rings and records to quantum measurements and the trace rule for cost shares.", "dateModified": "2026-12-24", "author": {"@type": "Person", "@id": "https://admissibilityphysics.com/#author", "name": "Ethan Brooke", "alternateName": "E. S. Brooke", "identifier": "https://orcid.org/0009-0001-2261-4682", "sameAs": ["https://orcid.org/0009-0001-2261-4682", "https://openalex.org/A5134431994", "https://www.semanticscholar.org/author/Ethan-Brooke/91664375", "https://scholar.google.com/citations?user=nghp6kAAAAAJ"]}, "isPartOf": {"@id": "https://admissibilityphysics.com/#website"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
 </head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/apf-silver-mark.svg" width="56" height="56" alt="" style="display:block"><img class="wordmark" width="202" height="22" alt="Admissibility Physics" src="/assets/apf-name.webp"></a><button type="button" id="apf-menu" class="apf-menu" aria-controls="apf-links" aria-expanded="false" hidden><span>Menu</span><span aria-hidden="true"></span></button><div class="nav-links" id="apf-links"><a href="/start-here.html" aria-current="page">Start here</a><a href="/quantum-chain/">The Quantum Chain</a><a href="/topics.html">Topics</a><a href="/reading-room.html">Reading Room</a><a href="/#about">About</a><a href="https://github.com/Ethan-Brooke">Code ↗</a></div></nav></header><main id="main"><header class="hero guide-intro">
   <div class="wrap">
@@ -114,14 +114,15 @@
 <section class="band" id="proof" aria-labelledby="proof-title">
   <div class="wrap section guide-proof">
     <div>
-      <p class="eyebrow">The Quantum Chain</p>
+      <p class="eyebrow">The Quantum Chain · V1.9</p>
       <h2 id="proof-title">What can we prove about these rings?</h2>
       <p>Change the input of a settled ring and let it settle again. Its two outputs make a <a href="/#lab-turn">quarter turn</a>. In the mathematics of the measurements, that turn acts like multiplication by the imaginary unit <i>i</i>.</p>
       <a href="/quantum-chain/k3.html#quarter-turn-sources">From Spencer-Brown to Kauffman and Collings →</a>
       <p style="margin:12px 0 0"><a href="/quantum-chain/k3.html#from-calculus">What APF adds to the calculus →</a></p>
     </div>
     <div>
-      <p>We compare several rings with a single reference ring. For <a href="/quantum-chain/calls.html#basis81">one drawn example, from the calculus alone</a> and with specified tests, we recover key parts of finite-dimensional quantum mechanics, including complex inner products, density matrices and the trace rule. We’ve verified the proof for this system in Lean.</p>
+      <p>We build the rings, their switches and their memory from the same marks. <a href="/#record-test">Save an output and try to turn its ring.</a> We choose which moves a record blocks. Lean verifies that the answer then survives every allowed move.</p>
+      <p>Compare several rings against one reference using specified tests. In <a href="/quantum-chain/calls.html#basis81">this construction in Spencer-Brown’s calculus</a>, the recording costs give us complex inner products. The proof goes on to density matrices, quantum channels and the trace rule.</p>
       <p>The trace rule gives each outcome’s share of the total recording cost. <strong>Does that share predict how often the outcome occurs?</strong> That remains open.</p>
       <a class="button" href="/quantum-chain/#proof">What we’ve proved →</a>
     </div>

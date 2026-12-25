@@ -102,7 +102,12 @@ home_ld = front.ld[0]['@graph'][-1]
 assert len(tour['steps']) == 8 and len(tour['ring']['stages']) == 6
 assert tour['steps'] == home_ld['mainEntity']['itemListElement']
 assert [v['url'] for v in tour['demonstrations']] == [v['url'] for v in home_ld['hasPart']]
-assert len(tour['demonstrations']) == 15
+assert len(tour['demonstrations']) == 16
+assert 'record-test' in front.ids
+assert sum(v['url']==BASE+'/#record-test' for v in tour['demonstrations']) == 1
+assert tour['quantumChain']['version']==quantum['version']
+assert tour['quantumChain']['doi']==quantum['version_doi']
+assert tour['quantumChain']['summary']==quantum['software']['description']
 assert len(tour['ring']['E4']['sources']) == 6
 for page in [front,resource]:
     assert {'memory','two-memories','why-eight','ring-transcript'} <= page.ids

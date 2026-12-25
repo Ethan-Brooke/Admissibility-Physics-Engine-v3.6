@@ -3337,3 +3337,55 @@ twoMemories()
 })()
 
 })();
+
+// One data ring against a fixed reference, sampled only after settling.
+// This display is a teaching aid. A fresh run is not an erasure within a run.
+;(() => {
+  const host = document.getElementById('record-test')
+  if (!host) return
+  const panel = host.querySelector('.rec-panel')
+  const steps = [...panel.querySelectorAll('.rec-track span')]
+  const rows = [...panel.querySelectorAll('.rec-rows > div')]
+  const status = panel.querySelector('.rec-status')
+  let pair = '10'
+  const records = new Set()
+  function show(note) {
+    for (const cell of steps) {
+      if (cell.textContent === pair) cell.setAttribute('aria-current','step')
+      else cell.removeAttribute('aria-current')
+    }
+    rows.forEach((row,i) => {
+      row.querySelector('strong').textContent = pair[i]
+      row.querySelector('.rec-cell').textContent = records.has(i) ? 'Saved' : 'Empty'
+      row.classList.toggle('kept',records.has(i))
+    })
+    panel.querySelector('.rec-count strong').textContent = records.size + 'ε'
+    panel.querySelector('.rec-count b').textContent = records.size ? 'blocked' : 'available'
+    panel.querySelector('[data-spin]').textContent = records.size ? 'Try to turn' : 'Turn ¼'
+    status.textContent = note
+  }
+  panel.querySelector('[data-spin]').addEventListener('click',() => {
+    if (records.size) {
+      show('Turn blocked. The reading stays at ' + pair + '. No new mark, so the total stays at ' + records.size + 'ε.')
+      return
+    }
+    const before = pair
+    pair = (before[1] === '1' ? '0' : '1') + before[0]
+    show(before + ' → ' + pair + '. The turn leaves no record. ' + (pair === '00' ? 'Both outputs are 0. Turn again to find a 1.' : 'Try recording an output that reads 1.'))
+  })
+  for (const button of panel.querySelectorAll('[data-save]')) {
+    button.addEventListener('click',() => {
+      const i = Number(button.dataset.save), name = i === 0 ? 'A' : 'B'
+      if (pair[i] === '0') return show(name + ' reads 0. No mark is made. The total stays at ' + records.size + 'ε.')
+      if (records.has(i)) return show(name + ' is already saved. Reading it again leaves the total at ' + records.size + 'ε.')
+      records.add(i)
+      show(name + ' is saved. ' + (records.size === 1 ? 'The total is 1ε. Try turning the ring, or record the same output again.' : 'Both places are full. The total is 2ε. Start a new run to turn again.'))
+    })
+  }
+  panel.querySelector('[data-new]').addEventListener('click',() => {
+    records.clear()
+    pair = '10'
+    show('New run at 10. Both places start empty. The total is 0ε and the ring can turn.')
+  })
+  panel.hidden = false
+})()

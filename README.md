@@ -4,6 +4,8 @@ The public website for the Admissibility Physics research programme by Ethan Bro
 
 ## Quantum Chain · V1.9
 
+[Try recording an output](https://admissibilityphysics.com/#record-test) in the walkthrough. We specify the lines a record blocks and the unit price. Lean proves that saved answers persist under every allowed continuation and that the cost of a run counts the distinct marks remaining at its end. The [two comparison runs](https://admissibilityphysics.com/quantum-chain/k3.html#try-overlap) use a fixed reference and separate fresh preparations.
+
 [What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) summarizes the finite-dimensional quantum structure recovered on one constructed example of settled eight-mark circuits with a common reference. For this one drawn example, the twenty results stand on [the calculus of the Laws of Form alone](https://admissibilityphysics.com/quantum-chain/calls.html#basis81), with 31 readings disclosed. This says what the drawing proves, and nothing of the world. [Figure 7](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares alternatives with and without a distinguishing record. The trace gives a share of calibrated recording costs. An interpretation as an outcome frequency remains open. [Software release, December 24, 2026](https://doi.org/10.5281/zenodo.25621419).
 
 ## Illustrated walkthrough

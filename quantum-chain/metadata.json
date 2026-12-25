@@ -9,7 +9,7 @@
     "@type": "SoftwareSourceCode",
     "@id": "https://admissibilityphysics.com/quantum-chain/#software",
     "name": "The Quantum Chain",
-    "description": "Lean 4 proves five stages and the closing theorem on one drawn example built from settled modulators, from Spencer-Brown’s calculus alone, with 31 readings disclosed. This says what the drawing proves, and nothing of the world. The inputs are taken as given and not derived. The trace gives cost shares. The Born rule remains open.",
+    "description": "The Quantum Chain V1.9 proves five stages and the closing theorem for one drawn example in Spencer-Brown’s calculus. We specify the wiring, unit record cost and tests. Lean verifies reversible motion before recording and persistence of recorded answers in this system. The 31 readings document the choices and interpretation. The trace gives cost shares. Their interpretation as probabilities and the composition of independently prepared systems remain open.",
     "url": "https://admissibilityphysics.com/quantum-chain/",
     "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
     "programmingLanguage": "Lean 4",
@@ -61,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
+      "description": "What does V1.9 prove from Spencer-Brown’s calculus? Follow one construction from binary rings and persistent records to quantum states and a trace rule for costs.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -70,7 +70,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
+            "description": "What does V1.9 prove from Spencer-Brown’s calculus? Follow one construction from binary rings and persistent records to quantum states and a trace rule for costs.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -185,7 +185,7 @@
             "@type": "SoftwareSourceCode",
             "@id": "https://admissibilityphysics.com/quantum-chain/#software",
             "name": "The Quantum Chain",
-            "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
+            "description": "What does V1.9 prove from Spencer-Brown’s calculus? Follow one construction from binary rings and persistent records to quantum states and a trace rule for costs.",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
             "programmingLanguage": "Lean 4",
@@ -240,7 +240,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
       "title": "K1–K2: Quantum Scores and Readout Algebra in Lean 4",
       "name": "K1 and K2: the score and the readout algebra",
-      "description": "Compare preparations and tests on settled eight-mark circuits. See how the score and readout algebra arise in two Lean proofs with a common reference.",
+      "description": "In one V1.9 construction, counting records gives a score. See which preparations and measurements the tests distinguish, and check both Lean statements.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -249,7 +249,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k1k2.html",
             "name": "K1 and K2: the score and the readout algebra",
-            "description": "Compare preparations and tests on settled eight-mark circuits. See how the score and readout algebra arise in two Lean proofs with a common reference.",
+            "description": "In one V1.9 construction, counting records gives a score. See which preparations and measurements the tests distinguish, and check both Lean statements.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -413,7 +413,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
       "title": "K4: Composite Systems and Tensor Products | The Quantum Chain",
       "name": "K4: two systems together",
-      "description": "Explore the tensor product of two parts of a single system. See what Lean proves and why independently prepared systems remain outside this example.",
+      "description": "V1.9 gives the tensor product and a shared complex unit for two parts of one system. The composition of independently prepared systems remains open.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -422,7 +422,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k4.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k4.html",
             "name": "K4: two systems together",
-            "description": "Explore the tensor product of two parts of a single system. See what Lean proves and why independently prepared systems remain outside this example.",
+            "description": "V1.9 gives the tensor product and a shared complex unit for two parts of one system. The composition of independently prepared systems remains open.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -467,7 +467,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
       "title": "K5, Complete Positivity and the Trace Rule | The Quantum Chain",
       "name": "The far end: effects, states and the trace rule",
-      "description": "See how complete positivity and the trace rule arise on the example built from modulators. The trace gives recording cost shares. Probabilities remain open.",
+      "description": "Check the V1.9 Lean results on complete positivity and the trace rule. The trace gives a share of recording cost in this example. Probabilities remain open.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -476,7 +476,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/far-end.html",
             "url": "https://admissibilityphysics.com/quantum-chain/far-end.html",
             "name": "The far end: effects, states and the trace rule",
-            "description": "See how complete positivity and the trace rule arise on the example built from modulators. The trace gives recording cost shares. Probabilities remain open.",
+            "description": "Check the V1.9 Lean results on complete positivity and the trace rule. The trace gives a share of recording cost in this example. Probabilities remain open.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -521,7 +521,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
       "title": "Quantum Chain: What the Proofs Stand On | BASIS 81",
       "name": "The calls: what the chain stands on",
-      "description": "What the results stand on: one drawn example, the calculus of the Laws of Form and 31 readings. Read what was chosen, what a wider claim needs, and the six companions.",
+      "description": "See what V1.9 proves in one construction from Spencer-Brown’s calculus. Explore the design, 31 disclosed readings, 20 formal results and limits on wider claims.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -530,7 +530,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "name": "The calls: what the chain stands on",
-            "description": "What the results stand on: one drawn example, the calculus of the Laws of Form and 31 readings. Read what was chosen, what a wider claim needs, and the six companions.",
+            "description": "See what V1.9 proves in one construction from Spencer-Brown’s calculus. Explore the design, 31 disclosed readings, 20 formal results and limits on wider claims.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -662,14 +662,14 @@
       "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
       "title": "From a Distinction to a Quarter Turn | APF Illustrated Guide",
       "name": "From a distinction to a quarter turn",
-      "description": "Follow six illustrated chapters from a distinction through feedback and memory to the quarter turn. Test the eight-mark ring and continue to interference.",
+      "description": "Build a ring from two memory circuits. See how a quarter turn and a lasting record enter the V1.9 construction in Spencer-Brown’s calculus.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "LearningResource",
         "@id": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "url": "https://admissibilityphysics.com/quantum-chain/illustrated/",
         "name": "From a distinction to a quarter turn",
-        "description": "Follow six illustrated chapters from a distinction through feedback and memory to the quarter turn. Test the eight-mark ring and continue to interference.",
+        "description": "Build a ring from two memory circuits. See how a quarter turn and a lasting record enter the V1.9 construction in Spencer-Brown’s calculus.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {

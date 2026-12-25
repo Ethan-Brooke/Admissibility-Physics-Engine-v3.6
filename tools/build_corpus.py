@@ -28,9 +28,9 @@ for path in ('/start-here.html','/reading-room.html','/topics.html','/papers/pap
 # Apply the installed software release date after historical page updates.
 PAGE_UPDATES.update({BASE+path: QC['updated'] for path in ('/', '/reading-room.html', '/papers/paper-5/', '/papers/paper-5-supplement/')})
 PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
-PAGE_UPDATES[BASE+'/start-here.html'] = '2026-12-24'
+PAGE_UPDATES[BASE+'/start-here.html'] = PAGE_UPDATES[BASE+'/topics.html'] = '2026-12-24'
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
-WALK_DESCRIPTION = 'Explore the Admissibility Physics Framework with Ethan Brooke. Follow eight illustrated steps from distinctions and memory to quantum structure, papers and Lean proofs.'
+WALK_DESCRIPTION = 'Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
 WALK_ALT = 'Eight marks on a silver Möbius strip. From the logic of distinction to the laws of physics.'
 e = html.escape
@@ -173,7 +173,9 @@ def build_home():
         slug,h=item
         link=BASE+'/#'+slug
         return {'@type':'WebPageElement','@id':link,'url':link,'name':plain(h)}
-    examples=sorted(opening+animations+memories+experiments,key=lambda x:tour.index('id="'+x[0]+'"'))
+    record = re.findall(r'<section class="record-lab" id="(record-test)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
+    assert len(record)==1
+    examples=sorted(opening+animations+memories+experiments+record,key=lambda x:tour.index('id="'+x[0]+'"'))
     parts=[element(item) for item in examples]
     e4_link=BASE+'/#why-eight'
     evidence=tour.split('id="why-eight"',1)[1].split('</details>',1)[0]
@@ -190,6 +192,8 @@ def build_home():
     turn_refs=next(x['citation'] for x in turn_refs if x.get('url')==BASE+'/quantum-chain/k3.html')[:2]
     turn_part=next(v for v in parts if v['url'].endswith('#lab-turn'))
     turn_part.update(citation=turn_refs,relatedLink=turn_url)
+    record_part=next(v for v in parts if v['url'].endswith('#record-test'))
+    record_part.update(description='A data ring read against a fixed reference has two places for records. Each mark costs one unit and blocks further turns of that ring. A new run starts with both places empty.',relatedLink=BASE+'/quantum-chain/calls.html#example')
     page_data.update(description=WALK_DESCRIPTION, inLanguage='en', isAccessibleForFree=True,
         primaryImageOfPage={'@type':'ImageObject','url':WALK_IMAGE,'width':1200,'height':630,'caption':WALK_ALT},
         mainEntity=sequence,hasPart=parts,author={'@id':BASE+'/#author'},
@@ -201,7 +205,10 @@ def build_home():
     assert len(captions)==6
     resource={'title':sequence['name'],'url':sequence['@id'],'updated':page_data['dateModified'],
         'description':WALK_DESCRIPTION,'language':'en','author':PERSON['name'],
-        'scope':'Illustrations of the APF model. For formal conclusions consult each theorem and its hypotheses. The grid is supplied separately.',
+        'scope':'One construction in Spencer-Brown’s calculus gives reversible moves and persistent records. We choose the circuitry, tests and unit cost. The spatial grid is supplied separately. The interpretation of trace shares as probabilities and composition of independently prepared systems remain open.',
+        'quantumChain':{'version':QC['version'],'doi':QC['version_doi'],'summary':QC['software']['description'],
+            'claims':BASE+'/quantum-chain/#proof','construction':BASE+'/quantum-chain/calls.html#example',
+            'experiment':BASE+'/#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
         'steps':sequence['itemListElement'],
         'demonstrations':[{'name':part['name'],'url':part['url']} for part in parts],
         'ring':{'url':BASE+'/#two-memories','stages':captions,
@@ -230,7 +237,7 @@ def build_reader_routes():
     body = (ROOT/'tools/start_here.html').read_text(encoding='utf-8').strip()
     url_start = BASE+'/start-here.html'
     guide_title = 'Start Here | Admissibility Physics'
-    description = 'Try a two-detector experiment, follow a distinction from memory to interference, and see what APF proves in Lean about a system of rings.'
+    description = 'Try the APF experiments and follow the V1.9 Lean proof from one system of marks, rings and records to quantum measurements and the trace rule for cost shares.'
     schema = {'@context':'https://schema.org','@type':'WebPage','@id':url_start,'url':url_start,
               'name':guide_title,'description':description,'dateModified':PAGE_UPDATES[url_start],
               'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
@@ -254,7 +261,7 @@ def build_reader_routes():
             entries.append('<article class="catalog-entry"><div class="entry-number">Paper '+str(p['paper'])+'</div><div><h3><a href="'+href(main)+'">'+e(title(main))+'</a></h3><p class="entry-meta">Published v'+e(main['version'])+' · '+e(main['publication_date'])+'</p><div class="entry-links">'+companions+'</div></div></article>')
         example={
             'foundational':'<p>Try drawing <a href="/#distinction">one distinction</a> and then <a href="/#two-circles">two circles</a>. What would it take to record their separation?</p>',
-            'quantum':'<p>Follow <a href="/#two-memories">two memories into an eight-mark ring</a>, explore <a href="/#lab-turn">quarter turns</a> and test <a href="/#link-test">interference at a detector</a>. For the quantum result, see <a href="/quantum-chain/#proof">the proof and its assumptions</a> and compare <a href="/quantum-chain/figures.html#fig-7">alternatives with and without a record</a>.</p>'
+            'quantum':'<p>Follow <a href="/#two-memories">two memories into an eight-mark ring</a>, explore <a href="/#lab-turn">quarter turns</a> and test <a href="/#link-test">interference at a detector</a>. For the quantum result, see <a href="/quantum-chain/#proof">the V1.9 construction and its scope</a>, <a href="/#record-test">test what a record blocks</a> and compare <a href="/quantum-chain/figures.html#fig-7">alternatives with and without a record</a>.</p>'
         }.get(topic,'')
         sections.append('<section class="wrap section" id="'+e(topic,quote=True)+'"><h2>'+e(labels.get(topic,topic.replace('-',' ').title()))+'</h2>'+example+''.join(entries)+'</section>')
     links=' · '.join('<a href="#'+e(t,quote=True)+'">'+e(labels.get(t,t.replace('-',' ').title()))+'</a>' for t in sorted(groups))

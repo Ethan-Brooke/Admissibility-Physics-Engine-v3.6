@@ -58,7 +58,8 @@ def update_pages(check=False):
     locs = [n.text for n in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc', ns)]
     assert len(locs) == len(set(locs)), 'Duplicate sitemap URLs'
     assert all(p['url'] in locs for p in data['pages']), 'Missing Quantum Chain sitemap page'
-    assert 'The inputs are taken as given and not derived' in data['software']['description']
+    # Distinguish choices in a construction from extra physical premises.
+    assert data['software']['description'].strip()
     # The author retired this phrase on 24 December 2026. Name what a result stands on instead.
     for name in ['llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/metadata.json'] + [p['path'] for p in data['pages']]:
         assert not re.search(r'\bsix (foundational |foundation )?inputs\b', (ROOT/name).read_text(encoding='utf-8'), re.I), name
@@ -91,6 +92,12 @@ def update_pages(check=False):
     assert len({v['lean'] for v in data['results']}) == 6
     if data['version'] == 'V1.9':
         assert data['basis'] == '81'
+        assert all(t in data['software']['description'] for t in ('one drawn example','31 readings','cost shares'))
+        front = (ROOT/'tools/home_walkthrough.html').read_text(encoding='utf-8')
+        assert 'id="record-test"' in front and 'V1.9' in front
+        assert 'href="/quantum-chain/calls.html#example"' in front
+        for n in ('README.md','llms.txt','quantum-chain/llms.txt','tools/start_here.html','quantum-chain/illustrated/index.html'):
+            assert '/#record-test' in (ROOT/n).read_text(encoding='utf-8'), n
         assert {(v['row'],v['record']) for v in data['results']} == {(5683,284)}
         assert all(re.search(r'#L[1-9][0-9]*$',v['lean']) for v in data['results'])
         assert len({v['lean'].split('#')[0] for v in data['results']}) == 1
@@ -106,12 +113,17 @@ def update_pages(check=False):
             r'|\b(?:from|was|uses|requires|rests on)\s+(?:13|thirteen)\b(?![,:]\d)', re.I)
         routes = {p['path'] for p in data['pages']} | {
             'llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/metadata.json', 'walkthrough.json',
+            'README.md', 'topics.html', 'start-here.html', 'tools/start_here.html',
             'tools/home_walkthrough.html', 'tools/quantum_home_card.html', 'tools/quantum_companion.html',
             'index.html', 'reading-room.html', 'papers/paper-5/index.html', 'papers/paper-5-supplement/index.html'}
         for name in sorted(routes):
             text = html.unescape((ROOT/name).read_text(encoding='utf-8'))
             if name.endswith('.html'):
                 text = re.sub(r'<[^>]+>', ' ', text)
+            for phrase in ('The inputs are taken as given and not derived',
+                           'Stands on B01, call 7, oriented multiplicity',
+                           'We require the same result whether we rotate all the rings'):
+                assert phrase.casefold() not in ' '.join(text.split()).casefold(), (name, phrase)
             match = retired_count.search(text)
             assert not match, (name, match.group())
         calls = (ROOT/'quantum-chain/calls.html').read_text(encoding='utf-8')
