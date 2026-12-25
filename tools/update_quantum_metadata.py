@@ -76,6 +76,11 @@ def update_pages(check=False):
     refs=(ROOT/'quantum-chain/quarter-turn.bib').read_text(encoding='utf8')
     assert 'id="quarter-turn-sources"' in board and 'quarter-turn.bib' in board
     assert 'Louis H. Kauffman and Arthur M. Collings' in board and 'Collings, Arthur M.' in refs
+    assert 'id="from-calculus"' in board and 'id="try-overlap"' in board
+    for path in ('tools/home_walkthrough.html','tools/start_here.html','quantum-chain/index.html','quantum-chain/figures.html','llms.txt','quantum-chain/llms.txt'):
+        assert 'k3.html#from-calculus' in (ROOT/path).read_text(encoding='utf8'), path
+    for asset in ('overlap.css','overlap.js'):
+        assert 'assets/'+asset+'?v=' in (ROOT/'quantum-chain/k3.html').read_text(encoding='utf8') and (ROOT/'quantum-chain/assets'/asset).is_file(), asset
     for key in ('1905.12891','1109.1892','1406.1929'):
         assert key in board and key in refs, key
     # Check the proof and ruling deep links independently of their use on other pages.

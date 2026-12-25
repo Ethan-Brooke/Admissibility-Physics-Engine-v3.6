@@ -294,7 +294,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
       "title": "K3: From Laws of Form to the Complex Unit | Lean 4",
       "name": "K3: from the re-entering mark to the complex unit",
-      "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.9 example.",
+      "description": "Compare Kauffman and Collings’ BF calculus with APF. See how the costs of two comparisons give a complex inner product on a system of rings.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -303,7 +303,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "name": "K3: from the re-entering mark to the complex unit",
-            "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.9 example.",
+            "description": "Compare Kauffman and Collings’ BF calculus with APF. See how the costs of two comparisons give a complex inner product on a system of rings.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -372,6 +372,12 @@
                 "@type": "WebPageElement",
                 "url": "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources",
                 "name": "Why a quarter turn is a square root of negation"
+              },
+              {
+                "@type": "WebPageElement",
+                "@id": "https://admissibilityphysics.com/quantum-chain/k3.html#from-calculus",
+                "name": "What does APF add to the quarter turn?",
+                "url": "https://admissibilityphysics.com/quantum-chain/k3.html#from-calculus"
               }
             ]
           },
