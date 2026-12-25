@@ -2,9 +2,9 @@
 
 The public website for the Admissibility Physics research programme by Ethan Brooke.
 
-## Quantum Chain · V1.8
+## Quantum Chain · V1.9
 
-[What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) summarizes the finite-dimensional quantum structure recovered on one constructed example of settled eight-mark circuits with a common reference. We use [two premises and the calculus](https://admissibilityphysics.com/quantum-chain/calls.html#basis79) and disclose 29 notes on the statements separately. [Figure 7](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares alternatives with and without a distinguishing record. The trace gives a share of calibrated recording costs. An interpretation as an outcome frequency remains open. [Software release, December 24, 2026](https://doi.org/10.5281/zenodo.25605293).
+[What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) summarizes the finite-dimensional quantum structure recovered on one constructed example of settled eight-mark circuits with a common reference. For this one drawn example, the twenty results stand on [the calculus of the Laws of Form alone](https://admissibilityphysics.com/quantum-chain/calls.html#basis81), with 31 readings disclosed. This says what the drawing proves, and nothing of the world. [Figure 7](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares alternatives with and without a distinguishing record. The trace gives a share of calibrated recording costs. An interpretation as an outcome frequency remains open. [Software release, December 24, 2026](https://doi.org/10.5281/zenodo.25621419).
 
 ## Illustrated walkthrough
 

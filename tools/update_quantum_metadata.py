@@ -81,15 +81,15 @@ def update_pages(check=False):
     # Check the proof and ruling deep links independently of their use on other pages.
     from urllib.parse import urlsplit
     root='https://admissibilityphysics.com/quantum-chain/'
-    # V1.8 has six distinct declarations in one file under a shared row.
+    # V1.9 has six distinct declarations in one file under a shared row, all of one drawn example.
     assert len(data['results']) == len({v['stage'] for v in data['results']}) == 6
     assert len({v['lean'] for v in data['results']}) == 6
-    if data['version'] == 'V1.8':
-        assert data['basis'] == '79'
-        assert {(v['row'],v['record']) for v in data['results']} == {(5615,278)}
+    if data['version'] == 'V1.9':
+        assert data['basis'] == '81'
+        assert {(v['row'],v['record']) for v in data['results']} == {(5683,284)}
         assert all(re.search(r'#L[1-9][0-9]*$',v['lean']) for v in data['results'])
         assert len({v['lean'].split('#')[0] for v in data['results']}) == 1
-        assert data['version_doi'] == '10.5281/zenodo.25605293'
+        assert data['version_doi'] == '10.5281/zenodo.25621419'
         assert all(data['source_commit'] in (ROOT/f).read_text(encoding='utf-8') for f in ('llms.txt', 'quantum-chain/llms.txt','tools/home_walkthrough.html'))
         for f in ('tools/quantum_home_card.html','tools/quantum_companion.html','quantum-chain/figures.html','quantum-chain/illustrated/index.html'):
             text = (ROOT/f).read_text(encoding='utf-8')
@@ -97,6 +97,7 @@ def update_pages(check=False):
         # Check every reader and AI route, including tables, collapsed notes and metadata.
         retired_count = re.compile(
             r'\b(?:13|thirteen)[\s–—-]+(?:foundational\s+|physical\s+)?(?:inputs?|premises?|assumptions?)\b'
+            r'|\b(?:uses?|given|use|on)\s+(?:only\s+)?two\s+(?:physical\s+)?premises\b'
             r'|\b(?:from|was|uses|requires|rests on)\s+(?:13|thirteen)\b(?![,:]\d)', re.I)
         routes = {p['path'] for p in data['pages']} | {
             'llms.txt', 'quantum-chain/llms.txt', 'quantum-chain/metadata.json', 'walkthrough.json',
@@ -109,7 +110,11 @@ def update_pages(check=False):
             match = retired_count.search(text)
             assert not match, (name, match.group())
         calls = (ROOT/'quantum-chain/calls.html').read_text(encoding='utf-8')
-        assert 'V1.8 uses two premises' in calls and '#how-the-count-has-moved' in calls
+        assert '#how-the-count-has-moved' in calls
+        # The count is always given with its scope.
+        for name in ('quantum-chain/index.html', 'quantum-chain/calls.html', 'quantum-chain/figures.html', 'quantum-chain/llms.txt', 'llms.txt', 'README.md'):
+            text = re.sub(r'<[^>]+>', '', (ROOT/name).read_text(encoding='utf-8'))
+            assert 'one drawn example' in text and 'nothing of the world' in text, name
     for row in data['results']:
         for kind in ('board','scope'):
             target=row[kind]

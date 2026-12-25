@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "updated": "2026-12-24",
-  "version": "V1.8",
-  "basis": "79",
+  "version": "V1.9",
+  "basis": "81",
   "concept_doi": "10.5281/zenodo.25022021",
-  "version_doi": "10.5281/zenodo.25605293",
+  "version_doi": "10.5281/zenodo.25621419",
   "software": {
     "@type": "SoftwareSourceCode",
     "@id": "https://admissibilityphysics.com/quantum-chain/#software",
     "name": "The Quantum Chain",
-    "description": "Lean 4 proves five stages and the closing theorem on one example built from settled modulators, using two premises and Spencer-Brown’s calculus. The inputs are taken as given and not derived. The trace gives cost shares. The Born rule remains open.",
+    "description": "Lean 4 proves five stages and the closing theorem on one drawn example built from settled modulators, from Spencer-Brown’s calculus alone, with 31 readings disclosed. This says what the drawing proves, and nothing of the world. The inputs are taken as given and not derived. The trace gives cost shares. The Born rule remains open.",
     "url": "https://admissibilityphysics.com/quantum-chain/",
     "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
     "programmingLanguage": "Lean 4",
     "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "version": "V1.8",
+    "version": "V1.9",
     "datePublished": "2026-12-24",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "author": {
@@ -32,12 +32,12 @@
       {
         "@type": "PropertyValue",
         "propertyID": "Version DOI",
-        "value": "10.5281/zenodo.25605293"
+        "value": "10.5281/zenodo.25621419"
       }
     ],
     "sameAs": [
       "https://doi.org/10.5281/zenodo.25022021",
-      "https://doi.org/10.5281/zenodo.25605293"
+      "https://doi.org/10.5281/zenodo.25621419"
     ],
     "isAccessibleForFree": true,
     "keywords": [
@@ -61,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "See how two premises and Spencer-Brown’s calculus yield complex amplitudes, states, measurements and a trace rule in one example checked in Lean 4.",
+      "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -70,7 +70,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "See how two premises and Spencer-Brown’s calculus yield complex amplitudes, states, measurements and a trace rule in one example checked in Lean 4.",
+            "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -185,12 +185,12 @@
             "@type": "SoftwareSourceCode",
             "@id": "https://admissibilityphysics.com/quantum-chain/#software",
             "name": "The Quantum Chain",
-            "description": "See how two premises and Spencer-Brown’s calculus yield complex amplitudes, states, measurements and a trace rule in one example checked in Lean 4.",
+            "description": "See how Spencer-Brown’s calculus yields complex amplitudes, states, measurements and a trace rule in one drawn example checked in Lean 4.",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "codeRepository": "https://github.com/Ethan-Brooke/The-Quantum-Chain",
             "programmingLanguage": "Lean 4",
             "runtimePlatform": "Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-            "version": "V1.8",
+            "version": "V1.9",
             "datePublished": "2026-12-24",
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": {
@@ -208,12 +208,12 @@
               {
                 "@type": "PropertyValue",
                 "propertyID": "Version DOI",
-                "value": "10.5281/zenodo.25605293"
+                "value": "10.5281/zenodo.25621419"
               }
             ],
             "sameAs": [
               "https://doi.org/10.5281/zenodo.25022021",
-              "https://doi.org/10.5281/zenodo.25605293"
+              "https://doi.org/10.5281/zenodo.25621419"
             ],
             "isAccessibleForFree": true,
             "keywords": [
@@ -294,7 +294,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
       "title": "K3: From Laws of Form to the Complex Unit | Lean 4",
       "name": "K3: from the re-entering mark to the complex unit",
-      "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.8 example.",
+      "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.9 example.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -303,7 +303,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "url": "https://admissibilityphysics.com/quantum-chain/k3.html",
             "name": "K3: from the re-entering mark to the complex unit",
-            "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.8 example.",
+            "description": "Follow the eight-mark circuit to a quarter turn and the complex unit. Explore the exact circle of loop families in the V1.9 example.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -513,9 +513,9 @@
     {
       "path": "quantum-chain/calls.html",
       "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
-      "title": "Quantum Chain Assumptions and Proof Scope | BASIS 79",
+      "title": "Quantum Chain: What the Proofs Stand On | BASIS 81",
       "name": "The calls: what the chain stands on",
-      "description": "Read the two premises, the role of Laws of Form and the 29 statement notes in V1.8. See how the scope changed and check all six Lean statements at BASIS 79.",
+      "description": "What the results stand on: one drawn example, the calculus of the Laws of Form and 31 readings. Read what was chosen, what a wider claim needs, and the six companions.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -524,7 +524,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "url": "https://admissibilityphysics.com/quantum-chain/calls.html",
             "name": "The calls: what the chain stands on",
-            "description": "Read the two premises, the role of Laws of Form and the 29 statement notes in V1.8. See how the scope changed and check all six Lean statements at BASIS 79.",
+            "description": "What the results stand on: one drawn example, the calculus of the Laws of Form and 31 readings. Read what was chosen, what a wider claim needs, and the six companions.",
             "dateModified": "2026-12-24",
             "inLanguage": "en",
             "isPartOf": {
@@ -569,14 +569,14 @@
       "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
       "title": "Figures: From the Mark to the Complex Unit | The Quantum Chain",
       "name": "Figures: from the mark to the complex unit",
-      "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Explore the two premises behind the V1.8 results.",
+      "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Read what the V1.9 results stand on.",
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "url": "https://admissibilityphysics.com/quantum-chain/figures.html",
         "name": "Figures: from the mark to the complex unit",
-        "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Explore the two premises behind the V1.8 results.",
+        "description": "Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Read what the V1.9 results stand on.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "Admissibility Physics",
@@ -720,10 +720,10 @@
                   "name": "Why eight?",
                   "description": "Eight marks are minimal for this four-step readout with half-turn symmetry. With at most two inputs per mark and settling after a flip from every settled start, E4 is unique up to renaming.",
                   "citation": [
-                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Definitions/Def_APFSib_NetworksOfMarksWhatTheChainAsksOfARingAndTheCountsTwoKnocksOn.lean#L53-L88",
-                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128",
-                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25",
-                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50"
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Definitions/Def_APFSib_NetworksOfMarksWhatTheChainAsksOfARingAndTheCountsTwoKnocksOn.lean#L53-L88",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFSib_with_C_dropped_eight_is_still_the_least_no_network_of_seven_marks_or_fewer_halves_is_read_by_two_in_quarter_turns_and_has_the_half_turn.lean#L112-L128",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Definitions/Def_APFSeeker_KnockingEveryHeldInputStatePair.lean#L17-L25",
+                    "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFSeeker_the_only_least_binary_modulator_that_settles_after_every_held_knock_is_E4.lean#L20-L50"
                   ]
                 }
               }
@@ -798,65 +798,65 @@
       }
     }
   ],
-  "source_commit": "238098bf15e098c700c93badc4e16cd46958b72b",
+  "source_commit": "14216c9cf2861eb13206462e5e007e150a6de9bb",
   "results": [
     {
       "stage": "K1",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/k1k2.html#k1",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L51",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L188",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4127,
       "earlier_record": 253
     },
     {
       "stage": "K2",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/k1k2.html#k2",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L54",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L191",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4157,
       "earlier_record": 255
     },
     {
       "stage": "K3",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/k3.html#k3",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L57",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L194",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4208,
       "earlier_record": 256
     },
     {
       "stage": "K4",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/k4.html#k4",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L61",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L197",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4273,
       "earlier_record": 257
     },
     {
       "stage": "K5",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/far-end.html#k5",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L66",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L202",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4321,
       "earlier_record": 258
     },
     {
       "stage": "Closing theorem",
-      "row": 5615,
-      "record": 278,
+      "row": 5683,
+      "record": 284,
       "board": "https://admissibilityphysics.com/quantum-chain/far-end.html#closing",
-      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/238098bf15e098c700c93badc4e16cd46958b72b/Chain/Theorems/Thm_APFSib_K1_to_K5_and_the_closing_theorem_hold_on_the_occupant_whose_rings_are_Spencer_Browns_modulators_started_settled_side_by_side.lean#L70",
-      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis79",
+      "lean": "https://github.com/Ethan-Brooke/The-Quantum-Chain/blob/14216c9cf2861eb13206462e5e007e150a6de9bb/Chain/Theorems/Thm_APFBuilder_On_the_page_what_is_recorded_stays_so_the_bill_counts_the_marks_that_stay_and_B06s_nine_sentences_K1_to_K5_and_the_closing_theorem_ask_for_no_price_or_room.lean#L205",
+      "scope": "https://admissibilityphysics.com/quantum-chain/calls.html#basis81",
       "earlier_row": 4344,
       "earlier_record": 259
     }
