@@ -32,6 +32,7 @@ PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 PAGE_UPDATES[BASE+'/start-here.html'] = PAGE_UPDATES[BASE+'/topics.html'] = '2026-12-24'
 for path in ('/', '/quantum-chain/illustrated/', '/quantum-chain/figures.html'):
     PAGE_UPDATES[BASE+path] = max(PAGE_UPDATES[BASE+path], '2026-12-26')
+PAGE_UPDATES[BASE+'/'] = max(PAGE_UPDATES[BASE+'/'], '2026-12-27')
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
 WALK_DESCRIPTION = 'Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
@@ -180,7 +181,9 @@ def build_home():
         return {'@type':'WebPageElement','@id':link,'url':link,'name':plain(h)}
     record = re.findall(r'<section class="record-lab" id="(record-test)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
     assert len(record)==1
-    examples=sorted(opening+animations+memories+experiments+record,key=lambda x:tour.index('id="'+x[0]+'"'))
+    growth = re.findall(r'<section class="record-growth" id="(record-growth)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
+    assert len(growth)==1
+    examples=sorted(opening+animations+memories+experiments+record+growth,key=lambda x:tour.index('id="'+x[0]+'"'))
     parts=[element(item) for item in examples]
     e4_link=BASE+'/#why-eight'
     evidence=tour.split('id="why-eight"',1)[1].split('</details>',1)[0]
@@ -197,6 +200,8 @@ def build_home():
     turn_refs=next(x['citation'] for x in turn_refs if x.get('url')==BASE+'/quantum-chain/k3.html')[:2]
     turn_part=next(v for v in parts if v['url'].endswith('#lab-turn'))
     turn_part.update(citation=turn_refs,relatedLink=turn_url)
+    growth_part=next(v for v in parts if v['url'].endswith('#record-growth'))
+    growth_part.update(description='Starting with empty records, each distinct output recorded adds ε once. Eight readings of one output cost 1ε. Reading all four outputs across two rings costs 4ε, even with repeats.',relatedLink=BASE+'/quantum-chain/k3.html#from-calculus')
     record_part=next(v for v in parts if v['url'].endswith('#record-test'))
     record_part.update(description='A data ring read against a fixed reference has two places for records. Each mark costs one unit and blocks further turns of that ring. A new run starts with both places empty.',relatedLink=BASE+'/quantum-chain/calls.html#example')
     page_data.update(description=WALK_DESCRIPTION, inLanguage='en', isAccessibleForFree=True,
@@ -213,7 +218,7 @@ def build_home():
         'scope':'One construction in Spencer-Brown’s calculus gives reversible moves and persistent records. We choose the circuitry, tests and unit cost. The spatial grid is supplied separately. The interpretation of trace shares as probabilities and composition of independently prepared systems remain open.',
         'quantumChain':{'version':QC['version'],'doi':QC['version_doi'],'summary':QC['software']['description'],
             'claims':BASE+'/quantum-chain/#proof','construction':BASE+'/quantum-chain/calls.html#example',
-            'experiment':BASE+'/#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
+            'recordCosts':BASE+'/#record-growth','experiment':BASE+'/#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
         'steps':sequence['itemListElement'],
         'demonstrations':[{'name':part['name'],'url':part['url']} for part in parts],
         'ring':{'url':BASE+'/#two-memories','stages':captions,

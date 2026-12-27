@@ -2877,3 +2877,153 @@ APFModulator.twoMemories({makeRingModel,media,draw,set})
   })
   panel.hidden = false
 })()
+
+// Positive draws only. Every output already reads 1 against a fixed reference.
+// A fresh run is the only way back to an empty set of records.
+;(() => {
+  const lesson = document.getElementById('record-growth')
+  if (!lesson) return
+  const panel = lesson.querySelector('.eg-panel')
+  const find = selector => panel.querySelector(selector)
+  const clock = APFReader.scene(panel)
+  const names = ['A₁','B₁','A₂','B₂']
+  const spoken = ['A on ring 1','B on ring 1','A on ring 2','B on ring 2']
+  const presets = {four:[0,0,1,2,1,3,2,3],one:Array(8).fill(0)}
+  const modes = [...panel.querySelectorAll('[data-example]')]
+  const keys = names.map((name,i) => {
+    const key = document.createElement('button')
+    key.type = 'button'
+    key.innerHTML = '<span class="eg-source">'+name+'<b>1</b></span>'+
+      '<span class="eg-wire"></span><span class="eg-place">'+
+      '<svg viewBox="0 0 38 22" aria-hidden="true"><path d="M5 4H32V18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></span>'
+    key.onclick = () => { pause(); mode = 'free'; read(i) }
+    find('.eg-keys').append(key)
+    return key
+  })
+  const play = find('[data-play]'), step = find('[data-next]')
+  const plot = find('.eg-plot')
+  const ns = 'http://www.w3.org/2000/svg'
+  function draw(parent,tag,attrs,text){
+    const el = document.createElementNS(ns,tag)
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+    if(text !== undefined)el.textContent=text
+    parent.append(el)
+    return el
+  }
+  const x = n => 35 + 41.5*n, y = n => 122 - 26*n
+  for(let i=0;i<=4;i++){
+    draw(plot,'path',{d:'M35 '+y(i)+'H381',stroke:i===4?'#638395':'#2c4657','stroke-dasharray':i===4?'5 4':'none'})
+    draw(plot,'text',{x:23,y:y(i)+5,'text-anchor':'end'},i+'ε')
+  }
+  const trace = draw(plot,'g',{})
+  let mode='four', job=0, count=0
+  const saved = new Set(), recent=[]
+  function graph(){
+    trace.replaceChildren()
+    const first = recent[0]?.before || 0
+    draw(trace,'circle',{cx:x(0),cy:y(first),r:3,fill:'#adbfca'})
+    const last=recent.length
+    find('[data-free]').textContent=count>last?'Last eight readings shown.':'Tap an output to read.'
+    let alt = count>last?'Last eight readings. ':''
+    for(let j=1;j<=8;j++){
+      const event=recent[j-1]
+      const planned=presets[mode]?.[j-1]
+      const label=event ? names[event.i] : planned===undefined?'·':names[planned]
+      draw(trace,'text',{x:x(j),y:148,'text-anchor':'middle',class:event?'eg-done':'eg-future'},label)
+      if(!event)continue
+      const {before,after,i}=event, rises=after>before
+      const ink=rises?'#ffcc81':'#92e3d4'
+      const line='M'+x(j-1)+' '+y(before)+'H'+x(j)+'V'+y(after)
+      draw(trace,'path',{d:line,stroke:ink,fill:'none','stroke-width':3,'stroke-linejoin':'round',pathLength:1,class:j===last?'eg-latest':''})
+      if(j===last)draw(trace,'circle',{cx:x(j),cy:y(after),r:10,fill:ink,opacity:.19})
+      draw(trace,'circle',{cx:x(j),cy:y(after),r:4.5,fill:ink,stroke:'#10202c','stroke-width':1.3})
+      alt+=spoken[i]+', total '+after+' epsilon. '
+    }
+    plot.setAttribute('aria-label',alt||'No readings. Cost zero.')
+  }
+  function controls(){
+    const free=mode==='free'
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.example===mode)))
+    play.hidden=step.hidden=free
+    find('[data-free]').hidden=!free
+    play.textContent=job?'Pause':count===8?'Replay':'Play'
+    step.disabled=!free&&count===8
+  }
+  function paint(){
+    const last=recent.at(-1), fresh=last && last.after>last.before
+    const n=saved.size
+    keys.forEach((key,i)=>{
+      key.classList.toggle('eg-kept',saved.has(i))
+      key.classList.toggle('eg-focus',last?.i===i)
+      key.setAttribute('aria-label','Read '+spoken[i]+'. Value 1. '+(saved.has(i)?'Recorded.':'Empty record.'))
+    })
+    find('[data-reads]').textContent=count
+    find('[data-kept]').textContent=n
+    find('[data-noun]').textContent=count===1?'reading':'readings'
+    find('[data-records]').textContent=n===1?'record':'records'
+    find('[data-bill]').textContent=n+'ε'
+    let message='All four places start empty.'
+    if(last){
+      const name=names[last.i]
+      if(fresh)message=name+' fills '+(n===4?'the last empty place.':'a new place.')
+      else message=name+' is already marked. The cost stays at '+n+'ε.'
+      if(count===8) message=n===1?'Eight readings. Only one record.':n===4?'Eight readings. All four places are marked.':'Eight readings. '+n+' records cost '+n+'ε.'
+    }
+    const note=find('.eg-note')
+    note.dataset.kind=!last?'start':fresh?'new':'repeat'
+    find('[data-change]').textContent=last?(fresh?'+1ε':'+0ε'):'0ε'
+    find('[data-why]').textContent=message
+    if(!clock.handsOff())find('.eg-sr').textContent='Reading '+count+'. '+message+' Total cost '+n+' epsilon.'
+    graph()
+    controls()
+  }
+  function read(i){
+    const before=saved.size
+    saved.add(i)
+    count++
+    recent.push({i,before,after:saved.size})
+    if(recent.length>8)recent.shift()
+    // Replace only this pulse. Consecutive reads of the same place still send a signal.
+    const wire=keys[i].querySelector('.eg-wire')
+    wire.replaceChildren(document.createElement('i'))
+    paint()
+  }
+  function pause(){
+    if(job)clock.cancel(job)
+    job=0
+    controls()
+  }
+  function clear(next){
+    pause()
+    mode=next
+    count=0
+    saved.clear()
+    recent.length=0
+    keys.forEach(b=>b.querySelector('.eg-wire').replaceChildren())
+    paint()
+  }
+  function advance(){
+    if(mode!=='free' && count<8)read(presets[mode][count])
+  }
+  function start(){
+    if(mode==='free'||job)return
+    if(count===8)clear(mode)
+    function tick(){
+      job=0
+      advance()
+      if(count<8){job=clock.later(tick,1650);controls()}
+    }
+    tick()
+  }
+  modes.forEach(b=>b.onclick=()=>{
+    clear(b.dataset.example)
+    if(mode!=='free'&&document.getElementById('play-on-scroll').checked)start()
+  })
+  play.onclick=()=>job?pause():start()
+  step.onclick=()=>{pause();advance()}
+  find('[data-reset]').onclick=()=>clear(mode)
+  panel.hidden=false
+  paint()
+  lesson.classList.add('eg-ready')
+  clock.start(start)
+})()
