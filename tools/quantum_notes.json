@@ -1,0 +1,172 @@
+[
+  {
+    "section": "distinction",
+    "slug": "question",
+    "anchor": "distinction",
+    "link": "Draw the circle",
+    "topic": "A distinction",
+    "title": "A mark gives us a yes-or-no question",
+    "text": "Is the point inside the circle? We can write the answer as a mark or a blank. Later we’ll ask a question like this at each output of a circuit. A row of those answers gives us a pattern we can compare.",
+    "art": "<circle cx=\"46\" cy=\"41\" r=\"29\"/><circle class=\"qn-dot\" cx=\"56\" cy=\"34\" r=\"4.6\"/><circle class=\"qn-dot\" cx=\"87\" cy=\"57\" r=\"3.1\"/>"
+  },
+  {
+    "section": "two-circles",
+    "slug": "relation",
+    "anchor": "two-circles",
+    "link": "Move the circles",
+    "topic": "Relative position",
+    "title": "What can change while a comparison stays fixed?",
+    "text": "Move both circles together and their separation stays fixed. Now picture two pointers turning together. The angle between them stays fixed too. We’ll use one pointer as a reference and read the other against it. That angle is their relative phase.",
+    "art": "<circle cx=\"24\" cy=\"39\" r=\"17\"/><circle cx=\"78\" cy=\"39\" r=\"17\"/><path class=\"qn-dash\" d=\"M24 39H78\"/><path d=\"M24 62v6m54-6v6M24 65H78\"/><circle class=\"qn-dot\" cx=\"24\" cy=\"39\" r=\"3.4\"/><circle class=\"qn-dot\" cx=\"78\" cy=\"39\" r=\"3.4\"/>"
+  },
+  {
+    "section": "crossing",
+    "slug": "undo",
+    "anchor": "crossing",
+    "link": "Cross the boundary",
+    "topic": "Undoing a crossing",
+    "title": "Two crossings can undo each other",
+    "text": "Cross once and the answer flips. Nest a second mark around the first and the two crossings undo each other. The final answer alone can’t tell us whether we crossed twice or stayed put. What would it take to keep that difference?",
+    "art": "<path stroke-width=\"3\" d=\"M12 20H77V61M19 32H63V56\"/><path class=\"qn-dash\" d=\"M13 67H88\"/><circle class=\"qn-dot\" cx=\"34\" cy=\"48\" r=\"3.5\"/>"
+  },
+  {
+    "section": "mobius",
+    "slug": "orientation",
+    "anchor": "mobius",
+    "link": "Follow the arrow",
+    "topic": "Orientation",
+    "title": "The same place can carry two orientations",
+    "text": "One lap of the Möbius strip brings the arrow back to the same spot pointing the other way. That models a sign change. The ring we’ll build can also stop halfway through that reversal. That extra step will give us a way to represent i.",
+    "art": "<path d=\"M28 13H74C104 13 104 69 74 69L29 52C16 52 16 30 29 30H73C86 30 86 52 73 52L28 69C-2 69 -2 13 28 13Z\" transform=\"translate(0 0)\"/><path d=\"M38 9V34m-5-6 5 6 5-6M61 34V9m-5 6 5-6 5 6\"/>"
+  },
+  {
+    "section": "step-1-occupant",
+    "slug": "test",
+    "anchor": "step-1-occupant",
+    "link": "Try the physical test",
+    "topic": "Physical tests",
+    "title": "Which differences can an experiment detect?",
+    "text": "A lock can distinguish keys that look alike. We turn that idea around. When no allowed comparison can tell two procedures apart, we treat them as the same measurement. For at least two data rings with a fixed reference, these measurements give the full algebra of complex matrices.",
+    "art": "<g transform=\"translate(1 -1)\"><circle cx=\"24\" cy=\"44\" r=\"13\"/><path d=\"M37 44H70V54H60V44M52 44V51M63 23H90V65H63V61M77 40v9\"/><circle class=\"qn-dot\" cx=\"77\" cy=\"40\" r=\"3.2\"/></g>",
+    "source": {
+      "phrase": "same measurement",
+      "path": "/quantum-chain/k1k2.html#k2"
+    }
+  },
+  {
+    "section": "step-2-records",
+    "slug": "memory",
+    "anchor": "step-2-records",
+    "link": "Follow the detector",
+    "topic": "A lasting record",
+    "title": "A record changes which moves are possible",
+    "text": "The point can cross back while the detector stays lit. We build that persistence into our circuit. A saved answer blocks the switches that could change it. Lean verifies that every allowed move preserves the answer, so we can count the marks at the end.",
+    "art": "<path class=\"qn-dash\" d=\"M10 41H54\"/><circle cx=\"27\" cy=\"41\" r=\"17\"/><rect x=\"56\" y=\"24\" width=\"36\" height=\"34\" rx=\"6\"/><path stroke-width=\"3\" d=\"M63 35H84V48\"/><circle class=\"qn-dot\" cx=\"12\" cy=\"41\" r=\"4.5\"/>",
+    "source": {
+      "phrase": "blocks the switches",
+      "path": "/quantum-chain/calls.html#example"
+    }
+  },
+  {
+    "section": "step-3-cost",
+    "slug": "score",
+    "anchor": "record-growth",
+    "link": "Try eight readings",
+    "topic": "The cost of agreement",
+    "title": "The cost of agreement gives us a score",
+    "text": "We choose a price ε for each new record. Suppose two circuits give us two bits each. Compare 00 · 01 with the target 00 · 11. Three bits match, so saving each match once costs 3ε. We count from the midpoint, two matches. Our first score is 3 − 2 = +1.",
+    "art": "<path class=\"qn-dash\" d=\"M9 19H93M9 34H93M9 49H93M9 64H93\"/><path d=\"M10 64H25V49H54V34H76V19H92\"/><g class=\"qn-dot\"><circle cx=\"25\" cy=\"49\" r=\"3.6\"/><circle cx=\"40\" cy=\"49\" r=\"3.6\"/><circle cx=\"54\" cy=\"34\" r=\"3.6\"/><circle cx=\"76\" cy=\"19\" r=\"3.6\"/></g>",
+    "source": {
+      "phrase": "first score",
+      "path": "/quantum-chain/k1k2.html#k1"
+    }
+  },
+  {
+    "section": "step-4-reentry",
+    "slug": "ring",
+    "anchor": "two-memories",
+    "link": "Build the ring",
+    "topic": "Feedback and memory",
+    "title": "Two memories give us a four-step cycle",
+    "text": "One mark fed back into itself alternates. Two coupled inverters can hold a bit. Connect two memories with crossed return paths. Each time we flip the input and let the ring settle, gates 3 and 7 move one step through four states. We read 00 → 10 → 11 → 01 → 00.",
+    "art": "<path d=\"M60 64L43 74H14V12H31M42 64L47 67M55 72L59 74H88V12H71M35 16L43 26M67 16L59 26M32 46L42 57M70 46L60 57M31 14V44M71 14V44M42 28H60M42 61H60\"/><g class=\"qn-dot\"><rect x=\"26\" y=\"8\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"66\" y=\"8\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"37\" y=\"24\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"55\" y=\"24\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"26\" y=\"41\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"66\" y=\"41\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"37\" y=\"57\" width=\"10\" height=\"8\" rx=\"1.6\"/><rect x=\"55\" y=\"57\" width=\"10\" height=\"8\" rx=\"1.6\"/></g>",
+    "source": {
+      "phrase": "four states",
+      "path": "/quantum-chain/figures.html#fig-3"
+    }
+  },
+  {
+    "section": "step-5-numbers",
+    "slug": "phase",
+    "anchor": "lab-turn",
+    "link": "Turn the dial",
+    "topic": "Complex phase",
+    "title": "Why a quarter turn acts like i",
+    "text": "Multiplying by i turns a pointer a quarter turn. Do it twice and the pointer reverses, just as i² = −1. Our first score gives the horizontal position. To find the height, prepare the same rings again, turn them once against the fixed reference and repeat the test.",
+    "art": "<circle class=\"qn-dash\" cx=\"51\" cy=\"44\" r=\"29\"/><path d=\"M80 44A29 29 0 0 0 51 15L57 10M51 15L57 20M51 44H80M51 44V15\"/><circle class=\"qn-dot\" cx=\"51\" cy=\"44\" r=\"3.6\"/>",
+    "source": {
+      "phrase": "Multiplying by i",
+      "path": "/quantum-chain/k3.html#quarter-turn-sources"
+    }
+  },
+  {
+    "section": "step-6-holds",
+    "slug": "overlap",
+    "anchor": "inner-product",
+    "link": "Run both comparisons",
+    "topic": "The inner product",
+    "title": "Two costs locate one point in the complex plane",
+    "text": "Our first run cost 3ε. After the turn, 00 · 01 becomes 10 · 00. One bit matches 00 · 11, so this run costs 1ε. Subtract two from each count to get S = 1 and T = −1. The turn sends (x, y) to (−y, x), so the height is −T. The inner product is S − iT = 1 + i.",
+    "art": "<path class=\"qn-dash\" d=\"M10 52H93M39 8V76M39 21H70V52\"/><path d=\"M39 52H70V21ZM39 52L70 21\"/><circle class=\"qn-dot\" cx=\"70\" cy=\"21\" r=\"4.5\"/>",
+    "source": {
+      "phrase": "inner product",
+      "path": "/quantum-chain/k3.html#overlap-proof"
+    }
+  },
+  {
+    "section": "step-7-places",
+    "slug": "interference",
+    "anchor": "link-test",
+    "link": "Change a link",
+    "topic": "Interference",
+    "title": "When can two alternatives cancel?",
+    "text": "On the grid we supply, a change along one path can light a dark detector. What if we also keep a record of which path the signal took? When the paths leave the same record, opposite amplitudes can cancel. When a record tells them apart, their weights add separately.",
+    "art": "<path class=\"qn-dash\" d=\"M12 41Q51 -12 90 41Q51 94 12 41Z\"/><path d=\"M51 41H17L24 34M17 41L24 48M51 41H85L78 34M85 41L78 48\"/><circle class=\"qn-dot\" cx=\"51\" cy=\"41\" r=\"4.5\"/>",
+    "source": {
+      "phrase": "opposite amplitudes can cancel",
+      "path": "/quantum-chain/figures.html#fig-7"
+    }
+  },
+  {
+    "section": "step-8-joint",
+    "slug": "joint",
+    "anchor": "step-8-joint",
+    "link": "Explore the joint system",
+    "topic": "Two parts together",
+    "title": "Both parts share the same i",
+    "text": "Take two parts of one system, each with at least two data rings. We can measure them in either order. Their measurements share the same i and generate the tensor product. A local operation preserves positivity even with an untouched reference of any allowed size. That’s complete positivity. How independently prepared systems combine remains open.",
+    "art": "<rect x=\"24\" y=\"14\" width=\"54\" height=\"54\" rx=\"6\"/><path d=\"M24 41H78M51 14V68\"/><g class=\"qn-dot\"><circle cx=\"38\" cy=\"27\" r=\"4\"/><circle cx=\"64\" cy=\"27\" r=\"4\"/><circle cx=\"38\" cy=\"55\" r=\"4\"/><circle cx=\"64\" cy=\"55\" r=\"4\"/></g>",
+    "source": {
+      "phrase": "tensor product",
+      "path": "/quantum-chain/k4.html#k4"
+    },
+    "further": {
+      "phrase": "complete positivity",
+      "path": "/quantum-chain/far-end.html#k5"
+    }
+  },
+  {
+    "section": "questions",
+    "slug": "trace",
+    "anchor": "questions",
+    "link": "See the full result",
+    "topic": "The trace rule",
+    "title": "What fraction of the cost belongs to one outcome?",
+    "text": "We started by charging ε for one new mark. Now we can say how a whole experiment divides its cost among outcomes. For a state described by the density matrix ρ and an outcome represented by the positive operator E, the trace tr(ρE) gives that outcome’s share. Why should it also predict how often we see that outcome? That remains open.",
+    "art": "<path d=\"M29 14H20V68H29M73 14H82V68H73\"/><g class=\"qn-dot\"><rect x=\"30\" y=\"19\" width=\"11\" height=\"10\" rx=\"2\"/><rect x=\"45\" y=\"36\" width=\"11\" height=\"10\" rx=\"2\"/><rect x=\"60\" y=\"53\" width=\"11\" height=\"10\" rx=\"2\"/></g><path class=\"qn-dash\" d=\"M47 24H69M33 58H52\"/>",
+    "source": {
+      "phrase": "trace tr(ρE)",
+      "path": "/quantum-chain/far-end.html#closing"
+    }
+  }
+]

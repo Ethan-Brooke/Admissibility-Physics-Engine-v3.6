@@ -104,6 +104,14 @@ assert len(tour['steps']) == 8 and len(tour['ring']['stages']) == 6
 assert tour['steps'] == home_ld['mainEntity']['itemListElement']
 assert [v['url'] for v in tour['demonstrations']] == [v['url'] for v in home_ld['hasPart']]
 assert len(tour['demonstrations']) == 18
+notes=tour['quantumNotes']
+assert notes['url']==BASE+'/#quantum-notes' and 'quantum-notes' in front.ids
+assert len(notes['items'])==len(set(v['url'] for v in notes['items']))==13
+for item in notes['items']:
+    for target in (item['url'],item['example']):
+        fragment=urlparse(target).fragment
+        assert fragment in front.ids and '#'+fragment in front.links, target
+    assert item['name'] and item['description']
 assert 'inner-product' in front.ids and '#inner-product' in front.links
 assert tour['quantumChain']['innerProduct']==BASE+'/#inner-product'
 assert sum(v['url']==BASE+'/#inner-product' for v in tour['demonstrations']) == 1

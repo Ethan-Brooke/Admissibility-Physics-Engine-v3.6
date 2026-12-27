@@ -1374,3 +1374,92 @@ body,#walkthrough .gallery,#walkthrough,#walkthrough .finals figure{background:#
  #inner-product.ip-ready .ip-paper{display:block}
  #inner-product .ip-live,#inner-product .ip-hint{display:none}
 }
+
+/* Quantum Chain notes. One set of summaries, in place or read together. */
+#walkthrough{--qn-ink:#332057;--qn-link:#593492;--qn-color:#744ab4;--qn-tint:#f1ebfc;--qn-rule:#d5c5ee}
+#walkthrough :is(.qn-card,#quantum-notes){color:var(--qn-ink);background:var(--qn-tint);scroll-margin-top:18px}
+#walkthrough :is(.qn-card,#quantum-notes):focus{outline:none}
+#walkthrough :is(.qn-card,#quantum-notes):focus-visible{outline:2px solid var(--qn-color);outline-offset:3px}
+#walkthrough #quantum-notes{
+ display:grid;grid-template-columns:36px 1fr auto;gap:20px;align-items:center;
+ margin:22px auto 0;padding:17px clamp(16px,2.3vw,30px);border-radius:12px;
+ font:450 16px/1.43 var(--sans)
+}
+#quantum-notes>svg{width:36px;color:var(--qn-color)}
+#quantum-notes strong{display:block;font-size:18px;line-height:1.3;font-weight:600;margin-bottom:3px;letter-spacing:-.016em}
+#walkthrough #quantum-notes>a{min-height:44px;display:inline-flex;gap:10px;align-items:center;justify-content:center;
+ font:550 15px/1.3 var(--sans);color:#fff;background:var(--qn-link);padding:9px 16px;border-radius:9px;white-space:nowrap}
+#walkthrough #quantum-notes>a:hover{background:#40246b}
+#walkthrough #quantum-notes .qn-short{display:none}
+#walkthrough .qn-card{
+ border-radius:3px 14px 14px 3px;border-inline-start:4px solid var(--qn-color);
+ display:grid;grid-template-columns:clamp(102px,12vw,158px) minmax(0,1fr);align-items:center;
+ column-gap:clamp(20px,3vw,44px);margin:clamp(26px,3vw,42px) auto 0;
+ padding:clamp(20px,2.2vw,30px) clamp(24px,3.4vw,46px) 12px clamp(18px,2.6vw,34px);
+ break-inside:avoid
+}
+html:has(#quantum-notes:target),html:has(.qn-card:target){scroll-behavior:auto}
+#walkthrough .qn-card:target{box-shadow:0 0 0 1px #bba4e1}
+#walkthrough .qn-card>:where(:not(.qn-sketch)){grid-column:2}
+#walkthrough .qn-sketch{grid-column:1;grid-row:1/5;justify-self:center;width:min(100%,132px);display:block;color:var(--qn-color)}
+#walkthrough .qn-dot{fill:currentColor;stroke:none}
+#walkthrough .qn-dash{stroke-dasharray:3 5;opacity:.63;stroke-width:1.6}
+#walkthrough .qn-card .qn-head{display:flex;align-items:center;gap:17px}
+#walkthrough .qn-head a{font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;padding:6px 0;margin:-6px 0;color:var(--qn-link)}
+#walkthrough .qn-position{display:flex;align-items:center;gap:4px}
+#walkthrough .qn-position i{display:block;width:5px;height:5px;border-radius:50%;background:#c5b2e5}
+#walkthrough .qn-position i:has(~ .qn-here){background:#8760bc}
+#walkthrough .qn-position .qn-here{width:12px;background:var(--qn-link);border-radius:3px}
+#walkthrough .qn-card h4{font:600 clamp(22px,2vw,29px)/1.17 var(--serif);letter-spacing:-.028em;color:var(--qn-ink);margin:9px 0 7px;text-wrap:balance}
+#walkthrough .qn-card p{font:400 clamp(17px,1.37vw,19px)/1.53 var(--sans);color:#372d4a;margin:0;max-width:79ch}
+#walkthrough .qn-card p a{font-weight:500;color:#572d88;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a58cc5}
+#walkthrough .qn-card p a:hover{color:#341867;text-decoration-color:currentColor}
+#walkthrough .qn-card .qn-math{white-space:nowrap;font-variant-numeric:tabular-nums}
+#walkthrough .qn-actions{margin-top:15px;border-top:1px solid var(--qn-rule);display:flex;align-items:center;justify-content:space-between;gap:0 20px;flex-wrap:wrap}
+#walkthrough .qn-actions a,#walkthrough #walk-map .qn-index{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:550 15px/1.3 var(--sans);color:var(--qn-link)}
+#walkthrough .qn-actions .qn-next span{font-weight:400;color:#655779}
+#walkthrough .qn-actions .qn-next span::after{content:" ·"}
+#walkthrough :is(.qn-head,.qn-actions) a:hover,#walkthrough #walk-map .qn-index:hover{color:#341867;text-decoration:underline;text-underline-offset:4px}
+#walkthrough :is(.qn-actions,#quantum-notes) a i{font-style:normal;font-size:1.2em}
+#walkthrough :is(.qn-card,#quantum-notes) a:focus-visible{outline-color:var(--qn-link);outline-offset:3px}
+@media screen{
+ /* Optional notes-only route. Changing the hash restores the full walkthrough. */
+ #walkthrough #quantum-notes:target .qn-full,#quantum-notes:target~.slide>:not(.qn-card),#walkthrough #quantum-notes:target~.slide .qn-next{display:none!important}
+ #walkthrough #quantum-notes:target span.qn-short{display:inline}
+ #walkthrough #quantum-notes:target a.qn-short{display:inline-flex}
+ #walkthrough.long #quantum-notes:target~.slide{display:block;margin:0;padding:0;border:0;min-height:0}
+ #walkthrough #quantum-notes:target~.slide .qn-card{margin:18px auto 0}
+
+}
+@media(max-width:900px){
+ #walkthrough #quantum-notes{grid-template-columns:28px 1fr;gap:8px 14px}
+ #quantum-notes>svg{width:28px;align-self:start;margin-top:3px}
+ #walkthrough #quantum-notes>a{grid-column:2;justify-self:start}
+ #walkthrough .qn-card{grid-template-columns:80px 1fr;gap:0 18px}
+ #walkthrough .qn-card .qn-actions{grid-column:1/-1}
+ #walkthrough .qn-sketch{grid-row:1/4}
+}
+@media(max-width:630px){
+ #walkthrough #quantum-notes{font-size:15px;line-height:1.43;grid-template-columns:24px minmax(0,1fr);gap:10px 12px;margin-top:16px}
+ #quantum-notes>svg{width:24px}
+ #walkthrough #quantum-notes>a{font-size:14px;white-space:normal;padding:9px 12px}
+ #walkthrough .qn-card{padding:19px 17px 8px;grid-template-columns:1fr auto;column-gap:10px}
+ #walkthrough .qn-card .qn-head{grid-column:1;grid-row:1;flex-wrap:wrap;gap:8px 14px}
+ #walkthrough .qn-sketch{grid-column:2;grid-row:1;width:58px}
+ #walkthrough .qn-card h4,#walkthrough .qn-card p{grid-column:1/-1}
+ #walkthrough .qn-card h4{margin:10px 0 9px;font-size:23px}
+ #walkthrough .qn-card p{font-size:16.5px}
+ #walkthrough .qn-actions{margin-top:12px;gap:0 10px}
+ #walkthrough .qn-actions a{font-size:14px;gap:6px}
+ #walkthrough .qn-position{gap:3px}
+ #walkthrough .qn-head a{font-size:11.5px}
+ #walkthrough .qn-actions .qn-next span{display:none}
+ #walkthrough .qn-actions .qn-next:before{content:"Next ·";font-size:13px;font-weight:400}
+ #walkthrough .qn-actions .qn-next{margin-left:auto}
+}
+@media print{
+ #walkthrough #quantum-notes,#walkthrough .qn-card .qn-actions{display:none}
+ #walkthrough .qn-card{padding:4mm 6mm;margin:4mm auto 0;border:1px solid var(--qn-rule);grid-template-columns:16mm 1fr;column-gap:4mm}
+ #walkthrough .qn-card h4{font-size:14pt}
+ #walkthrough .qn-card p{font-size:11pt}
+}

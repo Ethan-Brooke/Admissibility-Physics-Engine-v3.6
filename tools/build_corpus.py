@@ -145,6 +145,46 @@ def build_reading_room():
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':PAGE_UPDATES.get(BASE+'/reading-room.html',DATE),'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
     (ROOT/'reading-room.html').write_text(page('Reading Room | All 73 Admissibility Physics Publications','The complete published APF corpus by Ethan Brooke: 43 main works, 29 technical supplements, and one application note. Read PDFs, abstracts, and citations.',BASE+'/reading-room.html',body,schema,script='<script src="/assets/reading-room.js" defer></script>'),encoding='utf-8')
 
+def add_quantum_notes(tour):
+    """The illustrated route and the notes-only view share a single set of anchors."""
+    notes=json.loads((ROOT/'tools/quantum_notes.json').read_text(encoding='utf8'))
+    sections=re.findall(r'<section class="slide(?: origin| end)?" id="([^"]+)"',tour)
+    assert [note['section'] for note in notes]==sections
+    assert len({note['slug'] for note in notes})==len(notes)
+    links=[]
+    for idx,item in enumerate(notes):
+        slug='chain-'+item['slug']
+        anchor=item['anchor']
+        marker='<!-- quantum-note:'+item['section']+' -->'
+        assert tour.count(marker)==1 and 'id="'+anchor+'"' in tour, marker
+        links.append(dict(name=item['title'],description=item['text'],url=BASE+'/#'+slug,example=BASE+'/#'+anchor))
+        copy=e(item['text'])
+        for field in ('source','further'):
+            if field not in item:
+                continue
+            phrase=e(item[field]['phrase'])
+            source=item[field]['path']
+            assert copy.count(phrase)==1 and source.startswith('/quantum-chain/')
+            copy=copy.replace(phrase,f'<a href="{e(source)}">{phrase}</a>')
+            links[-1].setdefault('sources',[]).append(BASE+source)
+        for expression in ('00 → 10 → 11 → 01 → 00','00 · 01','00 · 11','10 · 00','S − iT = 1 + i','S = 1','T = −1','3 − 2 = +1','(x, y)','(−y, x)','i² = −1'):
+            copy=copy.replace(expression,f'<span class="qn-math">{expression}</span>')
+        if idx+1<len(notes):
+            following=notes[idx+1]
+            next_link=f'<a class="qn-next" href="#chain-{following["slug"]}"><span>Next note</span> {e(following["topic"])} <i aria-hidden="true">→</i></a>'
+        else:
+            next_link='<a class="qn-proof" href="/quantum-chain/#proof">Read the proof summary <i aria-hidden="true">→</i></a>'
+        positions=''.join('<i class="qn-here"></i>' if j==idx else '<i></i>' for j in range(len(notes)))
+        card=f'''<div class="qn-card" id="{slug}" tabindex="-1" role="group" aria-labelledby="{slug}-title">
+ <svg class="qn-sketch" aria-hidden="true" viewBox="0 0 102 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">{item["art"]}</svg>
+ <div class="qn-head"><a href="#quantum-notes" aria-label="Quantum Chain, note {idx+1} of {len(notes)}. Read all notes together">Quantum Chain</a><span class="qn-position" aria-hidden="true">{positions}</span></div>
+ <h4 id="{slug}-title">{e(item["title"])}</h4>
+ <p>{copy}</p>
+ <div class="qn-actions"><a class="qn-back" href="#{anchor}"><i aria-hidden="true">↖</i> {e(item["link"])}</a>{next_link}</div>
+</div>'''
+        tour=tour.replace(marker,card)
+    return tour,links
+
 def build_home():
     p0=next(x for x in ITEMS if x['slug']=='paper-0')
     latest=sorted(ITEMS,key=lambda x:x['publication_date'],reverse=True)[:4]
@@ -155,6 +195,7 @@ def build_home():
 <section class="band" id="engine"><div class="wrap section split"><div><p class="eyebrow">Code and reproducibility</p><h2>Read the arguments.<br>Inspect the implementation.</h2></div><div><p>The public engine repository accompanies the research. The published Engine paper documents its release context. Written arguments, executable checks, and machine-checked statements are distinct forms of evidence.</p><div class="actions"><a class="button" href="https://github.com/Ethan-Brooke/APF-Engine">Open the code repository ↗</a><a href="/papers/paper-21/">Read the Engine paper →</a></div></div></div></section>
 <section class="wrap section split" id="about"><div><p class="eyebrow">About the author</p><h2>Ethan Brooke<br><span class="cyan">E. S. Brooke</span></h2><p>Independent Researcher<br>San Anselmo, California, USA</p></div><div><p>The Reading Room brings the published Admissibility Physics corpus together in one place. Each page provides the edition DOI, publication date, license, and a freely readable PDF.</p><p>For questions about the work, contact <a href="mailto:brooke.ethan@gmail.com">brooke.ethan@gmail.com</a>.</p><div class="profile-links"><a href="https://orcid.org/0009-0001-2261-4682">ORCID ↗</a><a href="https://openalex.org/A5134431994">OpenAlex ↗</a><a href="https://www.semanticscholar.org/author/Ethan-Brooke/91664375">Semantic Scholar ↗</a><a href="https://scholar.google.com/citations?user=nghp6kAAAAAJ">Google Scholar ↗</a></div></div></section>'''
     tour = (ROOT/'tools/home_walkthrough.html').read_text(encoding='utf-8')
+    tour,notes = add_quantum_notes(tour)
     assert intro.count('<!-- home-walkthrough -->') == 1
     viewer = (ROOT/'tools/home_viewer.html').read_text(encoding='utf8')
     intro = intro.replace('<!-- inline-viewer -->',viewer)
@@ -225,6 +266,7 @@ def build_home():
             'claims':BASE+'/quantum-chain/#proof','construction':BASE+'/quantum-chain/calls.html#example',
             'recordCosts':BASE+'/#record-growth','innerProduct':BASE+'/#inner-product','experiment':BASE+'/#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
         'steps':sequence['itemListElement'],
+        'quantumNotes':{'url':BASE+'/#quantum-notes','items':notes},
         'demonstrations':[{'name':part['name'],'url':part['url']} for part in parts],
         'ring':{'url':BASE+'/#two-memories','stages':captions,
                 'E4':{'url':e4_link,'minimum':e4_summary,'uniqueness':unique,
