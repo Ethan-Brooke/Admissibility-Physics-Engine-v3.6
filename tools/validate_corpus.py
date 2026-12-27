@@ -2,6 +2,7 @@
 import hashlib, json, pathlib, re, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
+from modulator_assets import MODULATOR_ALIASES
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE='https://admissibilityphysics.com'
 data=json.loads((ROOT/'corpus.json').read_text(encoding='utf-8'))
@@ -159,3 +160,16 @@ for target in docs[ROOT/'start-here.html'].links:
         local = local/'index.html'
     assert f'id="{anchor}"' in local.read_text(encoding='utf-8'), target
 print('Start Here template and walkthrough links: PASS')
+
+# Old embeds and saved links should never fall back to the earlier modulator.
+for source, aliases in MODULATOR_ALIASES.items():
+    artwork = (ROOT/source).read_bytes()
+    if source.endswith('.svg'):
+        edges = [el.attrib['data-edge'] for el in ET.fromstring(artwork).iter() if 'data-edge' in el.attrib]
+        assert sorted(edges) == sorted('80 84 70 64 01 02 43 45 21 35 16 57 23 32 67 76'.split()), source
+    for alias in aliases:
+        assert (ROOT/alias).read_bytes() == artwork, alias
+for path in ['index.html', 'quantum-chain/illustrated/index.html']:
+    page = (ROOT/path).read_text(encoding='utf-8')
+    assert '/assets/e4-memories.svg' in page and 'Original circular drawing' not in page, path
+print('Modulator connections and previous image URLs: PASS')

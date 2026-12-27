@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import date
 import hashlib, html, json, re, xml.etree.ElementTree as ET
 from urllib.parse import quote
+from modulator_assets import MODULATOR_ALIASES
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://admissibilityphysics.com'
@@ -274,6 +275,13 @@ def build_reader_routes():
     body='<header class="hero"><div class="wrap"><p class="eyebrow">Published corpus · topic routes</p><h1>Follow a question<br><span class="cyan">through the papers.</span></h1><p class="lede">Choose a subject to reach its published main papers and companion works. Topics organize the reading; each source carries its own hypotheses and conclusions.</p><p>'+links+'</p><p><a href="/start-here.html">New to the programme? Start with the reading guide →</a></p></div></header>'+''.join(sections)
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/topics.html','url':BASE+'/topics.html','name':'Admissibility Physics topics','dateModified':PAGE_UPDATES[BASE+'/topics.html'],'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ROUTES['papers']),'itemListElement':[{'@type':'ListItem','position':i+1,'url':next(d['url'] for d in p['documents'] if d['family']=='main'),'name':p['title']} for i,p in enumerate(ROUTES['papers'])]}}
     (ROOT/'topics.html').write_text(page('Topics | Admissibility Physics','Browse all published APF paper families by topic, with exact editions, technical supplements and companion notes.',BASE+'/topics.html',body,schema),encoding='utf-8')
+
+for source, aliases in MODULATOR_ALIASES.items():
+    artwork = (ROOT/source).read_bytes()
+    for alias in aliases:
+        target = ROOT/alias
+        if not target.exists() or target.read_bytes() != artwork:
+            target.write_bytes(artwork)
 
 for item in ITEMS: write_paper(item)
 build_reading_room(); build_home(); build_reader_routes()
