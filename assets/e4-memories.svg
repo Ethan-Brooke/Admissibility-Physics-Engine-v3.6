@@ -1,0 +1,204 @@
+<svg id="rg-network" viewBox="0 0 440 414" role="img" aria-labelledby="rg-name rg-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rg-name">Two memories connected by a twisted return path</title>
+<desc id="rg-desc">At A, a and gates 1, 3 and 7 are marked. Upper memory 0, 4, 2, 3. Lower memory 1, 5, 6, 7. The return wires go from 7 to 0 and 6 to 4. Read p at 3 and f at 7.</desc>
+<rect width="440" height="414" rx="16" fill="#0d1e30"/>
+<g data-e4="rg" pointer-events="none">
+<g data-memory="upper">
+<rect x="61" y="62" width="318" height="141" rx="18" stroke="#a2f1d5" stroke-opacity="0.24" fill="#a2f1d5" fill-opacity="0.035">
+</rect>
+<text x="220" y="99" fill="#a2f1d5" text-anchor="middle" style="font:600 17px system-ui, sans-serif">UPPER</text>
+</g>
+<g data-memory="lower">
+<rect x="34" y="210" width="372" height="141" rx="18" stroke="#91d3ff" stroke-opacity="0.24" fill="#91d3ff" fill-opacity="0.095">
+</rect>
+<text x="220" y="247" fill="#91d3ff" text-anchor="middle" style="font:600 17px system-ui, sans-serif">LOWER</text>
+</g>
+<g id="rg-wires">
+<g data-edge="16">
+<g data-source="1" data-target="6" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M104 264 L135 290" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(135 290) rotate(39.986799811878385)">
+</path>
+</g>
+</g>
+<g data-edge="21">
+<g data-source="2" data-target="1" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M136 190 L105 216" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(105 216) rotate(140.01334064122292)">
+</path>
+</g>
+</g>
+<g data-edge="23">
+<g data-source="2" data-target="3" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M196 159 H239" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(239 159) rotate(0)">
+</path>
+</g>
+</g>
+<g data-edge="32">
+<g data-source="3" data-target="2" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M241 175 H196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(196 175) rotate(180)">
+</path>
+</g>
+</g>
+<g data-edge="35">
+<g data-source="3" data-target="5" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M306 192 L335 216" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(335 216) rotate(39.61035147721574)">
+</path>
+</g>
+</g>
+<g data-edge="43">
+<g data-source="4" data-target="3" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M315 117 L298 141" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(298 141) rotate(125.31124316548646)">
+</path>
+</g>
+</g>
+<g data-edge="45">
+<g data-source="4" data-target="5" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M339 117 L359 216" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(359 216) rotate(78.57922055987027)">
+</path>
+</g>
+</g>
+<g data-edge="57">
+<g data-source="5" data-target="7" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M336 264 L307 289" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(307 289) rotate(139.2366459684493)">
+</path>
+</g>
+</g>
+<g data-edge="67">
+<g data-source="6" data-target="7" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M196 307 H239" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(239 307) rotate(0)">
+</path>
+</g>
+</g>
+<g data-edge="70">
+<g data-source="7" data-target="0" stroke="#91d3ff" stroke-width="4.4">
+<path d="M277 342 V352 Q277 366 263 366 H37 Q21 366 21 350 V109 Q21 93 37 93 H72" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(72 93) rotate(0)">
+</path>
+</g>
+</g>
+<g data-edge="76">
+<g data-source="7" data-target="6" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M241 323 H196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(196 323) rotate(180)">
+</path>
+</g>
+</g>
+<g data-edge="80">
+<g data-source="8" data-target="0" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M197 42 L139 74" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(139 74) rotate(151.1134446291083)">
+</path>
+</g>
+</g>
+<g data-edge="84">
+<g data-source="8" data-target="4" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M243 42 L301 74" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(301 74) rotate(28.886555370891728)">
+</path>
+</g>
+</g>
+<g data-edge="02">
+<g data-source="0" data-target="2" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M125 117 L144 143" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(144 143) rotate(53.84159736829267)">
+</path>
+</g>
+</g>
+<g data-edge="01">
+<g data-source="0" data-target="1" stroke="#a4c0d5" stroke-width="2.35">
+<path d="M101 117 L81 216" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(81 216) rotate(101.42120791511924)">
+</path>
+</g>
+</g>
+<g data-edge="64">
+<path d="M163 339 V377 Q163 393 179 393 H403 Q419 393 419 377 V109 Q419 93 403 93 H368" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#0d1e30" stroke-width="15">
+</path>
+<g data-source="6" data-target="4" stroke="#91d3ff" stroke-width="4.4">
+<path d="M163 339 V377 Q163 393 179 393 H403 Q419 393 419 377 V109 Q419 93 403 93 H368" fill="none" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(368 93) rotate(180)">
+</path>
+</g>
+</g>
+</g>
+<g id="rg-nodes">
+<g id="rg-node-0" data-index="0" transform="translate(105 93)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#0d1e30" stroke="#a2f1d5" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#a2f1d5" text-anchor="middle" style="font:650 26px system-ui, sans-serif">0</text>
+</g>
+<g id="rg-node-1" data-index="1" transform="translate(77 241)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#91d3ff" stroke="#91d3ff" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#0d1e30" text-anchor="middle" style="font:650 26px system-ui, sans-serif">1</text>
+</g>
+<g id="rg-node-2" data-index="2" transform="translate(163 167)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#0d1e30" stroke="#a2f1d5" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#a2f1d5" text-anchor="middle" style="font:650 26px system-ui, sans-serif">2</text>
+</g>
+<g id="rg-node-3" data-index="3" transform="translate(277 167)">
+<rect x="-33" y="-24" width="66" height="48" rx="12" fill="#0d1e30" stroke="#a2f1d5" stroke-width="1.7">
+</rect>
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#a2f1d5" stroke="#a2f1d5" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#0d1e30" text-anchor="middle" style="font:650 26px system-ui, sans-serif">3</text>
+<text x="54" y="6" fill="#a2f1d5" text-anchor="middle" style="font:italic 25px Georgia, serif">p</text>
+</g>
+<g id="rg-node-4" data-index="4" transform="translate(335 93)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#0d1e30" stroke="#a2f1d5" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#a2f1d5" text-anchor="middle" style="font:650 26px system-ui, sans-serif">4</text>
+</g>
+<g id="rg-node-5" data-index="5" transform="translate(363 241)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#0d1e30" stroke="#91d3ff" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#91d3ff" text-anchor="middle" style="font:650 26px system-ui, sans-serif">5</text>
+</g>
+<g id="rg-node-6" data-index="6" transform="translate(163 315)">
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#0d1e30" stroke="#91d3ff" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#91d3ff" text-anchor="middle" style="font:650 26px system-ui, sans-serif">6</text>
+</g>
+<g id="rg-node-7" data-index="7" transform="translate(277 315)">
+<rect x="-33" y="-24" width="66" height="48" rx="12" fill="#0d1e30" stroke="#91d3ff" stroke-width="1.7">
+</rect>
+<rect x="-28" y="-19" width="56" height="38" rx="9" fill="#91d3ff" stroke="#91d3ff" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#0d1e30" text-anchor="middle" style="font:650 26px system-ui, sans-serif">7</text>
+<text x="54" y="6" fill="#91d3ff" text-anchor="middle" style="font:italic 25px Georgia, serif">f</text>
+</g>
+<g id="rg-node-a" data-index="8" transform="translate(220 29)">
+<rect x="-28" y="-19" width="56" height="38" rx="21" fill="#ffcf82" stroke="#ffcf82" stroke-width="2.5">
+</rect>
+<text x="0" y="9" fill="#0d1e30" text-anchor="middle" style="font:italic 600 30px Georgia, serif">a</text>
+</g>
+</g>
+<g id="rg-motion">
+</g>
+</g>
+</svg>

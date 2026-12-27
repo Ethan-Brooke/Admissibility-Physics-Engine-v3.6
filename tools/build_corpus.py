@@ -29,6 +29,8 @@ for path in ('/start-here.html','/reading-room.html','/topics.html','/papers/pap
 PAGE_UPDATES.update({BASE+path: QC['updated'] for path in ('/', '/reading-room.html', '/papers/paper-5/', '/papers/paper-5-supplement/')})
 PAGE_UPDATES.update({p['url']: QC['updated'] for p in QC['pages']})
 PAGE_UPDATES[BASE+'/start-here.html'] = PAGE_UPDATES[BASE+'/topics.html'] = '2026-12-24'
+for path in ('/', '/quantum-chain/illustrated/', '/quantum-chain/figures.html'):
+    PAGE_UPDATES[BASE+path] = max(PAGE_UPDATES[BASE+path], '2026-12-26')
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
 WALK_DESCRIPTION = 'Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
@@ -68,6 +70,8 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
         js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
         extra += (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
         extra += f'<link rel="stylesheet" href="/assets/apf-home.css?v={css}">'
+        ring_js = hashlib.sha256((ROOT/'assets/apf-modulator.js').read_bytes()).hexdigest()[:12]
+        script += f'<script defer src="/assets/apf-modulator.js?v={ring_js}"></script>'
         tour_js = hashlib.sha256((ROOT/'assets/apf-walkthrough.js').read_bytes()).hexdigest()[:12]
         script += f'<script defer src="/assets/apf-walkthrough.js?v={tour_js}"></script>'
 
@@ -215,6 +219,8 @@ def build_home():
                 'E4':{'url':e4_link,'minimum':e4_summary,'uniqueness':unique,
                       'criteria':[plain(t) for t in re.findall(r'<p(?: class="e4-cycle"[^>]*)?>(.*?)</p>',evidence,re.S)[:4]],
                       'sources':refs},
+                'drawing':BASE+'/assets/e4-memories.svg',
+                'memories':{'upper':[0,4,2,3],'lower':[1,5,6,7],'returnWires':[[7,0],[6,4]],'outputs':{'p':3,'f':7}},
                 'circuit':BASE+'/quantum-chain/figures.html#fig-2','waveforms':BASE+'/#lab-ring',
                 'grid':BASE+'/#step-7-places'},
         'quarterTurn':{'url':turn_part['url'],'sources':turn_refs,'explanation':turn_url,

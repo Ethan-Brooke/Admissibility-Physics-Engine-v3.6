@@ -754,10 +754,10 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "url": "https://admissibilityphysics.com/assets/apf-ring-share.png",
+          "url": "https://admissibilityphysics.com/assets/apf-twist-share.png",
           "width": 1200,
           "height": 630,
-          "caption": "Two memories, eight marks, one ring. Arrows show how the two pairs of gates connect around the center input."
+          "caption": "Two memories, one twist. Input a is at the top. The return wires lead from 7 to 0 and from 6 to 4."
         },
         "teaches": [
           "Boolean inversion",

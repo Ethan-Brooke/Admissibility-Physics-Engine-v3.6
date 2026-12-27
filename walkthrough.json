@@ -1,7 +1,7 @@
 {
   "title": "From distinction to physics",
   "url": "https://admissibilityphysics.com/#walkthrough",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "description": "Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.",
   "language": "en",
   "author": "Ethan Brooke",
@@ -134,12 +134,12 @@
   "ring": {
     "url": "https://admissibilityphysics.com/#two-memories",
     "stages": [
-      "Two loops can remember. Start on the right. When 3 is marked it keeps 2 clear, and 2 lets 3 stay marked. The pair on the left can hold a choice of its own.",
-      "Who sets 0 and 4? Gates 0 and 4 both read the center input a. Gate 0 also reads 7, and 4 reads 6. The left pair can now influence the right.",
-      "Close the return path. Gate 1 reads 0 and 2, then feeds 6. Gate 5 reads 4 and 3, then feeds 7. Now the right pair can influence the left.",
-      "First flip · the right pair. We clear a. Gate 7 keeps 0 clear, but 4 can now light up. Watch 3 switch off and 2 switch on. The left pair holds.",
-      "Second flip · the left pair. We mark a again. Gate 4 goes dark, 5 lights up and the left pair switches. The input is back where it began. Both memories have changed.",
-      "One ring at one site. Keep your eye on the gold circle. It encloses all eight gates. The six bright links lead to the nearest sites along the three axes of our grid."
+      "Two memories. In the upper pair, 3 keeps 2 clear. That lets 3 stay marked. The lower pair, 6 and 7, can hold its own choice.",
+      "One shared input. Input a feeds 0 and 4. Gate 0 leads to 2. Gate 4 leads to 3. Now we can connect the two memories.",
+      "One twist. Gates 1 and 5 pass the signals down. Follow the two heavy wires back up. Gate 7 feeds 0 and 6 feeds 4. The wires cross without joining.",
+      "First flip · the upper pair. Clear a. Gate 7 keeps 0 clear, so only 4 lights up. Watch 3 go dark and 2 light up. The upper pair now holds the reverse of the lower pair.",
+      "Second flip · the lower pair. Mark a again. Gate 4 clears and 5 lights up. Now 7 goes dark and 6 lights up. The lower pair has copied the upper one. Both have reversed.",
+      "One ring at one site. The gold circle encloses all eight gates. In our grid model, the six bright links lead to the nearest sites along three axes."
     ],
     "E4": {
       "url": "https://admissibilityphysics.com/#why-eight",
@@ -177,6 +177,35 @@
           "url": "https://doi.org/10.5281/zenodo.25621419"
         }
       ]
+    },
+    "drawing": "https://admissibilityphysics.com/assets/e4-memories.svg",
+    "memories": {
+      "upper": [
+        0,
+        4,
+        2,
+        3
+      ],
+      "lower": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "returnWires": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "outputs": {
+        "p": 3,
+        "f": 7
+      }
     },
     "circuit": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-2",
     "waveforms": "https://admissibilityphysics.com/#lab-ring",

@@ -1051,3 +1051,22 @@ section:not(#occupant){padding-block:clamp(32px,4.2vw,61px) 24px}
 #two-memories #e4-proof summary,#two-memories #ring-transcript summary{list-style-position:inside}
 #two-memories #e4-proof summary::after,#two-memories #ring-transcript summary::after{content:none}
 #two-memories #why-eight #e4-proof .e4-source{font-size:14px;color:#c0d4e5;margin-bottom:1em}
+
+/* Two memories. In the waveform view gold shows the current transfer.
+   The return leads keep their weight even when another path is active. */
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network [data-edge] [data-path="dim"]{opacity:.63;stroke-width:2.25}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network :is([data-edge="70"],[data-edge="64"]) [data-path]{opacity:.91;stroke-width:4.4}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network [data-edge] [data-path="live"]{opacity:1;stroke-width:4;stroke:#ffda8d}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network [data-edge] [data-path="other"]{opacity:.88;stroke-width:2.6}
+:is(#walkthrough #lab-ring,#ring) #rg-demo .rg-path-key span+span::before{border-top:4px solid #91d3ff}
+:is(#walkthrough #lab-ring,#ring) #rg-demo .rg-legend i,:is(#walkthrough #lab-pair,#pair) #am-demo .am-legend span::before,:is(#walkthrough #lab-pair,#pair) #am-demo .am-values b{border-radius:4px}
+#am-demo[data-stage="5"] .am-legend span:not(:last-child)::before{border-radius:50%}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network{aspect-ratio:440/414}
+:is(#walkthrough #lab-ring,#ring) #rg-demo .rg-left{min-width:0}
+:is(#walkthrough #lab-pair,#pair) #am-demo .am-values div{white-space:nowrap}
+:is(#walkthrough #lab-pair,#pair) #am-demo .am-values b{font-variant-numeric:tabular-nums}
+#ring .rg-source img,#lab-ring .rg-source img{width:100%;max-width:360px;height:auto}
+
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network [data-edge] [data-path="other"]{stroke:#abcde7}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network :is([data-edge="70"],[data-edge="64"]) [data-path="other"]{stroke:#91d3ff;stroke-width:4.4;opacity:1}
+:is(#walkthrough #lab-ring,#ring) #rg-demo #rg-network [data-edge] [data-path="past"]{opacity:.88}
