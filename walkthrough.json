@@ -13,6 +13,7 @@
     "claims": "https://admissibilityphysics.com/quantum-chain/#proof",
     "construction": "https://admissibilityphysics.com/quantum-chain/calls.html#example",
     "recordCosts": "https://admissibilityphysics.com/#record-growth",
+    "innerProduct": "https://admissibilityphysics.com/#inner-product",
     "experiment": "https://admissibilityphysics.com/#record-test",
     "proofs": "https://admissibilityphysics.com/quantum-chain/calls.html#current"
   },
@@ -126,6 +127,10 @@
     {
       "name": "Can a record stop a turn?",
       "url": "https://admissibilityphysics.com/#record-test"
+    },
+    {
+      "name": "How do two costs give us an inner product?",
+      "url": "https://admissibilityphysics.com/#inner-product"
     },
     {
       "name": "Can two rings stay in step and still go back?",

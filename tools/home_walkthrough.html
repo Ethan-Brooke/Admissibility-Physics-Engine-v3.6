@@ -355,7 +355,7 @@
  </div>
  <div class="eg-bridge">
   <p><strong>Why count records?</strong> In the Quantum Chain we set up a test so each match between two patterns lights one output. Once we’ve recorded every lit output, the cost in units of ε tells us how many positions matched.</p>
-  <a href="/quantum-chain/k3.html#from-calculus">See how two comparisons give a complex inner product →</a>
+  <a href="#inner-product">Watch two comparisons give a complex inner product →</a>
  </div>
 </section>
     <section id="reading-compare" aria-labelledby="compare-h"><h4 id="compare-h">What are we counting?</h4><div class="pair"><figure><div><picture><source media="print" srcset="/assets/walkthrough/26-two-crosses-side-by-side-equal-print-ed76187e33.svg"><img loading="lazy" decoding="async" alt="Two crosses side by side equal one cross." width="360" height="200" src="/assets/walkthrough/26-two-crosses-side-by-side-equal-e67b06f6a4.svg"></picture></div><figcaption><b>What value does repetition give?</b>Write the same mark twice, side by side. Its value stays the same.</figcaption></figure><figure><div><picture><source media="print" srcset="/assets/walkthrough/27-two-aligned-arrows-sum-to-two-print-899977cd0e.svg"><img loading="lazy" decoding="async" alt="Two aligned arrows sum to two, while opposed arrows cancel." width="360" height="200" src="/assets/walkthrough/27-two-aligned-arrows-sum-to-two-819a344e5d.svg"></picture></div><figcaption><b>What is the signed sum?</b>When only the total is recorded, two contributions pointing the same way add. Opposite contributions cancel.</figcaption></figure></div><p>There is also a question about cost. Each place contributes ε the first time it is marked in a run. A signed total of zero does not tell you how many records were kept.</p></section>
@@ -997,6 +997,76 @@
  </div>
  <noscript><p>At 11, recording A costs one unit and blocks the next turn. Asking again still costs one unit in total. Recording B raises the total to two. Begin a fresh run to move freely again.</p></noscript>
 </section>
+<section id="inner-product" aria-labelledby="ip-title">
+ <div class="ip-copy">
+  <div class="ip-kicker">Two rings · Two comparisons</div>
+  <h4 id="ip-title">How do two costs give us an inner product?</h4>
+  <p>We can already <a href="#record-growth">count records</a>. Now use them to compare a pattern we prepare, <i>p</i>, with a target, <i>e</i>. The test gives us one gold mark for each matching bit. Each mark costs ε. Even two zeros count as a match.</p>
+  <p>Four places can hold four marks. We measure agreement from the midpoint, two marks. Subtract two from the number of matches. Three matches score +1. One match scores −1, even though it costs a positive 1ε.</p>
+  <p>The first score, <i>S</i>, gives the horizontal coordinate. For the vertical one, <strong>prepare the same pattern again</strong> with empty records. Turn both data rings a quarter turn, keep the reference fixed and repeat the test for a second score, <i>T</i>.</p>
+  <p class="ip-hint"><strong>Try the mirror.</strong> The first run costs 3ε in both examples. Can you spot which change sends the point below the axis?</p>
+ </div>
+ <div class="ip-live" role="group" aria-labelledby="ip-title" hidden>
+  <div class="ip-cases" role="group" aria-label="Choose a pair of patterns">
+   <button type="button" data-case="0">Example</button><button type="button" data-case="1">Mirror</button><button type="button" data-case="2">Cancellation</button>
+  </div>
+  <div class="ip-pairs">
+   <span class="ip-edit">Tap a pair</span><span>Ring 1</span><span>Ring 2</span>
+   <span>Target <i>e</i></span><button type="button" data-pair="0"></button><button type="button" data-pair="1"></button>
+   <span>Prepare <i>p</i></span><button type="button" data-pair="2"></button><button type="button" data-pair="3"></button>
+   <span class="ip-j">Turned <i>Jp</i></span><span class="ip-j" data-turn="0"></span><span class="ip-j" data-turn="1"></span>
+   <span class="ip-draw">Records</span><span data-cells="0"></span><span data-cells="1"></span>
+  </div>
+  <div class="ip-receipts">
+   <div class="ip-row" data-bill="0"><span>First run</span><b>0ε</b><span></span></div>
+   <div class="ip-row" data-bill="1"><span>Turned run</span><b>—</b><span></span></div>
+  </div>
+  <div class="ip-stage">
+   <svg class="ip-plane" viewBox="0 0 208 200" role="img" aria-label="Complex plane. Two scores determine a point.">
+    <g fill="none" stroke="#365063" stroke-width="1">
+     <path d="M36 32H172V168H36ZM70 32V168M138 32V168M36 66H172M36 134H172"/>
+     <path d="M12 100H196M104 8V192M191 96L196 100L191 104M100 13L104 8L108 13" stroke="#90aebe" stroke-width="1.4"/>
+    </g>
+    <g font-size="13" fill="#b9cddd" text-anchor="middle">
+     <text x="35" y="116">−2</text><text x="172" y="116">2</text><text x="91" y="35">2</text><text x="89" y="172">−2</text>
+     <text x="191" y="87" fill="#99ead7">Re</text><text x="122" y="18" fill="#a6d6ff">Im</text>
+    </g>
+    <g data-lines></g>
+   </svg>
+   <div class="ip-lesson">
+    <div class="ip-label"></div>
+    <div class="ip-words"></div>
+    <div class="ip-result"></div>
+   </div>
+  </div>
+  <div class="ip-buttons">
+   <button type="button" data-play>Play</button><button type="button" data-prev>Back</button><button type="button" data-next>Step</button><button type="button" data-clear>Reset</button>
+  </div>
+  <input type="range" min="0" max="13" value="0" step="1" aria-label="Stage of the comparison">
+  <div class="ip-sr" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <div class="ip-paper">
+  <strong>Compare 00 · 01 with the target 00 · 11.</strong>
+  <p>We have three matches. The records cost 3ε and the first score is 3 − 2 = 1. After a quarter turn the preparation is 10 · 00. One position matches, so the new cost is 1ε and the second score is 1 − 2 = −1. The inner product is 1 − i(−1) = 1 + i.</p>
+ </div>
+ <div class="ip-why">
+  <h5>Why the minus sign?</h5>
+  <p>A quarter turn carries a point <i>(x, y)</i> to <i>(−y, x)</i>. If we can only read its horizontal position, the first run tells us <i>x</i> and the turned run tells us <i>−y</i>. That’s why we reverse the sign of the second score.</p>
+  <div class="ip-equation" aria-label="The inner product of e and p equals S minus i times T">
+   <span>⟨e, p⟩ = <b>S</b> − i<em>T</em></span><span class="ip-value"></span>
+  </div>
+  <p>To see why this is an inner product, give the four states of a ring their positions on the unit circle. <strong>00 → 1, 10 → i, 11 → −1, 01 → −i.</strong> On each ring, two matches put the arrows together, one puts them at right angles and zero puts them opposite each other. Their relative direction has real part +1, 0 or −1. Adding these across both rings gives the first score, <i>S</i>.</p>
+  <p>A quarter turn multiplies each relative direction by <i>i</i>. The same count now gives the second score, <i>T</i>. Together they recover the sum of the two relative directions.</p>
+  <div class="ip-check" hidden><div class="ip-small">Check it ring by ring</div><div class="ip-products"></div><div class="ip-sum"></div></div>
+  <p>For each term we conjugate the target’s phase (the bar above it) and multiply by the prepared phase. This is the complex inner product of the two phase vectors. Both scores come from <strong>separate, completed comparisons</strong>. Each starts with empty records and uses the same positive unit cost ε.</p>
+  <details><summary>How does the test turn a match into a mark?</summary>
+   <p>For each ring, choose the rotation that takes its target pair to 11. Apply that rotation to the prepared pair. With target 00 we apply a half turn, so both zeros become ones. With target 11 we leave the pair alone.</p>
+   <p>A target of 10 or 01 needs a quarter turn in one direction or the other. That exchanges the two positions and flips one bit. The highlighted bits show which comparison feeds each record. We save every 1 in the test output, once. The diagram shows what the test does at the end, without timing its internal switches.</p>
+   <p>In general, with <i>n</i> data rings there are 2<i>n</i> places. A completed run costing <i>C</i> gives the score <i>C</i>/ε − <i>n</i>. A negative score simply means fewer than half the positions agreed.</p>
+  </details>
+  <a class="ip-link" href="/quantum-chain/k3.html#from-calculus">Follow the two scores into the Lean proof →</a>
+ </div>
+</section>
 <section class="event-study" id="common-turn" aria-labelledby="common-turn-heading">
  <div class="study-copy"><span class="study-tag"><span>Experiment 02 / 03</span> <i></i> Common rotation</span>
  <h4 id="common-turn-heading" tabindex="-1">Can two rings stay in step and still go back?</h4><p>Start both rings at 00. Flip both inputs, let gate 0 change on each ring, then flip both inputs back before the rings settle. Two gates can now respond. Choose the same one for both rings.</p></div>
@@ -1066,7 +1136,7 @@
 
 <div class="printf"><span>admissibilityphysics.com/quantum-chain</span><span>Research map &nbsp; · &nbsp; Illustrated walkthrough</span></div>
 </section>
-<nav id="walk-map" aria-label="The illustrated outline"><div class="first-toc"><b>Opening</b><a href="#distinction">A distinction</a><a href="#two-circles">Two circles</a><a href="#crossing">Crossing</a><a href="#mobius">The Möbius strip</a></div><div class="maphead"><b>All eight steps</b><a href="#questions">The five research questions →</a></div><div class="chapters"><a href="#step-1-occupant"><span>01</span>Physical systems</a><a href="#step-2-records"><span>02</span>Records</a><a href="#step-3-cost"><span>03</span>Finite capacity</a><a href="#step-4-reentry"><span>04</span>Feedback</a><a href="#step-5-numbers"><span>05</span>Complex numbers</a><a href="#step-6-holds"><span>06</span>Reversible changes</a><a href="#step-7-places"><span>07</span>Space and links</a><a href="#step-8-joint"><span>08</span>Composite systems</a></div><div class="try-them"><b>Animations</b><a href="#lab-occupant">Test the twist</a><a href="#lab-crossing">Compare two marks</a><a href="#lab-re-entry">One mark</a><a href="#lab-pair">Two marks</a><a href="#memory">One bit of memory</a><a href="#two-memories">From pairs to the grid</a><a href="#why-eight">Why eight marks?</a><a href="#lab-ring">The eight-mark ring</a><a href="#lab-turn">The quarter turn</a></div><div class="try-them"><b>Try the experiments</b><a href="#record-growth">How records add up</a><a href="#event-order">Order without a clock</a><a href="#record-test">What a record prevents</a><a href="#common-turn">Two rings turning together</a><a href="#link-test">Interference at a detector</a></div></nav>
+<nav id="walk-map" aria-label="The illustrated outline"><div class="first-toc"><b>Opening</b><a href="#distinction">A distinction</a><a href="#two-circles">Two circles</a><a href="#crossing">Crossing</a><a href="#mobius">The Möbius strip</a></div><div class="maphead"><b>All eight steps</b><a href="#questions">The five research questions →</a></div><div class="chapters"><a href="#step-1-occupant"><span>01</span>Physical systems</a><a href="#step-2-records"><span>02</span>Records</a><a href="#step-3-cost"><span>03</span>Finite capacity</a><a href="#step-4-reentry"><span>04</span>Feedback</a><a href="#step-5-numbers"><span>05</span>Complex numbers</a><a href="#step-6-holds"><span>06</span>Reversible changes</a><a href="#step-7-places"><span>07</span>Space and links</a><a href="#step-8-joint"><span>08</span>Composite systems</a></div><div class="try-them"><b>Animations</b><a href="#lab-occupant">Test the twist</a><a href="#lab-crossing">Compare two marks</a><a href="#lab-re-entry">One mark</a><a href="#lab-pair">Two marks</a><a href="#memory">One bit of memory</a><a href="#two-memories">From pairs to the grid</a><a href="#why-eight">Why eight marks?</a><a href="#lab-ring">The eight-mark ring</a><a href="#lab-turn">The quarter turn</a></div><div class="try-them"><b>Try the experiments</b><a href="#record-growth">How records add up</a><a href="#event-order">Order without a clock</a><a href="#record-test">What a record prevents</a><a href="#inner-product">Two costs and an inner product</a><a href="#common-turn">Two rings turning together</a><a href="#link-test">Interference at a detector</a></div></nav>
 
 <div class="inline-lab zoom-host"><dialog id="zoom" aria-labelledby="large-title"><div class="frame"><div class="bar"><h2 id="large-title"></h2><button id="close" autofocus>Close</button></div><div class="full" tabindex="0"><img id="enlarged" alt=""></div></div></dialog></div><div class="support"><a href="#walkthrough">Back to the beginning</a><a href="#strip-model">Explore the strip in 3D</a></div>
 </div></section>

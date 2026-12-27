@@ -103,7 +103,10 @@ home_ld = front.ld[0]['@graph'][-1]
 assert len(tour['steps']) == 8 and len(tour['ring']['stages']) == 6
 assert tour['steps'] == home_ld['mainEntity']['itemListElement']
 assert [v['url'] for v in tour['demonstrations']] == [v['url'] for v in home_ld['hasPart']]
-assert len(tour['demonstrations']) == 17
+assert len(tour['demonstrations']) == 18
+assert 'inner-product' in front.ids and '#inner-product' in front.links
+assert tour['quantumChain']['innerProduct']==BASE+'/#inner-product'
+assert sum(v['url']==BASE+'/#inner-product' for v in tour['demonstrations']) == 1
 assert 'record-growth' in front.ids and '#record-growth' in front.links
 assert tour['quantumChain']['recordCosts']==BASE+'/#record-growth'
 assert sum(v['url']==BASE+'/#record-growth' for v in tour['demonstrations']) == 1

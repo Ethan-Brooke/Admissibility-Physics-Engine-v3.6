@@ -3027,3 +3027,222 @@ APFModulator.twoMemories({makeRingModel,media,draw,set})
   lesson.classList.add('eg-ready')
   clock.start(start)
 })()
+
+// Two independently completed comparisons with the same target and fixed reference.
+;(() => {
+  const root = document.getElementById('inner-product')
+  if (!root) return
+  const get = s => root.querySelector(s)
+  const all = s => Array.from(root.querySelectorAll(s))
+  const panel = get('.ip-live')
+  const clock = APFReader.scene(panel)
+  const states = ['00','10','11','01']
+  const cases = [[0,2,0,3],[0,2,0,1],[0,2,0,0]]
+  const labels = ['1','i','−1','−i']
+  const signed = n => String(n).replace('-', '−')
+  const complex = (x,y) => {
+    const term = Math.abs(y)===1 ? 'i' : Math.abs(y)+'i'
+    return y===0 ? signed(x) : !x ? (y<0?'−':'')+term : signed(x)+(y<0?' − ':' + ')+term
+  }
+  const bracket = v => v.startsWith('−') ? '('+v+')' : v
+  const pairs = all('[data-pair]'), turned = all('[data-turn]')
+  const rows = all('[data-bill]'), groups = all('[data-cells]')
+  const play = get('[data-play]'), prev = get('[data-prev]'), next = get('[data-next]')
+  const slider = get('input')
+  let values = cases[0].slice(), pos=0, job=0
+  // In toSeat, a mixed target swaps the two slots. Read in actual output order.
+  function trial(quarter){
+    const readings=[]
+    for(let r=0;r<2;r++){
+      const e=states[values[r]], p=states[(values[r+2]+quarter)%4]
+      const swap=e[0]!==e[1]
+      for(let b=0;b<2;b++){
+        const j=swap ? 1-b : b
+        readings.push({r,j,match:e[j]===p[j],a:e[j],b:p[j]})
+      }
+    }
+    return readings
+  }
+  const sum = xs => xs.filter(t=>t.match).length
+  const count = n => n===1?'1 mark':n+' marks'
+  function node(tag, attrs){
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+    return el
+  }
+  function graph(s,t){
+    const lines=get('[data-lines]'), x=104+34*s, y=100+34*t
+    const mint='#99ead7', sky='#a6d6ff', gold='#ffcc81'
+    const path=(d,color,w,dashed=false,animate=false)=>{
+      const el=node('path',{d,stroke:color,fill:'none','stroke-width':w,'stroke-linecap':'round'})
+      if(dashed)el.setAttribute('stroke-dasharray','3 5')
+      if(animate){el.setAttribute('pathLength','1');el.setAttribute('class','ip-reveal')}
+      lines.append(el)
+    }
+    const dot=(cx,cy,color,r)=>lines.append(node('circle',{cx,cy,r,fill:color,stroke:'#0c1a27','stroke-width':1.4}))
+    lines.replaceChildren()
+    let alt='Waiting for the first score.'
+    if(pos>=5){
+      path('M'+x+' 26V174',mint,1.5,true)
+      path('M104 100H'+x,mint,4,false,pos===5)
+      dot(x,100,mint,5)
+      alt='Real part '+s+'. The height is still unknown.'
+    }
+    if(pos>=12){
+      // Recover the original height by undoing a quarter turn on T's projection.
+      if(t && pos===12){
+        const radius=Math.abs(t)*34
+        path('M'+(104+34*t)+' 100A'+radius+' '+radius+' 0 0 1 104 '+y,sky,1.25,true)
+        lines.append(node('circle',{cx:104+34*t,cy:100,r:5.5,fill:sky,class:'ip-unturn'}))
+      }
+      path('M104 '+y+'H'+x,sky,1.5,true)
+      path('M'+x+' 100V'+y,sky,3.5,false,pos===12)
+      if(pos===13)path('M104 100L'+x+' '+y,gold,3.4,false,true)
+      lines.append(node('circle',{cx:x,cy:y,r:12,fill:gold,opacity:.16}))
+      dot(x,y,gold,6)
+      if(pos===12&&t)lines.lastChild.setAttribute('class','ip-land')
+      alt='Real part '+s+', imaginary part '+(-t)+'.'
+    }
+    get('.ip-plane').setAttribute('aria-label',alt)
+  }
+  function bits(el,v,active){
+    el.innerHTML='<span>'+states[v][0]+'</span><span>'+states[v][1]+'</span>'
+    if(active>=0)el.children[active].className='ip-reading'
+    const dial=document.createElement('i')
+    dial.className='ip-dial'
+    dial.setAttribute('aria-hidden','true')
+    dial.style.setProperty('--ip-angle',(-90*v)+'deg')
+    el.append(dial)
+  }
+  function controls(){
+    play.textContent=job?'Pause':pos===13?'Replay':'Play'
+    prev.disabled=pos===0
+    next.disabled=pos===13
+    slider.value=pos
+    all('[data-case]').forEach((b,i)=>b.setAttribute('aria-pressed',String(cases[i].every((v,k)=>v===values[k]))))
+  }
+  function check(s,t){
+    const terms=values.slice(0,2).map((e,r)=>{
+      const p=values[r+2], term=labels[(p-e+4)%4]
+      return {e:labels[e],p:labels[p],term}
+    })
+    const z=complex(s,-t)
+    get('.ip-value').textContent=pos===13?' = '+z:''
+    get('.ip-check').hidden=pos!==13
+    get('.ip-products').innerHTML=terms.map((a,r)=>
+      '<div><span>Ring '+(r+1)+'</span><b><span class="ip-conj">'+bracket(a.e)+'</span> × '+bracket(a.p)+' = '+a.term+'</b></div>'
+    ).join('')
+    get('.ip-sum').textContent='⟨e, p⟩ = '+(terms[0].term+' + '+bracket(terms[1].term)===z?'':terms[0].term+' + '+bracket(terms[1].term)+' = ')+z
+  }
+  function paint(){
+    const first=trial(0), second=trial(1)
+    const s=sum(first)-2,t=sum(second)-2
+    const two=pos>=6, shifted=pos>=7
+    const a=shifted?second:first
+    const scanned=Math.max(0,Math.min(4,two?pos-7:pos))
+    const active=(pos>=1&&pos<=4)||(pos>=8&&pos<=11)
+    const read=active ? a[scanned-1] : null
+    const amount=sum(a.slice(0,scanned))
+    panel.dataset.pos=pos
+    panel.dataset.turned=String(shifted)
+    pairs.forEach((el,k)=>{
+      const r=k%2, focus=read&&read.r===r&&(k<2||!shifted)
+      bits(el,values[k],focus?read.j:-1)
+      el.setAttribute('aria-label',(k<2?'Target':'Preparation')+', ring '+(r+1)+', '+states[values[k]]+'. Advance a quarter turn and restart.')
+    })
+    turned.forEach((el,r)=>{
+      if(!shifted){el.textContent='—';return}
+      // Use the next full angle for 01 → 00 so the animation always turns forward.
+      bits(el,(values[r+2]+1)%4,read&&read.r===r?read.j:-1)
+      el.lastElementChild.style.setProperty('--ip-angle',(-90*(values[r+2]+1))+'deg')
+    })
+    groups.forEach((el,r)=>{
+      el.replaceChildren()
+      for(let k=2*r;k<2*r+2;k++){
+        const box=document.createElement('span')
+        const filled=k<scanned && a[k].match
+        box.className='ip-slot'+(filled?' ip-saved':'')+(active&&k===scanned-1?' ip-current':'')
+        box.innerHTML=filled?'<svg aria-hidden="true" viewBox="0 0 32 20"><path d="M4 4H28V16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="square"/></svg>':k<scanned?'–':''
+        box.setAttribute('aria-label',filled?'Marked':k<scanned?'No mark':'Waiting')
+        el.append(box)
+      }
+    })
+    rows.forEach((row,k)=>{
+      const n=k?amount:two?sum(first):amount, done=pos>=(k?12:5)
+      row.classList.toggle('ip-now',k===Number(two)&&pos!==13)
+      row.children[1].textContent=k&&!two?'—':n+'ε'
+      row.children[2].textContent=done?(k?'T':'S')+' = '+n+' − 2 = '+signed(n-2):k&&!two?'Fresh run':count(n)
+    })
+    let tag='Before the test', words='Compare the two patterns. A match will leave one gold mark.', line='4 places · 0ε'
+    if(read){
+      tag=(two?'Turned':'First')+' run · '+scanned+' of 4'
+      words=read.match?'Both bits read '+read.a+'. Save one mark.':read.a+' and '+read.b+' differ. Leave this place empty.'
+      line=(read.match?'+1ε':'+0ε')+'  ·  '+amount+'ε total'
+    }else if(pos===5){
+      tag='Horizontal position'
+      words='Subtract two from the count. The point lies on the dashed line.'
+      line='S = '+sum(first)+'ε/ε − 2 = '+signed(s)
+    }else if(pos===6){
+      tag='A fresh start'
+      words='Keep the first score. Prepare the same rings again with empty records.'
+      line='New cost 0ε'
+    }else if(pos===7){
+      tag='Quarter turn'
+      words='Turn both prepared rings. The target and reference stay fixed.'
+      line='J(a, b) = (1−b, a)'
+    }else if(pos===12){
+      tag='Vertical position'
+      words='The turn sends (x, y) to (−y, x). Reverse the second score to get the height.'
+      line='−T = −('+signed(t)+') = '+signed(-t)
+    }else if(pos===13){
+      tag='Inner product'
+      words='S − iT = '+signed(s)+' − i('+signed(t)+')'+(s===0&&t===0?'. The two terms cancel.':'')
+      line='⟨e, p⟩ = '+complex(s,-t)
+    }
+    get('.ip-label').textContent=tag
+    get('.ip-words').textContent=words
+    get('.ip-result').textContent=line
+    graph(s,t)
+    check(s,t)
+    controls()
+    slider.setAttribute('aria-valuetext',tag+'. '+line)
+    if(clock.handsOff()===false)get('.ip-sr').textContent=tag+'. '+words+' '+line
+  }
+  function pause(){
+    if(job)clock.cancel(job)
+    job=0
+    controls()
+  }
+  function seek(n){pause();pos=Math.max(0,Math.min(13,n));paint()}
+  function start(){
+    if(job)return
+    if(pos===13)seek(0)
+    function tick(){
+      job=0
+      if(pos<13){pos++;paint();schedule()}
+    }
+    function schedule(){
+      if(pos===13)return
+      const ms=[1400,1220,1220,1220,1300,3100,2350,2550,1220,1220,1220,1300,3900]
+      job=clock.later(tick,ms[pos])
+      controls()
+    }
+    schedule()
+  }
+  all('[data-case]').forEach((button,j)=>button.onclick=()=>{
+    values=cases[j].slice()
+    seek(0)
+    if(document.getElementById('play-on-scroll').checked)start()
+  })
+  pairs.forEach((el,k)=>el.onclick=()=>{values[k]=(values[k]+1)%4;seek(0)})
+  play.onclick=()=>job?pause():start()
+  prev.onclick=()=>seek(pos-1)
+  next.onclick=()=>seek(pos+1)
+  get('[data-clear]').onclick=()=>seek(0)
+  slider.onpointerdown=pause
+  slider.oninput=()=>seek(Number(slider.value))
+  panel.hidden=false
+  root.classList.add('ip-ready')
+  paint()
+  clock.start(start)
+})()
