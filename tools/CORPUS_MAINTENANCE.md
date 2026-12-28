@@ -47,3 +47,9 @@ The five boards, source links, E4 references, software metadata and citation now
 On an update, check the Lean headers and the later scope rulings together. Keep the individual record anchors on Calls and the result anchors linked from the homepage. Update the maps, theorem cards, audit counts, both AI guides, BibTeX, the Paper 5 companion and metadata.json together. Run both generators and both checks. Maintain the published URLs.
 
 The V1.9 results share row 5683 and record 284. Preserve a distinct Lean line link for each statement and keep the earlier rows and records available for citations. Give the scope with the count every time: for one drawn example, the twenty results stand on the calculus of the Laws of Form alone, with 31 readings disclosed; this says what the drawing proves, and nothing of the world. Say what stands now. The author asked on 24 December 2026 that public pages carry no history of the count; it stays on the GitHub Calls page.
+
+## Wave theme
+
+The shared palette and reading-page backgrounds live in `assets/wave.css`. The homepage adds `assets/wave-home.css` and draws the interactive waves in `assets/apf-home.js`. The equation background uses the original `quantum-chain/assets/lof_equations.svg`. Keep the single existing background layer on the proof boards.
+
+When adding a static Quantum Chain page, copy the current root class, theme color, icons and versioned Wave stylesheet link from its neighbor. Register the route in `quantum-chain/metadata.json`. Running `tools/build_corpus.py` updates that stylesheet revision on the registered pages and `engine.html` as well as generating the corpus. Run `tools/validate_corpus.py` to check coverage. Keep historical snapshots and published PDFs intact.

@@ -1,0 +1,124 @@
+/* Wave. The same palette is used by the corpus, experiments and proof boards. */
+:root {
+  --sw-paper: #0b1019;
+  --sw-band: #101a2a;
+  --sw-surface: #162238;
+  --sw-glow: #192b4e;
+  --sw-heading: #f7f9fc;
+  --sw-body: #ccd6e6;
+  --sw-link: #9acbff;
+  --sw-label: #ffb947;
+  --sw-quiet: #aebbd0;
+  --sw-hair: #2d405f;
+  --sw-edge: #617795;
+  --sw-key: #fca311;
+  --sw-cta: #fca311;
+  --sw-onCta: #11151a;
+  --sw-ctaHover: #ffc25a;
+  --sw-shine: #ffb02c;
+  --sw-title: #ffb73e;
+  --sw-solid: #fca311;
+  --sw-onSolid: #11151a;
+  --sw-outline: #a2712e;
+  --sw-inset: #1f1709;
+  --sw-heroButton: #ffc052;
+  --sw-onButton: #101319;
+  --sw-nTint: #14213d;
+  --sw-nInk: #fffefe;
+  --sw-nLink: #ffb846;
+  --sw-nText: #d7e1f4;
+  --sw-nIcon: #fca311;
+  --sw-nRule: #405070;
+  --sw-nFaint: #546684;
+  --sw-nDim: #b4c1d9;
+  --sw-nHover: #ffd089;
+  --sw-nBtn: #fca311;
+  --sw-nBtnType: #101621;
+  --sw-nBtnHover: #ffc75e;
+  --sw-footer: #080b10;
+  --sw-onFooter: #ffc762;
+  --sw-boardBase: #0b1420;
+  --sw-boardLink: #ffb846;
+  --sw-boardHead: #14213d;
+  --sw-boardText: #f6f9ff;
+  --sw-boardLine: #45597d;
+  --sw-meter: #192d54;
+  --sw-meterLow: #0d1423;
+  --sw-meterKey: #ffb846;
+  --sw-meterLine: #425f8a;
+  --sw-meterBtn: #203457;
+  --sw-meterHover: #345482;
+  --sw-meterDO: #deecff;
+}
+
+::selection{background:var(--sw-cta);color:var(--sw-onCta)}
+body>footer{background:var(--sw-footer);color:#dce2eb}
+body>footer a:hover{color:white}
+.skip{background:var(--sw-footer)}
+body .button.primary:not(.home-hero *),#walkthrough .go-next{background:var(--sw-cta);color:var(--sw-onCta);border-color:var(--sw-cta)}
+body .button.primary:not(.home-hero *):hover,#walkthrough .go-next:hover{background:var(--sw-ctaHover);color:var(--sw-onCta)}
+html.wave input::placeholder{color:#acb9d0}
+.meter{--mint:var(--sw-meterKey)}
+.qc-site-header .qc-nav-links a[aria-current=page]{color:var(--sw-boardLink)}
+html.wave .site-header:not(:has(.wordmark)) a.brand{color:var(--sw-heading)}
+/* The plate comes from the Quantum Chain. The text layer is darker on reading pages. */
+html.wave {
+  color-scheme: dark;
+  --print: "Baskerville Old Face", Baskerville, "Times New Roman", serif;
+  --gilt: #ffc16a;
+  --snow: #f2f4fa;
+  --pale: #c0cadd;
+  --edge: #303b50;
+  --dark: #070c16;
+  --lof-image: url("../quantum-chain/assets/lof_equations.svg");
+  --lof-size: clamp(1150px,100vw,1700px);
+  --paper-layer: linear-gradient(90deg,#0b101956,#0b1019aa 23%,#0b1019aa 77%,#0b101956);
+  --paper-pattern: var(--paper-layer),var(--lof-image);
+}
+html.wave body {
+  background-color:var(--sw-paper);
+  background-image:var(--paper-pattern);
+  background-position:center top;
+  background-size:auto,var(--lof-size) auto;
+  background-repeat:repeat,repeat-y;
+}
+html.wave .hero:not(.home-hero) {
+  background:radial-gradient(ellipse at 90% 15%,#192b4e8a 0,transparent 68%);
+}
+html.wave .site-header:not(:has(.wordmark)) {background-color:var(--dark)}
+html.wave body:not(#top) :is(.hero h1,.paper-heading h1,.section h2,.catalog-entry h3){
+  font-family:var(--print);font-weight:400;letter-spacing:-.025em
+}
+html.wave body:not(#top) :is(.hero h1,.paper-heading h1){font-size:clamp(40px,5.1vw,72px);line-height:1.05}
+html.wave .hero h1 .cyan{font-family:"Times New Roman",serif}
+html.wave .paper-heading h1{overflow-wrap:anywhere}
+html.wave .paper-heading .button,html.wave .paper .entry-links{overflow-wrap:anywhere}
+html.wave .nav .brand img,html.wave .nav .wordmark{mix-blend-mode:screen}
+html.wave .site-header .wordmark{filter:contrast(1.1)}
+html.wave .brand img[src$="/esb-symbol.svg"]{filter:brightness(0) invert(.96)}
+html.wave .catalog-entry h3 a{color:#afd6ff}
+html.wave .catalog-entry h3 a:hover{color:var(--gilt)}
+html.wave body>footer a:focus-visible{outline-color:var(--gilt)}
+/* Keep the board plate at the original strength. Do not repeat it under itself. */
+html.wave body:has(.lof-ground){background:var(--sw-boardBase)}
+html.wave .lof-ground{background-image:var(--lof-image);background-size:var(--lof-size) auto}
+html.wave .qc-site-header {background:var(--dark)}
+html.wave .qc-nav-links a:hover,html.wave .qc-cyan,html.wave .qc-nav-links a[aria-current]{color:var(--gilt)}
+html.wave .lof-ground > header h1,html.wave .landing h1,html.wave .qhero h1,html.wave .fp h1,html.wave .opening h1:not(.home-hero *){font-family:var(--print);letter-spacing:-.026em}
+html.wave :is(.qboard,.landing,.fp,.qfoot) a:not([class]):hover{color:white}
+html.wave .wrap.banner a img{mix-blend-mode:screen}
+@media (max-width:900px) {
+  html.wave{--lof-size:1000px}
+}
+@media (max-width:560px) {
+  html.wave{--lof-size:836px;--paper-layer:linear-gradient(90deg,#0b101988,#0b1019bd 20%,#0b1019bd 80%,#0b101988)}
+  html.wave .catalog-entry h3{font-size:24px}
+}
+@media (prefers-reduced-motion: reduce) {
+  html.wave{scroll-behavior:auto}
+}
+@media print {
+  html.wave{color-scheme:light;--lof-image:none;--paper-layer:none;--sw-paper:white;--sw-heading:black;--sw-body:#222;--sw-link:#193453;--sw-label:#273e55;--sw-quiet:#343a42}
+  html.wave body,html.wave .lof-ground,html.wave .hero{background:white}
+  html.wave .catalog-entry h3 a{color:#193453}
+}

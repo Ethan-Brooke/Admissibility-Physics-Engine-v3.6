@@ -1,0 +1,229 @@
+.hero.home-hero h1 em{color:var(--sw-title)}
+.hero.home-hero .primary{color:var(--sw-onButton);background:var(--sw-heroButton)}
+.hero.home-hero .primary:hover{background:#fff;color:#111}
+.hero.home-hero .opening .proof-link:hover,.hero.home-hero .opening a.proof-link:focus-visible{color:var(--sw-onButton)}
+.hero.home-hero .sub,.site-header .nav .brand .wordmark{color:#f0f2f6}
+.plate figcaption{color:#bbc4ce}
+.plate figcaption strong{color:#f0f3f7}
+#walkthrough #quantum-notes>a{color:var(--sw-nBtnType);background:var(--sw-nBtn)}
+#walkthrough #quantum-notes>a:hover{background:var(--sw-nBtnHover)}
+#walkthrough .qn-card p a{text-decoration-color:var(--sw-nFaint)}
+#walkthrough .qn-card .qn-actions a,#walkthrough .qn-head a{color:var(--sw-nLink)}
+#walkthrough .qn-head a:hover,#walkthrough .qn-card .qn-actions a:hover{color:var(--sw-nHover)}
+#walkthrough .qn-position .qn-here{background:var(--sw-nIcon)}
+#walkthrough .qn-position i:has(~ .qn-here){background:var(--sw-nLink)}
+html.wave #walkthrough .go-back:hover{color:white}
+#walkthrough #walk-map .qn-index{color:var(--sw-link)}
+#walkthrough #walk-map .qn-index:hover{color:var(--sw-key)}
+#walkthrough .figure figcaption a{color:var(--sw-boardLink);text-decoration:underline}
+#walkthrough .first-controls button.first-play,#inner-product [data-play],#record-growth .eg-buttons [data-play],#record-test .rec-panel [data-spin]{
+color:var(--sw-onButton);background:var(--sw-heroButton);border-color:var(--sw-heroButton)}
+#walkthrough .first-controls button.first-play:hover,#inner-product [data-play]:hover,#record-growth .eg-buttons [data-play]:hover,#record-test .rec-panel [data-spin]:hover{background:white;color:#080808}
+html.wave #inner-product .ip-equation b{color:#ff9e91}
+html.wave #inner-product .ip-equation em{color:#a6d6ff}
+#inner-product input[type=range]{accent-color:var(--sw-heroButton)}
+#walkthrough .first-board,#walkthrough .gallery,#walkthrough .finals figure{outline:1px solid var(--sw-meterLine)}
+#walkthrough .first-toc a{text-decoration-color:var(--sw-edge)}
+html.wave .first-ref{color:var(--sw-quiet)}
+#walkthrough .inline-lab .prose>.tag{color:var(--sw-shine)}
+/* Wave cover and walkthrough */
+body#top .site-header{background:var(--dark);border:none}
+body#top .site-header .wrap.nav{min-height:76px;padding-inline:0;width:min(90%,1440px);border-bottom:1px solid #95b1d133}
+body#top .site-header .brand .wordmark{width:191px}
+body#top .site-header .brand img:first-child{width:46px;height:46px}
+body#top .site-header .nav-links a{color:#d5dde8;font-size:14px;letter-spacing:.01em}
+body#top .site-header .nav-links a:hover{color:var(--gilt)}
+body#top .site-header .brand{gap:9px}
+#main .home-hero.hero{background:var(--dark);overflow:clip;border:0;position:relative}
+#main .home-hero.hero .wrap{max-width:1440px;width:90%;margin:auto;gap:0 2%;padding:clamp(24px,3.6vw,64px) 0 clamp(40px,4.2vw,68px);grid-template-columns:46% 52%;align-items:center;position:relative;z-index:1}
+#main .home-hero .opening{align-self:end;z-index:2}
+#main .home-hero .invitation{align-self:start;z-index:2}
+#main .home-hero .opening h1{margin:0 0 25px;color:var(--snow);font-size:clamp(52px,5.2vw,83px);text-wrap:initial;letter-spacing:-.041em;line-height:.98}
+#main .home-hero .opening h1 em{color:var(--gilt);display:block;letter-spacing:inherit;font-weight:inherit;line-height:inherit}
+#main .home-hero .opening h1>span span{display:block}
+#main .home-hero .invitation .lede{font:400 clamp(16px,1.2vw,19px)/1.58 var(--sans);text-wrap:pretty;max-width:48ch;color:var(--pale)}
+#main .home-hero .invitation .lede>span{color:var(--snow)}
+#main .home-hero.hero .actions{display:flex;flex-flow:row wrap;align-items:center;gap:10px clamp(15px,1.6vw,30px);margin:clamp(22px,2.25vw,38px) 0 0}
+#main .home-hero.hero .actions a{font:500 clamp(14px,1.1vw,16px)/1.25 var(--sans);margin:0;color:#f3f5fa;text-decoration:none;gap:10px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;box-sizing:border-box;padding:0}
+#main .home-hero.hero .actions .primary{background:transparent;color:var(--gilt);font-weight:600;font-size:clamp(15px,1.15vw,18px);border:0;border-bottom:1px solid var(--gilt);border-radius:0;gap:15px}
+#main .home-hero.hero .actions .primary span{font-size:21px;font-weight:400}
+#main .home-hero.hero .actions .sub{color:#b8c4d8}
+#main .home-hero.hero .actions .proof-link span{font-size:17px;transition:transform .2s}
+#main .home-hero.hero .actions a:hover{color:white;border-color:white;text-decoration:underline;text-underline-offset:6px}
+#main .home-hero.hero .actions .proof-link:hover span{transform:translateX(3px)}
+#main .home-hero.hero .actions .primary:hover{color:#ffe4ad;text-decoration:none}
+#main .home-hero.hero #strip-cover{width:100%;max-width:none;justify-self:center;min-width:0;position:relative}
+#strip-cover .mount{position:relative;width:100%;container-type:inline-size;aspect-ratio:600/520}
+#strip-cover .metal{width:77%;position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);aspect-ratio:1191/687;pointer-events:none;mix-blend-mode:screen}
+#strip-cover .metal img{width:100%;height:auto;display:block;filter:contrast(1.08);user-select:none}
+#main .home-hero.hero #strip-caption{margin:0 auto;color:#b3bfd3;line-height:1.48;font-size:14px;max-width:49ch;text-wrap:balance}
+#main .home-hero.hero #strip-caption strong{color:#eef1f6;font-size:16px;letter-spacing:0;margin:0 0 4px}
+#main .home-hero.hero #apf-open{color:var(--gilt);margin:4px 0 0;border-radius:0;background:none;font-weight:500;position:static;transform:none;font-size:14px;min-height:40px;gap:7px}
+#main .home-hero.hero #apf-open svg{color:inherit;width:21px}
+#main .home-hero.hero #apf-open:hover{color:white}
+#walkthrough.long{--rule:var(--edge);background:#0b111d}
+#walkthrough .walk-header{position:relative;border-top:1px solid var(--edge);border-bottom:0;margin-bottom:0}
+#walkthrough #quantum-notes{padding:18px 0;margin-top:0;border-block:1px solid var(--edge);background:none;border-radius:0}
+#walkthrough #quantum-notes>a{background:transparent;color:var(--gilt);font-weight:500;border-radius:0;padding:0;min-height:44px}
+#walkthrough #quantum-notes>a:hover{color:#fff;background:none}
+#walkthrough #quantum-notes .qn-full:not(a){color:#bdcada}
+#walkthrough .qn-card{position:relative;background:linear-gradient(103deg,#141f35,#0d1626);border:0;border-radius:0;padding-block:32px 16px}
+#walkthrough .qn-card::before{content:"";position:absolute;width:82px;height:38px;top:0;right:0;border-top:2px solid var(--gilt);border-right:2px solid var(--gilt)}
+#walkthrough .qn-head a::before{content:attr(data-note)}
+#walkthrough .qn-head a{gap:8px}
+#walkthrough .qn-card h4{font-size:clamp(24px,2.35vw,34px);text-wrap:pretty}
+#walkthrough .qn-head,#walkthrough .qn-sketch,#walkthrough .qn-actions{color:var(--gilt)}
+#walkthrough .qn-position i:has(~ .qn-here){opacity:.76}
+#walkthrough .qn-card p{color:#cbd4e4}
+#walkthrough #walk-title{font-size:23px;color:#edf2fb}
+#walkthrough .read-tools a,#walkthrough .scroll-option:not([hidden]){color:#cedaed}
+#walkthrough .kicker{color:var(--gilt)}
+#walkthrough .first-board{border-radius:3px}
+#walkthrough .origin .first-ref{color:#aebbd0}
+#walkthrough .first-controls button.first-play,#walkthrough #record-growth .eg-buttons [data-play],#walkthrough #inner-product [data-play]{border-radius:3px}
+html.wave #walkthrough .qn-card{border-radius:14px;background:linear-gradient(108deg,#142440 0%,#101c30 51%,#181f2d);border:1px solid #ffffff21}
+html.wave #walkthrough .qn-card::before{display:none}
+html.wave #walkthrough .qn-card h4{font-family:var(--print);font-weight:400;font-size:clamp(27px,2.7vw,38px)}
+/* Two wave fields */
+html.wave #main .home-hero.hero{background:radial-gradient(ellipse at 50% 53%,#152139 0%,#0a1221 40%,#070c16 78%)}
+html.wave #main .home-hero.hero .wrap{grid-template-columns:1fr;grid-template-areas:"title" "strip" "invitation";text-align:center;padding-block:clamp(29px,3.1vw,52px) 50px}
+html.wave #main .home-hero .opening h1{font:400 clamp(45px,5.3vw,90px)/1 var(--print);letter-spacing:-.042em;margin:0 auto}
+html.wave #main .home-hero .opening h1>span span{display:inline}
+html.wave #main .home-hero .opening h1 em{font-family:"Times New Roman",serif;font-style:italic;line-height:1.08}
+html.wave #strip-cover .mount{width:100vw;height:clamp(248px,23.3vw,408px);aspect-ratio:auto}
+html.wave #strip-cover .metal{width:clamp(415px,40vw,697px);top:49%}
+html.wave #strip-cover .wave-field{display:block;position:absolute;inset:-36% 0;width:100%;height:170%}
+html.wave #strip-cover .wave-field canvas{display:block;width:100%;height:100%}
+html.wave #main .home-hero.hero #strip-caption{max-width:60ch;font-style:normal;letter-spacing:0;z-index:1;font-size:14px}
+html.wave #main .home-hero.hero #strip-caption strong{font:500 16px/1.15 var(--sans)}
+html.wave #main .home-hero.hero #apf-open{z-index:1}
+html.wave #main .home-hero .invitation{display:flex;flex-direction:column-reverse;align-items:center;gap:22px}
+html.wave #main .home-hero.hero .actions{margin-top:8px;justify-content:center}
+html.wave #main .home-hero.hero .actions .primary{border-radius:50px;border:1px solid #d0a466;padding:0 22px;min-height:46px}
+html.wave #main .home-hero.hero .actions .primary:hover{background:white;color:black;border-color:white}
+html.wave #main .home-hero .invitation .lede{max-width:77ch;line-height:1.55;text-wrap:balance}
+@media (max-width:1150px) and (min-width:901px){
+#main .home-hero.hero .actions{gap:6px 18px}
+#main .home-hero.hero .actions a.sub{flex-basis:100%;min-height:35px}
+html.wave #main .home-hero.hero .actions a.sub{flex-basis:auto}
+}
+@media(max-width:900px){
+body#top .site-header .wrap.nav{min-height:68px;width:90%}
+body#top .site-header .brand .wordmark{width:clamp(146px,33vw,190px)}
+body#top .site-header .brand img:first-child{width:41px;height:41px}
+html.wave #main .home-hero.hero .wrap{grid-template-columns:minmax(0,1fr);max-width:650px;grid-template-areas:"title" "strip" "invitation";text-align:left;padding-block:32px 41px;row-gap:0}
+html.wave #main .home-hero.hero #strip-cover{max-width:535px;margin:0 auto}
+html.wave #main .home-hero .opening h1{font-size:clamp(39px,7.78vw,67px);margin:0;letter-spacing:-.047em}
+html.wave #main .home-hero .opening h1>span span,html.wave #main .home-hero .opening h1 em span{display:inline}
+html.wave #main .home-hero .opening h1{font-size:clamp(38px,7.7vw,58px);text-align:center}
+html.wave #strip-cover .metal{width:min(72vw,405px)}
+html.wave #strip-cover .mount{height:clamp(165px,41.5vw,247px);margin:12px 0}
+html.wave #main .home-hero .invitation{text-align:center}
+html.wave #main .home-hero .invitation .lede{max-width:54ch}
+html.wave #main .home-hero.hero .actions{gap:7px 18px}
+html.wave #main .home-hero.hero #strip-caption{font-size:14px}
+#walkthrough .qn-card{padding:25px 21px 15px}
+}
+@media(max-width:560px){
+body#top .site-header .wrap.nav{min-height:62px;padding-inline:0;width:89.5%}
+body#top .site-header .nav-links{border-top:1px solid var(--edge)}
+body#top .site-header .brand .wordmark{width:clamp(136px,39.5vw,184px)}
+html.wave #main .home-hero.hero .wrap{width:89.5%;padding-block:24px 35px}
+html.wave #main .home-hero .opening h1{font-size:clamp(35px,9.75vw,52px);text-wrap:balance}
+html.wave #strip-cover .metal{width:72vw}
+html.wave #strip-cover .mount{height:45vw}
+html.wave #strip-cover .wave-field{height:150%;inset:-25% 0}
+html.wave #main .home-hero.hero .actions{justify-content:center;gap:4px 23px}
+html.wave #main .home-hero.hero .actions .primary{flex-basis:100%;justify-content:center}
+html.wave #main .home-hero.hero .actions a{padding:0 4px}
+html.wave #main .home-hero .invitation .lede{font-size:16px;line-height:1.55}
+#walkthrough .qn-card{padding:23px 15px 7px}
+#walkthrough .qn-card .qn-head{gap:6px 11px}
+#walkthrough .qn-head a{font-size:10.5px}
+#walkthrough .qn-position i{width:4px;height:4px}
+}
+@media(max-width:364px){
+#walkthrough .qn-card .qn-head{gap:6px}
+}
+
+html.wave #main .home-hero.hero .wrap{mix-blend-mode:screen}
+#strip-cover .wave-field{display:block}
+
+/* Wave is the reading design. Decorative linework stays outside the experiment panels. */
+html.wave #walkthrough .walk-header{gap:clamp(16px,4vw,56px);align-items:center;padding-block:22px}
+html.wave #walkthrough #walk-title{font:400 clamp(28px,2.9vw,42px)/1.07 var(--print);letter-spacing:-.025em}
+html.wave #walkthrough .wave-rule{display:block;flex:1 1 120px;max-width:510px;height:51px;pointer-events:none}
+html.wave #walkthrough #quantum-notes{padding-block:20px}
+html.wave #walkthrough :is(.first-text,.story-row,.story-copy,.story,.first-grid) h3,html.wave #walkthrough .slide>h3{font:400 clamp(38px,3.85vw,59px)/1.045 var(--print);letter-spacing:-.027em;color:#f6f8fe}
+html.wave #walkthrough .slide .first-text h3{max-width:22ch}
+html.wave #walkthrough .qn-card.qn-card{isolation:isolate;position:relative;background:linear-gradient(114deg,#142542 0%,#101c30 54%,#141d2e);border:1px solid #8dafde40;border-radius:14px;overflow:hidden;padding-block:29px 14px}
+html.wave #walkthrough .qn-card:after{content:"";position:absolute;z-index:-1;right:0;top:0;width:min(42%,360px);height:100px;background:var(--wave-lines) right center/100% 100% no-repeat;pointer-events:none;opacity:.47;mask-image:linear-gradient(90deg,transparent,#000 82%)}
+html.wave #walkthrough .qn-card h4{font:400 clamp(29px,2.6vw,40px)/1.1 var(--print);letter-spacing:-.018em;color:#f9fafd;text-wrap:balance;margin-block:12px 9px}
+html.wave #walkthrough .qn-card .qn-head a{color:var(--gilt);letter-spacing:.1em}
+html.wave #walkthrough .qn-card .qn-actions{border-color:#a2c8ff38}
+html.wave #walkthrough .qn-card .qn-next{color:#a2d6ff}
+html.wave #walkthrough .qn-card .qn-next:hover{color:#fff}
+html.wave #walkthrough .qn-card .qn-sketch{color:var(--gilt)}
+html.wave #walkthrough .qn-card .qn-sketch .qn-dash{stroke:#9ed5ff;opacity:.94}
+html.wave #walkthrough .qn-card .qn-sketch .qn-dot{fill:#addcff}
+html.wave #walkthrough .qn-card .qn-head .qn-position i:has(~ .qn-here){background:#9acbff;opacity:1}
+html.wave #walkthrough .qn-card .qn-head .qn-position i.qn-here{background:var(--gilt)}
+html.wave #walkthrough .qn-card .qn-position i{background:#677893}
+html.wave #walkthrough .qn-card p{color:#d5deef}
+html.wave #walkthrough .first-board{border-radius:14px}
+html.wave #walkthrough .first-controls button.first-play{border-radius:5px}
+html.wave #walkthrough .first-toc a{color:#a4d0fa}
+html.wave #walkthrough #walk-map .qn-index{color:var(--gilt)}
+html.wave #walkthrough .slide .kicker{color:var(--gilt)}
+html.wave .home-hero .mount{touch-action:pan-y pinch-zoom}
+html.wave .hero.home-hero .wave-field{pointer-events:none}
+@media(max-width:1020px){
+html.wave #walkthrough .qn-card:after{width:32%;opacity:.25}
+html.wave #walkthrough .walk-header{gap:16px}
+}
+@media(max-width:770px){
+html.wave #walkthrough .wave-rule{display:none}
+html.wave #walkthrough .walk-header{gap:3px 12px;flex-wrap:wrap;padding-block:16px 9px}
+html.wave #walkthrough #walk-title{font-size:28px}
+html.wave #walkthrough .qn-card.qn-card{padding:20px 18px 10px}
+html.wave #walkthrough .qn-card:after{right:auto;width:100%;height:58px;opacity:.17;mask-image:linear-gradient(90deg,transparent 28%,#000 76%,transparent)}
+}
+@media(max-width:560px){
+html.wave #walkthrough .qn-card.qn-card{padding:19px 15px 8px}
+html.wave #walkthrough .qn-card h4{font-size:26px}
+html.wave #walkthrough :is(.first-text,.story-row,.story-copy,.story,.first-grid) h3,html.wave #walkthrough .slide>h3{font-size:clamp(32px,8.2vw,42px)}
+html.wave #walkthrough #quantum-notes{padding-block:15px 7px}
+html.wave #walkthrough #quantum-notes .qn-full:not(a){font-size:15px}
+}
+@media print{html.wave #walkthrough .qn-card.qn-card,html.wave #walkthrough .qn-card.qn-card :is(h4,p){background:white;color:black}html.wave #walkthrough .qn-card:after{display:none}}
+
+
+#walkthrough{--wave-lines:url("wave-note.svg")}
+/* The original Quantum Chain drawing, with quieter areas behind reading text. */
+@media screen {
+  html.wave #main .home-hero.hero{isolation:isolate}
+  html.wave #main .home-hero.hero::before {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:var(--lof-image) center top / var(--lof-size) auto repeat-y;
+    mask-image:radial-gradient(ellipse 46% 80% at 50% 50%,#0002 0%,#0005 43%,#000b 69%,#000 84%);
+  }
+  html.wave #main #walkthrough.long {
+    background-color:#0b111d;
+    background-image:linear-gradient(90deg,#0b111d63,#0b111da8 18%,#0b111da8 82%,#0b111d63),var(--lof-image);
+    background-position:center top,center -820px;
+    background-repeat:repeat,repeat-y;
+    background-size:auto,var(--lof-size) auto;
+  }
+  @media(max-width:900px) {
+    html.wave #main .home-hero.hero::before {
+      mask-image:radial-gradient(ellipse 56% 85% at 50% 55%,#0002 5%,#0005 51%,#000c 89%,#000 100%);
+    }
+  }
+  @media(max-width:560px) {
+    html.wave #main .home-hero.hero::before {
+      background-position:20% 0;
+      mask-image:linear-gradient(90deg,#000e,#0006 28%,#0005 50%,#0006 72%,#000e),linear-gradient(#000b,#000 19%,#000 46%,#0009 63%,#0003 80%,#0002);mask-composite:intersect;
+    }
+    html.wave #main #walkthrough.long {background-position:center top,center -659px;background-image:linear-gradient(90deg,#0b111d8c,#0b111dbc 18%,#0b111dbc 82%,#0b111d8c),var(--lof-image)}
+  }
+}

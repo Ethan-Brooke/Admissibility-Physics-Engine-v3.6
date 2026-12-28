@@ -6,7 +6,7 @@
 .qboard .overlap>p.links {margin-top:18px}
 .oa-lineage {display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:26px 0 0}
 .oa-lineage>div {padding-top:20px;border-top:2px solid #528db8}
-.oa-lineage>div+div {border-color:#66bead}
+.oa-lineage>div+div {border-color:#fc8f80}
 .oa-lineage p:last-child {margin-bottom:0}
 .oa-inputs {max-width:85ch;padding-left:1.45em}
 .oa-inputs li {margin-bottom:12px;padding-left:4px}
@@ -18,13 +18,13 @@
 .oa-lab .oa-controls[hidden] {display:none}
 .oa-controls>span {margin-right:5px;color:#d5e5f3}
 .oa-controls button {min-width:63px;min-height:44px;border:1px solid #51728a;background:#0a1d2c;border-radius:7px;color:#eef6fd;font:500 17px/1.2 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;touch-action:manipulation}
-.oa-controls button:hover {border-color:#81e5d2}
-.oa-controls button[aria-pressed="true"] {background:#81e5d2;border-color:#81e5d2;color:#071925;font-weight:700}
+.oa-controls button:hover {border-color:#ff9e91}
+.oa-controls button[aria-pressed="true"] {background:#ff9e91;border-color:#ff9e91;color:#071925;font-weight:700}
 .oa-demo {display:grid;grid-template-columns:40% 1fr;align-items:center;gap:clamp(22px,3vw,42px);padding-block:9px 20px}
 .oa-dial {margin:auto;display:block;width:min(100%,340px);height:auto;font:500 19px 'JetBrains Mono',ui-monospace,monospace}
 .oa-row,.oa-result {display:grid;grid-template-columns:auto auto;align-items:baseline;justify-content:space-between;gap:1px 10px;font-size:16px;font-variant-numeric:tabular-nums}
 .oa-row {border-bottom:1px solid #325069;padding:12px 0 16px}
-.oa-row>span:first-child {display:flex;align-items:center;gap:9px;color:#81e5d2;font-weight:600}
+.oa-row>span:first-child {display:flex;align-items:center;gap:9px;color:#ff9e91;font-weight:600}
 .oa-row>span:first-child::before {content:"";width:23px;border-top:3px solid}
 .oa-row+.oa-row>span:first-child {color:#ffca87}
 .oa-row+.oa-row>span:first-child::before {border-top-style:dashed}
@@ -38,7 +38,7 @@
 .oa-eq {display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0;padding:20px 12px;gap:16px;background:#112539;border-radius:10px;text-align:center}
 .oa-eq>div {display:grid;gap:6px}
 .oa-eq span {color:#c1d2e4;font-size:15px}
-.oa-eq>div:last-child b {color:#81e5d2}
+.oa-eq>div:last-child b {color:#ff9e91}
 @media(max-width:900px){
  .oa-result {grid-template-columns:1fr}
  .oa-demo {grid-template-columns:39% 1fr;gap:18px}

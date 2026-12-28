@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#fbf8f0",
-  "theme_color": "#fbf8f0",
+  "background_color": "#070c16",
+  "theme_color": "#070c16",
   "icons": [
     {
       "src": "/assets/icons/apf-192.png",

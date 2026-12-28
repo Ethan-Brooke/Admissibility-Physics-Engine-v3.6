@@ -204,7 +204,7 @@ function paint(lap){
    const light=ctx.createRadialGradient(x,y,0,x,y,radius)
    light.addColorStop(0,'rgba(167,255,219,.5)');light.addColorStop(1,'rgba(167,255,219,0)')
    ctx.fillStyle=light;ctx.fillRect(x-radius,y-radius,2*radius,2*radius)
-   ctx.fillStyle='#e3fff4';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
+   ctx.fillStyle='#f6f9ff';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
  }
 }
 return {bake,paint}
@@ -343,7 +343,7 @@ function paint(instant=false){
  set(by('point'),'transform','translate('+x+' 100)')
  set(by('track'),'d','M'+p[0]+' 100H372')
  set(by('trail'),'d','M'+p[0]+' 100H'+x)
- set(by('dot'),'fill',filled?'#a7f4d6':'#0e1b2b')
+ set(by('dot'),'fill',filled?'#ff9e91':'#0e1b2b')
  by('value').classList.toggle('cx-fill',filled)
  txt(by('word'),filled?'Marked':'Unmarked')
  txt(by('expression'),ns[n])
@@ -469,7 +469,7 @@ const media=matchMedia('(prefers-reduced-motion: reduce)')
 const diagram=section.querySelector('.re-diagram')
 const seedButtons=[...section.querySelectorAll('[data-re-seed]')]
 const trace=el('trace'),action=el('action'),play=el('play'),demo=el('demo')
-const paintDot=(dot,value)=>dot.setAttribute('fill',value?'#a7f4d6':'#0e1a2a')
+const paintDot=(dot,value)=>dot.setAttribute('fill',value?'#ff9e91':'#0e1a2a')
 const name=v=>v?'Marked':'Unmarked'
 const lower=v=>name(v).toLowerCase()
 const show=(node,on)=>node.setAttribute('visibility',on?'visible':'hidden')
@@ -707,7 +707,7 @@ function draw(parent,tag,attrs={},label){
  return node
 }
 const on=(node,yes)=>set(node,'visibility',yes?'visible':'hidden')
-const mint='#a7f4d6',sky='#8fceff',gold='#f5cf89',ink='#0d1c2e'
+const mint='#ff9e91',sky='#8fceff',gold='#f5cf89',ink='#0d1c2e'
 const colors=i=>i===8?gold:[1,5,6,7].includes(i)?sky:mint
 const label=i=>i===8?'a':String(i)
 const level=v=>v?'marked':'unmarked'
@@ -1034,7 +1034,7 @@ const by=id=>document.getElementById('tr-'+id)
 const demo=by('demo'),slider=by('slider'),play=by('play'),knock=by('knock')
 const origins=[...demo.querySelectorAll('[data-tr-start]')]
 const media=matchMedia('(prefers-reduced-motion: reduce)')
-const mint='#a7f4d6',sky='#90d0ff',gold='#f6d194',ink='#0e1b2c'
+const mint='#ff9e91',sky='#90d0ff',gold='#f6d194',ink='#0e1b2c'
 const names='ABCD',sign=v=>v===1?'+1':'−1'
 const number=(u,v)=>(u===1?'1':'−1')+(v===1?' + i':' − i')
 const text=(el,value)=>{if(el.textContent!==String(value))el.textContent=value}
@@ -1076,7 +1076,7 @@ function plane(){
  set(by('horizontal'),'d','M220 '+y+'H'+x)
  for(let i=0;i<4;i++){
    const j=(start+i)%4,v=vertices[j]
-   set(v.g,'fill',held.vertex===j?gold:f.vertex===j?'#f4ffff':'#aec6d9')
+   set(v.g,'fill',held.vertex===j?gold:f.vertex===j?'#f6f9ff':'#aec6d9')
    set(v.dot,'fill',i<=q?gold:ink)
    set(v.dot,'stroke',i<=q?gold:'#7896af')
    set(links[j].g,'visibility',i<q?'visible':'hidden')
@@ -1332,7 +1332,7 @@ const demo=id('demo'),diagram=id('diagram'),play=id('play'),advance=id('step')
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 const tabs=[...demo.querySelectorAll('[data-pr-view]')]
 const since=()=>performance.now()
-const ink='#102035',mint='#a7f4d6',sky='#90d0ff',gold='#f6d08d'
+const ink='#102035',mint='#ff9e91',sky='#90d0ff',gold='#f6d08d'
 const side=i=>i===0||i===4
 const tone=i=>i===8||mode===2&&side(i)?gold:i===2||i===7?sky:mint
 const value=b=>b?'marked':'unmarked'
@@ -1614,7 +1614,7 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
      const live=scene!==3||featured
      const alpha=live?1:.54
      const bright=live&&reading
-     set(shell,'stroke',bright?'#e4f8ff':blue)
+     set(shell,'stroke',bright?'#f6f9ff':blue)
      set(shell,'stroke-width',bright?3:1.9)
      for(const a of inputs){
        const on=a.active&&moving

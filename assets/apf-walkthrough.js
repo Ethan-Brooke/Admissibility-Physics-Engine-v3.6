@@ -106,7 +106,7 @@ function waveform(container,anchor,title,top,low,count,opts={}){
    create(bg,'line',{x1:x(n),x2:x(n),y1:9,y2:68,stroke:'#304759'})
    create(bg,'text',{x:x(n),y:91,'text-anchor':'middle'},n)
  }
- const trail=create(svg,'path',{fill:'none',stroke:'#9eead3','stroke-width':3.1,'stroke-linejoin':'round','stroke-linecap':'round'})
+ const trail=create(svg,'path',{fill:'none',stroke:'#ff9e91','stroke-width':3.1,'stroke-linejoin':'round','stroke-linecap':'round'})
  const points=create(svg,'g',{})
  const tip=create(svg,'circle',{r:5.7,fill:'#ffcf82',stroke:'#10202c','stroke-width':1.8})
  let previous=''
@@ -118,7 +118,7 @@ function waveform(container,anchor,title,top,low,count,opts={}){
    let line='M88 '+y(samples[0])
    samples.forEach((value,n)=>{
     if(n)line+=' H'+x(n)+' V'+y(value)
-    create(points,'circle',{cx:x(n),cy:y(value),r:3.6,fill:'#a3efdc'})
+    create(points,'circle',{cx:x(n),cy:y(value),r:3.6,fill:'#ff9e91'})
    })
    const n=samples.length-1
    const words=samples.map(v=>v===1?top:v===0?low:opts.middle)
@@ -495,7 +495,7 @@ function paint(lap){
    const light=ctx.createRadialGradient(x,y,0,x,y,radius)
    light.addColorStop(0,'rgba(167,255,219,.5)');light.addColorStop(1,'rgba(167,255,219,0)')
    ctx.fillStyle=light;ctx.fillRect(x-radius,y-radius,2*radius,2*radius)
-   ctx.fillStyle='#e3fff4';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
+   ctx.fillStyle='#f6f9ff';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
  }
 }
 return {bake,paint}
@@ -967,7 +967,7 @@ function paint(lap){
    const light=ctx.createRadialGradient(x,y,0,x,y,radius)
    light.addColorStop(0,'rgba(167,255,219,.5)');light.addColorStop(1,'rgba(167,255,219,0)')
    ctx.fillStyle=light;ctx.fillRect(x-radius,y-radius,2*radius,2*radius)
-   ctx.fillStyle='#e3fff4';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
+   ctx.fillStyle='#f6f9ff';ctx.beginPath();ctx.arc(x,y,max(2,zoom*.034),0,tau);ctx.fill()
  }
 }
 return {bake,paint}
@@ -1119,7 +1119,7 @@ function paint(instant=false){
  set(by('point'),'transform','translate('+x+' 100)')
  set(by('track'),'d','M'+p[0]+' 100H372')
  set(by('trail'),'d','M'+p[0]+' 100H'+x)
- set(by('dot'),'fill',filled?'#a7f4d6':'#0e1b2b')
+ set(by('dot'),'fill',filled?'#ff9e91':'#0e1b2b')
  by('value').classList.toggle('cx-fill',filled)
  txt(by('word'),filled?'Marked':'Unmarked')
  txt(by('expression'),ns[n])
@@ -1239,7 +1239,7 @@ const trace=el('trace'),action=el('action'),play=el('play'),demo=el('demo')
 const local=APFReader.scene(demo)
 const wave=APFReader.waveform(demo,demo.querySelector('.re-history'),'Input waveform','Marked','Unmarked',5)
 local.start(()=>launch(true))
-const paintDot=(dot,value)=>dot.setAttribute('fill',value?'#a7f4d6':'#0e1a2a')
+const paintDot=(dot,value)=>dot.setAttribute('fill',value?'#ff9e91':'#0e1a2a')
 const name=v=>v?'Marked':'Unmarked'
 const lower=v=>name(v).toLowerCase()
 const show=(node,on)=>node.setAttribute('visibility',on?'visible':'hidden')
@@ -1473,7 +1473,7 @@ function draw(parent,tag,attrs={},label){
  return node
 }
 const on=(node,yes)=>set(node,'visibility',yes?'visible':'hidden')
-const mint='#a7f4d6',sky='#8fceff',gold='#f5cf89',ink='#0d1c2e'
+const mint='#ff9e91',sky='#8fceff',gold='#f5cf89',ink='#0d1c2e'
 const colors=i=>i===8?gold:[1,5,6,7].includes(i)?sky:mint
 const label=i=>i===8?'a':String(i)
 const level=v=>v?'marked':'unmarked'
@@ -1794,7 +1794,7 @@ const local=APFReader.scene(demo)
 local.start(()=>runTo(false))
 const origins=[...demo.querySelectorAll('[data-tr-start]')]
 const media=matchMedia('(prefers-reduced-motion: reduce)')
-const mint='#a7f4d6',sky='#90d0ff',gold='#f6d194',ink='#0e1b2c'
+const mint='#ff9e91',sky='#90d0ff',gold='#f6d194',ink='#0e1b2c'
 const names='ABCD',sign=v=>v===1?'+1':'−1'
 const number=(u,v)=>(u===1?'1':'−1')+(v===1?' + i':' − i')
 const text=(el,value)=>{if(el.textContent!==String(value))el.textContent=value}
@@ -1836,7 +1836,7 @@ function plane(){
  set(by('horizontal'),'d','M220 '+y+'H'+x)
  for(let i=0;i<4;i++){
    const j=(start+i)%4,v=vertices[j]
-   set(v.g,'fill',held.vertex===j?gold:f.vertex===j?'#f4ffff':'#aec6d9')
+   set(v.g,'fill',held.vertex===j?gold:f.vertex===j?'#f6f9ff':'#aec6d9')
    set(v.dot,'fill',i<=q?gold:ink)
    set(v.dot,'stroke',i<=q?gold:'#7896af')
    set(links[j].g,'visibility',i<q?'visible':'hidden')
@@ -2086,7 +2086,7 @@ local.start(()=>launch(false,false))
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 const tabs=[...demo.querySelectorAll('[data-pr-view]')]
 const since=()=>local.now()
-const ink='#102035',mint='#a7f4d6',sky='#90d0ff',gold='#f6d08d'
+const ink='#102035',mint='#ff9e91',sky='#90d0ff',gold='#f6d08d'
 const side=i=>i===0||i===4
 const tone=i=>i===8||mode===2&&side(i)?gold:i===2||i===7?sky:mint
 const value=b=>b?'marked':'unmarked'
@@ -2368,7 +2368,7 @@ function makeCircuit({svg,container,vertices,moving,leads,tone,flip,prefix,ink})
      const live=scene!==3||featured
      const alpha=live?1:.54
      const bright=live&&reading
-     set(shell,'stroke',bright?'#e4f8ff':blue)
+     set(shell,'stroke',bright?'#f6f9ff':blue)
      set(shell,'stroke-width',bright?3:1.9)
      for(const a of inputs){
        const on=a.active&&moving
@@ -2932,7 +2932,7 @@ APFModulator.twoMemories({makeRingModel,media,draw,set})
       draw(trace,'text',{x:x(j),y:148,'text-anchor':'middle',class:event?'eg-done':'eg-future'},label)
       if(!event)continue
       const {before,after,i}=event, rises=after>before
-      const ink=rises?'#ffcc81':'#92e3d4'
+      const ink=rises?'#ffcc81':'#ff9e91'
       const line='M'+x(j-1)+' '+y(before)+'H'+x(j)+'V'+y(after)
       draw(trace,'path',{d:line,stroke:ink,fill:'none','stroke-width':3,'stroke-linejoin':'round',pathLength:1,class:j===last?'eg-latest':''})
       if(j===last)draw(trace,'circle',{cx:x(j),cy:y(after),r:10,fill:ink,opacity:.19})
@@ -3072,7 +3072,7 @@ APFModulator.twoMemories({makeRingModel,media,draw,set})
   }
   function graph(s,t){
     const lines=get('[data-lines]'), x=104+34*s, y=100+34*t
-    const mint='#99ead7', sky='#a6d6ff', gold='#ffcc81'
+    const mint='#ff9e91', sky='#a6d6ff', gold='#ffcc81'
     const path=(d,color,w,dashed=false,animate=false)=>{
       const el=node('path',{d,stroke:color,fill:'none','stroke-width':w,'stroke-linecap':'round'})
       if(dashed)el.setAttribute('stroke-dasharray','3 5')

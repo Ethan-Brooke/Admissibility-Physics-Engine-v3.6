@@ -187,3 +187,20 @@ for path in ['index.html', 'quantum-chain/illustrated/index.html']:
     page = (ROOT/path).read_text(encoding='utf-8')
     assert '/assets/e4-memories.svg' in page and 'Original circular drawing' not in page, path
 print('Modulator connections and previous image URLs: PASS')
+
+# Catch pages left on an older theme after a template or board change.
+wave = ROOT/'assets/wave.css'
+revision = hashlib.sha256(wave.read_bytes()).hexdigest()[:12]
+link = f'<link rel="stylesheet" href="/assets/wave.css?v={revision}">'
+assert (ROOT/'quantum-chain/assets/lof_equations.svg').is_file()
+assert '../quantum-chain/assets/lof_equations.svg' in wave.read_text(encoding='utf-8')
+for path in [*pages, ROOT/'engine.html']:
+    markup = path.read_text(encoding='utf-8')
+    assert markup.count(link) == markup.count('href="/assets/wave.css') == 1, path
+    assert re.search(r'<html\b[^>]*\bclass="[^"]*\bwave\b', markup), path
+    assert markup.count('name="theme-color" content="#070c16"') == 1, path
+home = (ROOT/'index.html').read_text(encoding='utf-8')
+home_revision = hashlib.sha256((ROOT/'assets/wave-home.css').read_bytes()).hexdigest()[:12]
+assert f'href="/assets/wave-home.css?v={home_revision}"' in home
+assert home.count('id="linescape"') == 1
+print(f'Wave styles and shared equation background on {len(pages)+1} pages: PASS')

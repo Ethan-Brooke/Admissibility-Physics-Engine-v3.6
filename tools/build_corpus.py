@@ -15,7 +15,15 @@ CATALOG_CHECK = f"{check_day:%B} {check_day.day}, {check_day.year}"
 
 WALKTHROUGH_URL = 'https://ethan-brooke.github.io/APF-Paper-0-What-Physics-Permits/walkthroughs/'
 PAGE_UPDATES = {BASE+'/':'2026-12-06', BASE+'/reading-room.html':'2026-12-06', BASE+'/papers/paper-0/':'2026-12-06'}
-CSS_VERSION = hashlib.sha256((ROOT / 'assets/corpus.css').read_bytes()).hexdigest()[:12]
+def stylesheet(filename):
+    version = hashlib.sha256((ROOT / 'assets' / filename).read_bytes()).hexdigest()[:12]
+    return f'<link rel="stylesheet" href="/assets/{filename}?v={version}">'
+
+CORPUS_CSS = stylesheet('corpus.css')
+WAVE_CSS = stylesheet('wave.css')
+WAVE_HOME_CSS = stylesheet('wave-home.css')
+ICONS = (ROOT / 'tools/home_icons.html').read_text(encoding='utf-8')
+
 PERSON = {'@type':'Person','@id':BASE+'/#author','name':'Ethan Brooke','alternateName':'E. S. Brooke','identifier':'https://orcid.org/0009-0001-2261-4682','sameAs':['https://orcid.org/0009-0001-2261-4682','https://openalex.org/A5134431994','https://www.semanticscholar.org/author/Ethan-Brooke/91664375','https://scholar.google.com/citations?user=nghp6kAAAAAJ']}
 QC = json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
 QC_COMPANION = (ROOT/'tools/quantum_companion.html').read_text(encoding='utf-8').strip()
@@ -70,7 +78,6 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
         extra += '<link rel="alternate" type="application/json" href="/walkthrough.json" title="APF walkthrough and experiment index">'
         css = hashlib.sha256((ROOT/'assets/apf-home.css').read_bytes()).hexdigest()[:12]
         js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
-        extra += (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
         extra += f'<link rel="stylesheet" href="/assets/apf-home.css?v={css}">'
         ring_js = hashlib.sha256((ROOT/'assets/apf-modulator.js').read_bytes()).hexdigest()[:12]
         script += f'<script defer src="/assets/apf-modulator.js?v={ring_js}"></script>'
@@ -79,13 +86,13 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 
         script += f'<script src="/assets/apf-home.js?v={js}"></script>'
     return f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="wave"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title)}</title>{meta('description',description)}
-<link rel="canonical" href="{e(canonical)}">{meta('theme-color','#fbf8f0')}
+<link rel="canonical" href="{e(canonical)}">{meta('theme-color','#070c16')}
 {meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
 {meta('og:image',image,True)}{meta('og:image:width','1200',True)}{meta('og:image:height','630',True)}{meta('og:image:alt',alt,True)}{meta('twitter:card','summary_large_image')}
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
-<link rel="stylesheet" href="/assets/corpus.css?v={CSS_VERSION}">{extra}{ld(schema)}
+{ICONS}{CORPUS_CSS}{extra}{WAVE_CSS}{WAVE_HOME_CSS if is_home else ''}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
 </head>{body_tag}{nav}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
 
@@ -177,7 +184,7 @@ def add_quantum_notes(tour):
         positions=''.join('<i class="qn-here"></i>' if j==idx else '<i></i>' for j in range(len(notes)))
         card=f'''<div class="qn-card" id="{slug}" tabindex="-1" role="group" aria-labelledby="{slug}-title">
  <svg class="qn-sketch" aria-hidden="true" viewBox="0 0 102 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">{item["art"]}</svg>
- <div class="qn-head"><a href="#quantum-notes" aria-label="Quantum Chain, note {idx+1} of {len(notes)}. Read all notes together">Quantum Chain</a><span class="qn-position" aria-hidden="true">{positions}</span></div>
+ <div class="qn-head"><a href="#quantum-notes" data-note="{idx+1:02d}" aria-label="Quantum Chain, note {idx+1} of {len(notes)}. Read all notes together">Quantum Chain</a><span class="qn-position" aria-hidden="true">{positions}</span></div>
  <h4 id="{slug}-title">{e(item["title"])}</h4>
  <p>{copy}</p>
  <div class="qn-actions"><a class="qn-back" href="#{anchor}"><i aria-hidden="true">↖</i> {e(item["link"])}</a>{next_link}</div>
@@ -302,8 +309,7 @@ def build_reader_routes():
               'author':PERSON,'isPartOf':{'@id':BASE+'/#website'}}
     css = hashlib.sha256((ROOT/'assets/start-here.css').read_bytes()).hexdigest()[:12]
     js = hashlib.sha256((ROOT/'assets/start-here.js').read_bytes()).hexdigest()[:12]
-    extra = (ROOT/'tools/home_icons.html').read_text(encoding='utf-8')
-    extra += f'<link rel="stylesheet" href="/assets/start-here.css?v={css}">'
+    extra = f'<link rel="stylesheet" href="/assets/start-here.css?v={css}">'
     script = f'<script defer src="/assets/start-here.js?v={js}"></script>'
     (ROOT/'start-here.html').write_text(page(guide_title,description,url_start,body,schema,extra,script),encoding='utf-8')
     groups={}
@@ -335,6 +341,17 @@ for source, aliases in MODULATOR_ALIASES.items():
         if not target.exists() or target.read_bytes() != artwork:
             target.write_bytes(artwork)
 
+def refresh_wave_styles():
+    """Keep static pages on the same stylesheet revision as the generated corpus."""
+    for name in ['engine.html', *(p['path'] for p in QC['pages'])]:
+        target = ROOT / name
+        old = target.read_text(encoding='utf-8')
+        updated, count = re.subn(r'<link rel="stylesheet" href="/assets/wave\.css\?v=[0-9a-f]+">', WAVE_CSS, old)
+        assert count == 1, name
+        if old != updated:
+            target.write_bytes(updated.encode('utf-8'))
+
+refresh_wave_styles()
 for item in ITEMS: write_paper(item)
 build_reading_room(); build_home(); build_reader_routes()
 (ROOT/'corpus.bib').write_text('\n'.join(bib(x) for x in ITEMS),encoding='utf-8')

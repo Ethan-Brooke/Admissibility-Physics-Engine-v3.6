@@ -2,7 +2,7 @@
 // The caller supplies the existing simulation, including its unmodified update order.
 const APFModulator = (() => {
   const points = [[105,93],[77,241],[163,167],[277,167],[335,93],[363,241],[163,315],[277,315],[220,29]]
-  const blue='#91d3ff', mint='#a2f1d5', gold='#ffcf82', dark='#0d1e30'
+  const blue='#91d3ff', mint='#ff9e91', gold='#ffcf82', dark='#0d1e30'
   const color=i=>i===8?gold:[0,2,3,4].includes(i)?mint:blue
   const key=i=>i===8?'a':String(i)
   const middle=(x,y)=>'translate('+x+' '+y+')'
