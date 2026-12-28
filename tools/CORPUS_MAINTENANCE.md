@@ -12,7 +12,9 @@ Commit only the intended site files, push to the existing Pages branch, wait for
 
 The manifest review date drives the catalog verification note. Advance it only after checking all current Zenodo records, edition metadata and PDF checksums. Update the route timestamp and manifest checksum together. Change sitemap dates for substantive page updates. A catalog check leaves the publication dates and article metadata intact. The catalog is complete and navigable without JavaScript; the script only adds filtering.
 
-Preserve the original website typography at the author's request (2026-12-05): the Segoe UI/system sans stack for prose and headings, and the ui-monospace/Cascadia Code/Segoe UI Mono/Consolas stack for the brand, labels, buttons and bibliographic details. The shared stylesheet retains the earlier heading weights, italic hero accent and text proportions. The generator fingerprints the stylesheet URL so a visual update is not hidden behind a cached CSS file.
+Use the Sora design selected for the APF profile and site. Sora sets the wordmark and display headings, Source Sans 3 sets running text and IBM Plex Mono sets technical labels, values and code. Retain STIX Two Text on the Quantum Chain for mathematical notation. Keep the silver symbol, slanted gold second line, small-screen line breaks and selectable text in the wordmark. The homepage and Start Here use `tools/home_navigation.html`.
+
+The shared font faces and type rules are in `assets/wave.css` and the homepage adjustments are in `assets/wave-home.css`. The original files, licenses and provenance for each local font are under `assets/fonts/`. Retain the font preloads for Sora and the upright reading font when creating a board. The validator checks each font file against its recorded checksum. Test at 320 and 390 pixels, near the menu breakpoint and on desktop, including a long publication title, the walkthrough, notes, equations and footer.
 
 
 ## Reading guide and topic routes

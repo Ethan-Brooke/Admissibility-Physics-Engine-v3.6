@@ -1,4 +1,4 @@
-.qboard,.qfoot,.landing{font:16px/1.57 'Hanken Grotesk',system-ui,sans-serif;color:var(--sw-boardText);overflow-wrap:anywhere}
+.qboard,.qfoot,.landing{font:16px/1.57 var(--sans);color:var(--sw-boardText);overflow-wrap:anywhere}
 .wrapq{max-width:1100px;width:90%;margin:auto}
 .qboard *,.qfoot *{box-sizing:border-box}
 .qboard a,.qfoot a,.landing a{text-underline-offset:.21em;text-decoration-thickness:1px}
@@ -60,7 +60,7 @@ summary:hover{color:#fff}
 .atlas .note,.atlas .src,.qfoot{color:#b4c8d9;font-size:15px}
 .atlas .layer{border-top:1px solid var(--sw-boardLine)}
 .layer summary{padding:14px 0}
-.atlas code,.context code{font: .87em 'JetBrains Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.atlas code,.context code{font: .87em var(--mono);overflow-wrap:anywhere}
 .atlas pre{white-space:pre-wrap}
 .atlas .scroll-table,.context .scroll-table{overflow:auto;margin:24px 0;padding:4px}
 .atlas table,.context table{border-collapse:collapse;font-size:.95rem;text-align:left;width:100%}

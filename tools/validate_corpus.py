@@ -204,3 +204,23 @@ home_revision = hashlib.sha256((ROOT/'assets/wave-home.css').read_bytes()).hexdi
 assert f'href="/assets/wave-home.css?v={home_revision}"' in home
 assert home.count('id="linescape"') == 1
 print(f'Wave styles and shared equation background on {len(pages)+1} pages: PASS')
+
+# Keep the APF wordmark selectable and verify the same local font files on all routes.
+font_dir = ROOT/'assets/fonts'
+font_sources = json.loads((font_dir/'sources.json').read_text(encoding='utf-8'))
+font_css = wave.read_text(encoding='utf-8')
+assert {entry['name'] for entry in font_sources} == {'Sora','Source Sans 3','IBM Plex Mono','STIX Two Text'}
+for entry in font_sources:
+    filename = entry['file']
+    font = (font_dir/filename).read_bytes()
+    assert font[:4] == b'wOF2' and hashlib.sha256(font).hexdigest() == entry['sha256'], filename
+    assert f'url("fonts/{filename}")' in font_css, filename
+    assert (font_dir/(entry['name'].lower().replace(' ', '')+'-OFL.txt')).is_file(), filename
+for path in [*pages, ROOT/'engine.html']:
+    page = path.read_text(encoding='utf-8')
+    assert 'fonts.googleapis.com' not in page and '/assets/apf-name.webp' not in page, path
+    for face in ('sora', 'sourcesans3'):
+        assert page.count(f'as="font" href="/assets/fonts/{face}.woff2"') == 1, path
+for path in [ROOT/'index.html', ROOT/'start-here.html']:
+    assert '<span class="wordmark">Admissibility Physics</span>' in path.read_text(encoding='utf-8'), path
+print('Local webfonts, licenses, text wordmark and font preloads: PASS')

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Sora",
+    "css": "https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/sora/OFL.txt",
+    "sha256": "fa26406eeda9a3c6ec3d9ea8813c3045d6dc755e30c716d5c094e8ef43be5a7f",
+    "weight": "100 800",
+    "style": "normal",
+    "subset": "latin",
+    "file": "sora.woff2"
+  },
+  {
+    "name": "Source Sans 3",
+    "file": "sourcesans3-italic.woff2",
+    "weight": "200 900",
+    "style": "italic",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpMtKy2OAdR1K-IwhWudF-R3woqZ-LY.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+    "sha256": "5fbc14d56cea35e60596c72ca969b349443c6a536f74e11748eed8b3a396e61d"
+  },
+  {
+    "name": "Source Sans 3",
+    "file": "sourcesans3-greek.woff2",
+    "weight": "200 900",
+    "style": "normal",
+    "subset": "greek",
+    "css": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3wwaZfrc.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+    "sha256": "dd6ec3878cf37dc8b864562acf1a37bd8c9e0ca638d7f75a7cd6b6f7ae16cf3d"
+  },
+  {
+    "name": "Source Sans 3",
+    "file": "sourcesans3.woff2",
+    "weight": "200 900",
+    "style": "normal",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZQ.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+    "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5"
+  },
+  {
+    "name": "IBM Plex Mono",
+    "file": "ibmplexmono-400.woff2",
+    "weight": "400",
+    "style": "normal",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+    "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+  },
+  {
+    "name": "IBM Plex Mono",
+    "file": "ibmplexmono-600.woff2",
+    "weight": "600",
+    "style": "normal",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+    "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1"
+  },
+  {
+    "name": "STIX Two Text",
+    "file": "stixtwotext-italic-400-greek.woff2",
+    "weight": "400",
+    "style": "italic",
+    "subset": "greek",
+    "css": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@0;1&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/stixtwotext/v18/YA9Er02F12Xkf5whdwKf11l0p7uWhf8lJUzXZT2omsvbYRFkM3WD.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/stixtwotext/OFL.txt",
+    "sha256": "3aa23c0216f6627144e74feab57bb68edff09f6e987dda84e7c83a0123fd7d81"
+  },
+  {
+    "name": "STIX Two Text",
+    "file": "stixtwotext-italic-400.woff2",
+    "weight": "400",
+    "style": "italic",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@0;1&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/stixtwotext/v18/YA9Er02F12Xkf5whdwKf11l0p7uWhf8lJUzXZT2omsvbYRJkMw.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/stixtwotext/OFL.txt",
+    "sha256": "3d76ab92269582b8e11f3d969eaf93bb9609f1e08d5433fd18633e78e7900638"
+  },
+  {
+    "name": "STIX Two Text",
+    "file": "stixtwotext-400-greek.woff2",
+    "weight": "400",
+    "style": "normal",
+    "subset": "greek",
+    "css": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@0;1&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/stixtwotext/v18/YA9Gr02F12Xkf5whdwKf11l0jbKkeidMTtZ5Yihg2ROcURB8Nw.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/stixtwotext/OFL.txt",
+    "sha256": "4fa4bffcebed38c4f8637ee8f6328c533e7a3e299cd81b2641af7921c78384a1"
+  },
+  {
+    "name": "STIX Two Text",
+    "file": "stixtwotext-400.woff2",
+    "weight": "400",
+    "style": "normal",
+    "subset": "latin",
+    "css": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@0;1&display=swap",
+    "woff2": "https://fonts.gstatic.com/s/stixtwotext/v18/YA9Gr02F12Xkf5whdwKf11l0jbKkeidMTtZ5Yihg2ROfURA.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/stixtwotext/OFL.txt",
+    "sha256": "65f8cdee99e0c883fa05a493812ad15fd93e3af5510276661e34c204f771e514"
+  }
+]

@@ -1,3 +1,78 @@
+/* The Latin webfonts load locally. Additional Greek glyphs load on demand. */
+@font-face {
+  font-family: "Sora";
+  src: url("fonts/sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/sourcesans3-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/sourcesans3-greek.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  unicode-range: U+0370-03FF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/sourcesans3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibmplexmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibmplexmono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stixtwotext-italic-400-greek.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0370-03FF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stixtwotext-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stixtwotext-400-greek.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0370-03FF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stixtwotext-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Wave. The same palette is used by the corpus, experiments and proof boards. */
 :root {
   --sw-paper: #0b1019;
@@ -64,7 +139,6 @@ html.wave .site-header:not(:has(.wordmark)) a.brand{color:var(--sw-heading)}
 /* The plate comes from the Quantum Chain. The text layer is darker on reading pages. */
 html.wave {
   color-scheme: dark;
-  --print: "Baskerville Old Face", Baskerville, "Times New Roman", serif;
   --gilt: #ffc16a;
   --snow: #f2f4fa;
   --pale: #c0cadd;
@@ -87,14 +161,12 @@ html.wave .hero:not(.home-hero) {
 }
 html.wave .site-header:not(:has(.wordmark)) {background-color:var(--dark)}
 html.wave body:not(#top) :is(.hero h1,.paper-heading h1,.section h2,.catalog-entry h3){
-  font-family:var(--print);font-weight:400;letter-spacing:-.025em
+  font-family:var(--display);font-weight:460;letter-spacing:-.043em
 }
-html.wave body:not(#top) :is(.hero h1,.paper-heading h1){font-size:clamp(40px,5.1vw,72px);line-height:1.05}
-html.wave .hero h1 .cyan{font-family:"Times New Roman",serif}
+html.wave body:not(#top) :is(.hero h1,.paper-heading h1){font-size:clamp(36px,4.4vw,64px);line-height:1.1}
 html.wave .paper-heading h1{overflow-wrap:anywhere}
 html.wave .paper-heading .button,html.wave .paper .entry-links{overflow-wrap:anywhere}
 html.wave .nav .brand img,html.wave .nav .wordmark{mix-blend-mode:screen}
-html.wave .site-header .wordmark{filter:contrast(1.1)}
 html.wave .brand img[src$="/esb-symbol.svg"]{filter:brightness(0) invert(.96)}
 html.wave .catalog-entry h3 a{color:#afd6ff}
 html.wave .catalog-entry h3 a:hover{color:var(--gilt)}
@@ -112,10 +184,88 @@ html.wave .wrap.banner a img{mix-blend-mode:screen}
 }
 @media (max-width:560px) {
   html.wave{--lof-size:836px;--paper-layer:linear-gradient(90deg,#0b101988,#0b1019bd 20%,#0b1019bd 80%,#0b101988)}
-  html.wave .catalog-entry h3{font-size:24px}
+  html.wave .catalog-entry h3{font-size:21px}
 }
 @media (prefers-reduced-motion: reduce) {
   html.wave{scroll-behavior:auto}
+}
+/* Sora carries the identity. The reading and code faces share the site's local font files. */
+html.wave {
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --print: var(--display);
+  --serif: var(--display);
+  --sn: var(--sans);
+  --mn: var(--mono);
+}
+html.wave body {
+  font-family:var(--sans);
+  font-kerning:normal;
+  -webkit-font-smoothing:antialiased;
+}
+html.wave :is(h1,h2,h3,h4,h5,.hdr-t,.sec-t){
+  font-family:var(--display);
+  letter-spacing:-.034em;
+  text-wrap:balance;
+}
+html.wave :is(h1,h2,h3,h4,h5) {overflow-wrap:anywhere}
+html.wave :is(.site-header a.brand,.qc-site-header a.qc-brand,footer a.brand),
+html.wave .wrap.banner > a:first-child{
+  font:590 20.47px/1.1 var(--display);
+  letter-spacing:-.04em;
+  color:var(--snow);
+}
+html.wave :is(.site-header .brand,.qc-site-header .qc-brand){gap:10px}
+html.wave :is(.site-header .brand,.qc-site-header .qc-brand) img:first-child{width:46px;height:46px}
+html.wave :is(.brand .cyan,.qc-brand .qc-cyan){color:inherit}
+html.wave :is(.nav-links,.qc-nav-links){font:500 15.5px/1.4 var(--sans)}
+html.wave :is(.nav-links,.qc-nav-links) a{white-space:nowrap}
+html.wave .site-header .wordmark{display:inline-block;white-space:nowrap;width:auto}
+html.wave :is(.hero,.paper-heading) h1 {text-wrap:balance}
+html.wave :is(.hero .cyan,.opening h1 em){font-family:var(--display);font-weight:545}
+html.wave .catalog-entry h3{line-height:1.25;text-wrap:pretty}
+html.wave .abstract p{font-size:clamp(18px,1.4vw,20px);line-height:1.62}
+html.wave .reading-copy h2{font-weight:520}
+html.wave .paper-heading h1{max-width:29ch}
+html.wave :is(.entry-number,.eyebrow,.footer-note,.tag,.kicker,.qn-head,.rg-kicker,.eg-kicker,.ip-kicker,pre,code,kbd,samp){
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+html.wave .paper-heading .button,html.wave .catalog-entry .button{font:600 16px/1.35 var(--sans)}
+html.wave .paper-heading .button-note{font:400 13px/1.35 var(--mono)}
+html.wave :is(.meter-head h2,.read-label){font-family:var(--mono);letter-spacing:.09em}
+html.wave .eyebrow{font-weight:600;letter-spacing:.115em}
+html.wave .stats strong{font-family:var(--display);font-weight:520;letter-spacing:-.047em}
+html.wave :is(.qboard,.qfoot,.landing,.fp,.lof-ground){font-family:var(--sans)}
+html.wave :is(.qboard,.landing,.fp,.lof-ground){font-size:17px}
+html.wave :is(.qboard,.landing,.fp,.lof-ground) :is(h2,h3){font-weight:490;line-height:1.19}
+html.wave :is(.qboard,.landing,.fp,.lof-ground) h1{font-weight:430;letter-spacing:-.048em;line-height:1.09}
+html.wave .qboard .tag,html.wave .landing .tag{font-family:var(--mono);letter-spacing:.09em}
+html.wave .fp :is(.f7-tag,.f7-step){font-family:var(--mono)}
+html.wave :is(.qboard,.fp,.lof-ground) button{font-family:var(--sans)}
+html.wave .qboard .oa-lineage,html.wave .atlas code{font-family:var(--mono)}
+html.wave .wrap.banner > a:first-child{font-size:clamp(14px,3vw,19px)}
+@media(max-width:990px){
+  html.wave :is(.nav:not(:has(.apf-menu)),.qc-nav){flex-wrap:wrap;gap:10px;padding-block:14px}
+  html.wave :is(.nav:not(:has(.apf-menu)) .nav-links,.qc-nav-links){gap:8px 18px;flex-wrap:wrap}
+}
+@media(max-width:690px){
+  html.wave :is(.site-header a.brand,.qc-site-header a.qc-brand,footer a.brand){font-size:min(4.47vw,20.47px)}
+  html.wave :is(.site-header .brand,.qc-site-header .qc-brand) img:first-child{width:36px;height:36px}
+  html.wave .wrap.banner > a:first-child{font-size:14px}
+  html.wave body:not(#top) :is(.hero h1,.paper-heading h1){font-size:clamp(30px,8.8vw,43px);line-height:1.12}
+  html.wave body:not(#top) .paper-heading h1{max-width:none;font-size:clamp(25px,7.65vw,42px);line-height:1.15}
+  html.wave body:not(#top) .hero:not(.guide-intro) h1{font-size:clamp(24px,7.45vw,42px)}
+  html.wave .eyebrow,html.wave .qboard .tag{font-size:11px;letter-spacing:.075em;text-wrap:balance}
+  html.wave .hero .lede{font-size:18px}
+  html.wave .qboard h1,html.wave .fp h1{font-size:clamp(27px,7.85vw,36px)}
+  html.wave .abstract p{line-height:1.55}
+  html.wave .footer-grid a.brand{font-size:18px}
+  html.wave .nav:not(:has(.apf-menu)) .nav-links,html.wave .qc-nav-links{font-size:15px}
+  html.wave .paper .button{max-width:100%;text-align:center}
+  html.wave .site-header .nav:has(.apf-menu){column-gap:6px}
+  html.wave body .site-header .brand .wordmark{width:auto;font-size:min(4.47vw,20.47px)}
 }
 @media print {
   html.wave{color-scheme:light;--lof-image:none;--paper-layer:none;--sw-paper:white;--sw-heading:black;--sw-body:#222;--sw-link:#193453;--sw-label:#273e55;--sw-quiet:#343a42}

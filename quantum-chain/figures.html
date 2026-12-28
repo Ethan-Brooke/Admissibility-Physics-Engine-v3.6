@@ -19,10 +19,8 @@
 <meta name="twitter:description" content="Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Read what the V1.9 results stand on.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://admissibilityphysics.com/quantum-chain/figures.html","url":"https://admissibilityphysics.com/quantum-chain/figures.html","name":"Figures: from the mark to the complex unit","description":"Eight figures explain the ring, its quarter turn and how recorded alternatives affect interference. Read what the V1.9 results stand on.","isPartOf":{"@type":"WebSite","name":"Admissibility Physics","url":"https://admissibilityphysics.com/"},"author":{"@type":"Person","name":"Ethan Brooke"},"inLanguage":"en","dateModified":"2026-12-24","relatedLink":["https://admissibilityphysics.com/quantum-chain/illustrated/","https://admissibilityphysics.com/quantum-chain/illustrated/#two-memories"],"hasPart":[{"@type":"WebPageElement","name":"Figure 5 · The knock is a quarter turn","url":"https://admissibilityphysics.com/quantum-chain/figures.html#fig-5","citation":["https://arxiv.org/abs/1905.12891","https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"]},{"@type":"WebPageElement","name":"Figure 6 · From rings to the complex unit","url":"https://admissibilityphysics.com/quantum-chain/figures.html#fig-6","citation":["https://arxiv.org/abs/1905.12891","https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"]},{"@type":"WebPageElement","name":"Figure 7 · From records to quantum structure","url":"https://admissibilityphysics.com/quantum-chain/figures.html#fig-7"}],"citation":[{"@type":"Book","name":"Laws of Form","author":{"@type":"Person","name":"George Spencer-Brown"},"datePublished":"1969","publisher":{"@type":"Organization","name":"George Allen & Unwin"}},{"@type":"ScholarlyArticle","name":"The BF Calculus and the Square Root of Negation","author":[{"@type":"Person","name":"Louis H. Kauffman"},{"@type":"Person","name":"Arthur M. Collings"}],"url":"https://arxiv.org/abs/1905.12891","datePublished":"2019-05-30","dateModified":"2020-04-27"}]}</script>
 <!-- quantum-seo:end -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=STIX+Two+Text:ital@0;1&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:var(--sw-boardBase);color:var(--sw-boardText);font-family:'Hanken Grotesk',system-ui,sans-serif}
+body{margin:0;background:var(--sw-boardBase);color:var(--sw-boardText);font-family:var(--sans)}
 a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 .fp{box-sizing:border-box;width:min(100%,1346px);margin:0 auto;padding:48px 32px 24px}
 .fp-kick{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9b6c6}
@@ -38,7 +36,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 .fig-n{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sw-boardLink)}
 .fig-cap h2{margin:0;font-weight:400;font-size:26px;line-height:1.2}
 .fig-cap p{grid-column:1;margin:4px 0 0;max-width:80ch;font-size:15px;line-height:1.6;color:#a9b6c6}
-.fig-toggle{grid-column:2;grid-row:2/4;align-self:end;font:600 13px/1 'Hanken Grotesk',system-ui,sans-serif;color:var(--sw-boardBase);background:var(--sw-boardLink);border:0;border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer}
+.fig-toggle{grid-column:2;grid-row:2/4;align-self:end;font:600 13px/1 var(--sans);color:var(--sw-boardBase);background:var(--sw-boardLink);border:0;border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer}
 .fig-toggle:hover,.fig-toggle:focus-visible{background:#ffffff}
 .fig-wrap{max-width:1280px;overflow-x:auto;border:1px solid #22324a;border-radius:12px;background:var(--sw-boardBase)}
 .fig-scale{transform-origin:0 0}
@@ -118,7 +116,8 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 @media(max-width:860px){#fig-2 .e4-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:460px){#fig-2 .e4-law{padding:13px}#fig-2 .e4-law>div:nth-child(3)>div>span:first-child{width:100%!important}}
 </style>
-<link rel="stylesheet" href="/assets/wave.css?v=343ba7ccc267">
+<link rel="preload" as="font" href="/assets/fonts/sora.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="/assets/fonts/sourcesans3.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wave.css?v=549b921d335c">
 <meta name="theme-color" content="#070c16">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -148,7 +147,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-0" class="fig" aria-labelledby="fig-0-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 0</span><h2 id="fig-0-t">The process at a glance</h2><p>Of 512 possible patterns, only four stay fixed. These eight steps explain how the circuit gives us a complex phase. <a href="#fig-7">See what follows for measurements</a>.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="1080">
-<div style="width: 1280px; height: 1080px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="width: 1280px; height: 1080px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-boardLink)">The Quantum Chain · Figure 0</div>
@@ -241,7 +240,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-1" class="fig" aria-labelledby="fig-1-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 1</span><h2 id="fig-1-t">The calculus, and the mark that re-enters</h2><p>Calling and crossing reduce every expression to marked or unmarked, so the calculus alone restricts nothing. The mark that re-enters has no static value and alternates step by step.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
-<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans); display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-boardLink)">Figure 1 · Laws of Form, chapters 2 to 11</div>
 <p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">The calculus restricts nothing; re-entry will not settle</span></p>
@@ -255,7 +254,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="font-size: 16px; line-height: 1.45"><b style="font-weight: 600">Calling.</b> <span style="color: #a9b6c6">To call twice is to call once.</span></div>
 </div>
 <div style="display: flex; align-items: center; gap: 24px">
-<div style="width: 220px; flex-shrink: 0; font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: var(--sw-boardLink); display: flex; align-items: flex-end; gap: 10px; height: 36px"><span style="display: inline-block; border-top: 2.5px solid var(--sw-boardLink); border-right: 2.5px solid var(--sw-boardLink); padding: 7px 7px 0 2px"><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid var(--sw-boardLink); border-right: 2.5px solid var(--sw-boardLink)"></span></span><span style="padding: 0 6px">=</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; color: #a9b6c6; padding-bottom: 4px">(nothing)</span></div>
+<div style="width: 220px; flex-shrink: 0; font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: var(--sw-boardLink); display: flex; align-items: flex-end; gap: 10px; height: 36px"><span style="display: inline-block; border-top: 2.5px solid var(--sw-boardLink); border-right: 2.5px solid var(--sw-boardLink); padding: 7px 7px 0 2px"><span style="display: inline-block; width: 22px; height: 14px; border-top: 2.5px solid var(--sw-boardLink); border-right: 2.5px solid var(--sw-boardLink)"></span></span><span style="padding: 0 6px">=</span><span style="font-family: var(--sans); font-size: 15px; color: #a9b6c6; padding-bottom: 4px">(nothing)</span></div>
 <div style="font-size: 16px; line-height: 1.45"><b style="font-weight: 600">Crossing.</b> <span style="color: #a9b6c6">To cross twice is not to cross.</span></div>
 </div>
 <div style="height: 1px; background: #22324a"></div>
@@ -268,7 +267,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <span style="padding-bottom: 2px; color: var(--sw-boardText)">(nothing)</span>
 </div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Any arrangement of marks comes down to one of two values, marked or unmarked. The algebra built on this is complete, and read as logic it is the two-valued Boolean algebra. Every relation between values is allowed: <span style="color: var(--sw-boardText)">the calculus on its own restricts nothing.</span></p>
-<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">the_two_initials_are_rules_of_the_archives_arithmetic<br>crossing_twice_is_the_same_as_not_crossing</div>
+<div style="margin-top: auto; font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6">the_two_initials_are_rules_of_the_archives_arithmetic<br>crossing_twice_is_the_same_as_not_crossing</div>
 </div>
 
 <div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 24px 28px; background: var(--sw-meterLow); border: 1px solid #22324a; border-radius: 12px; display: flex; flex-direction: column; gap: 16px">
@@ -284,7 +283,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <span style="display: block; width: 22px; height: 14px; border-top: 2.5px solid var(--sw-boardLink); border-right: 2.5px solid var(--sw-boardLink)"></span><span style="color: #3f6587; font-size: 18px">·</span>
 </div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">Knocked over and brought back, it never settles: <span style="color: var(--sw-boardText)">the wave without end.</span> Spencer-Brown's ring of eight (figure 2) is built of marks like this, fed back into one another.</p>
-<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">one_half_wave_of_the_modulator</div>
+<div style="margin-top: auto; font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6">one_half_wave_of_the_modulator</div>
 </div>
 </div>
 
@@ -305,15 +304,15 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">The quarter turn</h3><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #fc8f80"></span>Proved in Lean</span></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Start at rest. Flip <i>a</i> and hold it fixed for four updates. The two outputs advance by a quarter turn. In the equations, the mark over a value reverses it.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; font-family: 'STIX Two Text', Georgia, serif; font-size: 20px">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">One half wave</span><span><i>m</i>′<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span><span style="padding-left: 14px"><i>m</i>′<sub style="font-size: 12px">7</sub> = <i>m</i><sub style="font-size: 12px">3</sub></span></div>
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Two</span><span><i>m</i>″<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">3</sub></span></span><span style="padding-left: 14px"><i>m</i>″<sub style="font-size: 12px">7</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span></div>
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Four</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; color: var(--sw-boardText); padding-bottom: 2px">Both outputs return.</span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">One half wave</span><span><i>m</i>′<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span><span style="padding-left: 14px"><i>m</i>′<sub style="font-size: 12px">7</sub> = <i>m</i><sub style="font-size: 12px">3</sub></span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Two</span><span><i>m</i>″<sub style="font-size: 12px">3</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">3</sub></span></span><span style="padding-left: 14px"><i>m</i>″<sub style="font-size: 12px">7</sub> = <span style="display: inline-block; border-top: 1.5px solid var(--sw-boardLink); border-right: 1.5px solid var(--sw-boardLink); padding: 2px 5px 0 2px; line-height: 1.1"><i>m</i><sub style="font-size: 12px">7</sub></span></span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 100px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a9b6c6; padding-bottom: 4px">Four</span><span style="font-family: var(--sans); font-size: 16px; color: var(--sw-boardText); padding-bottom: 2px">Both outputs return.</span></div>
 </div>
 <div style="height: 1px; background: #22324a"></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Read a marked output as +1 and an unmarked one as −1, with <i>u</i> from mark 3 and <i>v</i> from mark 7. A half wave is then</p>
 <div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; color: var(--sw-boardLink); text-align: center">(<i>u</i>, <i>v</i>) ↦ (−<i>v</i>, <i>u</i>)</div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">Each gate uses NOR. It lights only when both its inputs are clear.</p>
-<details><summary style="cursor:pointer;color:#aed9fa">Names in Lean</summary><div style="margin-top:10px;font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_eight_marks_of_the_modulator<br>each_gate_of_two_is_one_mark_over_what_it_is_given<br>Spencer_Browns_modulator_steps_its_two_outputs_by_the_quarter_turn</div></details>
+<details><summary style="cursor:pointer;color:#aed9fa">Names in Lean</summary><div style="margin-top:10px;font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_eight_marks_of_the_modulator<br>each_gate_of_two_is_one_mark_over_what_it_is_given<br>Spencer_Browns_modulator_steps_its_two_outputs_by_the_quarter_turn</div></details>
 </div>
 
   <div class="e4-source">Spencer-Brown’s wiring · <a href="/#why-eight">Why eight marks are necessary under the symmetry and settling conditions</a> · <a href="/quantum-chain/#proof">The Quantum Chain V1.9</a></div>
@@ -322,7 +321,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-3" class="fig" aria-labelledby="fig-3-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 3</span><h2 id="fig-3-t">The restriction: 512 markings, four hold</h2><p>A marking holds when every mark already equals one cross over what it is given. Exactly four of the 512 do; in each, mark 2 is the cross of mark 3 and mark 6 the cross of mark 7.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="900">
-<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans); display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-boardLink)">Figure 3 · Where relations are first restricted</div>
 <p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">512 markings of the ring; four hold</span></p>
@@ -932,7 +931,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 </table>
 <div style="display: flex; gap: 18px; font-size: 13px; color: #a9b6c6"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-block; width: 14px; height: 10px; border-top: 2px solid var(--sw-boardLink); border-right: 2px solid var(--sw-boardLink)"></span>marked</span><span>·  unmarked</span><span><i>u</i>, <i>v</i>: marks 3 and 7, marked +1, unmarked −1</span></div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b6c6">In every held state mark 2 is the cross of mark 3, and mark 6 the cross of mark 7. The side alone does not fix the state: each side has two, and the ring keeps which one.</p>
-<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6">four_held_states_are_four · row 881</div>
+<div style="font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6">four_held_states_are_four · row 881</div>
 </div>
 </div>
 
@@ -943,7 +942,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-4" class="fig" aria-labelledby="fig-4-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 4</span><h2 id="fig-4-t">Which pairs of marks distinguish all four states?</h2><p>Of the 28 pairs of marks, four tell the held states apart: one of marks 2 and 3 with one of marks 6 and 7. The reading by marks 3 and 7 is forced up to crossing.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
-<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans); display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-boardLink)">Figure 4 · Reading the ring</div>
 <p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">Which pair of marks tells the four apart</span></p>
@@ -1070,7 +1069,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="display: flex; gap: 8px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #f2c94c; flex-shrink: 0"></span><span>In V1.9 we read gates 3 and 7. Their values distinguish all four settled states.</span></div>
 <div style="display: flex; gap: 8px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #a9b6c6; flex-shrink: 0; box-sizing: border-box"></span><span>Scope: the coordinate marks of a ring of eight, not every possible encoding.</span></div>
 </div>
-<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">a_pair_of_marks_tells_the_held_states_apart_iff<br>what_tells_a_held_rings_states_apart_is_marks_3_and_7_up_to_crossing</div>
+<div style="font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">a_pair_of_marks_tells_the_held_states_apart_iff<br>what_tells_a_held_rings_states_apart_is_marks_3_and_7_up_to_crossing</div>
 </div>
 </div>
 
@@ -1081,7 +1080,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-5" class="fig" aria-labelledby="fig-5-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 5</span><h2 id="fig-5-t">The knock is a quarter turn</h2><p>Flip the input and let the ring settle for four updates. The two outputs swap places and one flips. Repeat the experiment and both original outputs have flipped. This is the <a href="k3.html#quarter-turn-sources">square root of negation</a> in the BF calculus of Kauffman and Collings.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="800">
-<div style="position: relative; width: 1280px; height: 800px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif">
+<div style="position: relative; width: 1280px; height: 800px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans)">
 <svg aria-hidden="true" width="140" height="8" viewBox="0 0 140 8" preserveAspectRatio="none" style="position: absolute; left: 330px; top: 466px; width: 140px; height: 8px; overflow: visible; fill: none; stroke: #3f6587; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 140 4"></path></svg>
 <svg aria-hidden="true" width="8" height="228" viewBox="0 0 8 228" preserveAspectRatio="none" style="position: absolute; left: 396px; top: 356px; width: 8px; height: 228px; overflow: visible; fill: none; stroke: #3f6587; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 228"></path></svg>
 <svg role="img" aria-label="From A to B: one knock" width="171" height="8" viewBox="0 0 171 8" preserveAspectRatio="none" style="position: absolute; left: 315px; top: 296px; width: 171px; height: 8px; overflow: visible; fill: none; stroke: var(--sw-boardLink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="fig-5-arrow-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8fd3ff" stroke="none" style="stroke: none; fill: var(--sw-boardLink); fill: context-stroke"/></marker></defs><path d="M 171 4 L 4 4" marker-end="url(#fig-5-arrow-1)"></path></svg>
@@ -1112,7 +1111,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="padding: 10px 4px; border: 1px solid #22324a; border-radius: 8px"><div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 20px"><i>i</i>⁴ = 1</div><div style="font-size: 12px; color: #a9b6c6">four: back to the start</div></div>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b6c6">On the ring this square root of minus one comes from the circuit's own motion. The chain carries it forward as the quarter turn (figure 6).</p>
-<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_knock_crosses_the_input_is_held_and_four_or_more_steps_give_its_ring</div>
+<div style="font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #a9b6c6; overflow-wrap: anywhere">the_knock_crosses_the_input_is_held_and_four_or_more_steps_give_its_ring</div>
 </div>
 
 <div style="position: absolute; left: 64px; top: 716px; width: 1152px; font-size: 12px; line-height: 1.5; color: #a9b6c6">One ring has four phases. <a href="k3.html#k3">Settled families of loops give the full circle</a>. A single run can approximate a chosen turn. · <a href="/quantum-chain/#proof">The Quantum Chain V1.9</a></div>
@@ -1122,7 +1121,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <figure id="fig-6" class="fig" aria-labelledby="fig-6-t">
 <figcaption class="fig-cap"><span class="fig-n">Figure 6</span><h2 id="fig-6-t">From rings to the complex unit</h2><p>Louis H. Kauffman and Arthur M. Collings give the quarter turn a precise meaning in their <a href="https://arxiv.org/abs/1905.12891">BF calculus</a>. We show <a href="k3.html#quarter-turn-sources">how Spencer-Brown’s ring performs that turn</a> and why the common turn acts as multiplication by <i>i</i> throughout the measurement algebra. <a href="k4.html#k4">See why the distinction between parts and independent systems matters</a>.</p><button type="button" class="fig-toggle" aria-pressed="false" hidden>Actual size</button></figcaption>
 <div class="fig-wrap"><div class="fig-scale" style="width: 1280px" data-w="1280" data-h="1040">
-<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: 'Hanken Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 56px 64px; background: var(--sw-boardBase); color: var(--sw-boardText); font-family: var(--sans); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-boardLink)">Figure 6 · Complex phase</div>
 <p style="margin: 0; font-weight: 400; font-size: 36px; line-height: 1.15"><span style="display: inline-block; border-top: 2px solid #3f6587; border-right: 2px solid #3f6587; padding: 10px 20px 2px 0">From rings to the complex unit</span></p>
@@ -1153,7 +1152,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="font-size: 19px; font-weight: 600">Adding scores</div>
 <div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: var(--sw-boardLink); min-height: 26px"><i>S</i>(<i>F</i>) = Σ <i>S</i>(<i>p</i>)</div>
 <div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">For each test, score a family by adding its members’ scores. The corresponding complex vectors add component by component.</div>
-<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere"><a href="k3.html#overlap-proof">Why the scores add →</a></div>
+<div style="margin-top: auto; font-family: var(--mono); font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere"><a href="k3.html#overlap-proof">Why the scores add →</a></div>
 </div>
 <div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
 <div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: var(--sw-meterLow); border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
@@ -1176,7 +1175,7 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 <div style="font-size: 19px; font-weight: 600">The descent</div>
 <div style="font-family: 'STIX Two Text', Georgia, serif; font-size: 18px; color: var(--sw-boardLink); min-height: 26px">central <i>J</i>, <i>J</i>² = −1</div>
 <div style="font-size: 14px; line-height: 1.5; color: #a9b6c6">The specified quarter turn has a unique representative in the readout algebra. Its square is −1, so it acts as the complex unit.</div>
-<div style="margin-top: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere">the_quarter_turn_descends_to_exactly_one_central_element_that_squares_to_minus_one</div>
+<div style="margin-top: auto; font-family: var(--mono); font-size: 10px; line-height: 1.5; color: #a9b6c6; overflow-wrap: anywhere">the_quarter_turn_descends_to_exactly_one_central_element_that_squares_to_minus_one</div>
 </div>
 <div aria-hidden="true" style="align-self: center; color: #3f6587; font-size: 22px">→</div>
 <div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 18px; background: var(--sw-meterLow); border: 1px solid #22324a; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">

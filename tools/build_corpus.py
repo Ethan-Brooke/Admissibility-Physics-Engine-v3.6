@@ -19,6 +19,7 @@ def stylesheet(filename):
     version = hashlib.sha256((ROOT / 'assets' / filename).read_bytes()).hexdigest()[:12]
     return f'<link rel="stylesheet" href="/assets/{filename}?v={version}">'
 
+FONT_HINTS = '<link rel="preload" as="font" href="/assets/fonts/sora.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="/assets/fonts/sourcesans3.woff2" type="font/woff2" crossorigin>'
 CORPUS_CSS = stylesheet('corpus.css')
 WAVE_CSS = stylesheet('wave.css')
 WAVE_HOME_CSS = stylesheet('wave-home.css')
@@ -92,7 +93,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 {meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
 {meta('og:image',image,True)}{meta('og:image:width','1200',True)}{meta('og:image:height','630',True)}{meta('og:image:alt',alt,True)}{meta('twitter:card','summary_large_image')}
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
-{ICONS}{CORPUS_CSS}{extra}{WAVE_CSS}{WAVE_HOME_CSS if is_home else ''}{ld(schema)}
+{ICONS}{FONT_HINTS}{CORPUS_CSS}{extra}{WAVE_CSS}{WAVE_HOME_CSS if is_home else ''}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>
 </head>{body_tag}{nav}<main id="main">{body}</main>{FOOT}{script}</body></html>'''
 
