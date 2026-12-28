@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Admissibility Physics">
+<style>
+.apf-small .st0{fill:none;stroke:#FFFFFF;stroke-width:2;stroke-linecap:round;stroke-miterlimit:10;}
+.apf-detail{display:none}
+@media (min-width:96px){.apf-small{display:none}.apf-detail{display:inline}}
+</style>
+<svg class="apf-small" x="0" y="0" width="256" height="256" viewBox="0 0 62.75 62.75">
+<g>
+	<polygon class="st0" points="40.14,52.63 40.13,52.63 31.3,61.34 22.59,52.63 22.59,52.59 22.55,10.27 31.31,1.42 40.11,10.27 	"/>
+	<polygon class="st0" points="10.12,40.22 10.12,40.21 1.41,31.37 10.12,22.67 10.16,22.67 52.48,22.63 61.33,31.39 52.48,40.19
+		"/>
+	<polygon class="st0" points="22.46,52.55 22.46,52.55 10.05,52.46 10.06,40.14 10.08,40.12 39.98,10.16 52.43,10.1 52.39,22.58
+		"/>
+	<polygon class="st0" points="10.01,22.54 10.02,22.54 10.11,10.13 22.42,10.14 22.45,10.17 52.4,40.06 52.47,52.51 39.99,52.48
+		"/>
+	<circle class="st0" cx="31.34" cy="31.45" r="1.06"/>
+	<circle class="st0" cx="31.33" cy="31.42" r="26.56"/>
+</g>
+
+</svg>
+<svg class="apf-detail" x="0" y="0" width="256" height="256" viewBox="1.3005 1.38425 65.62 65.62">
+<g id="occupant-symbol" transform="translate(34.1105 34.194250000000004) scale(1 -1) translate(-34.1105 -34.12515)" fill="none" stroke="#fff" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="7">
+    <path transform="translate(11.2864 52.388)" d="M0 0 L0 4.562 L13.37 4.562 L16.903 8.096"/>
+    <path transform="translate(5.0823 30.8758)" d="M0 0 L-3.25 3.25 L6.204 12.704 L6.204 17.695"/>
+    <path transform="translate(16.0286 11.3006)" d="M0 0 L-4.742 0 L-4.742 13.371 L-8.239 16.867"/>
+    <path transform="translate(37.4339 5.1702)" d="M0 0 L-3.324 -3.323 L-12.778 6.13 L-17.651 6.13"/>
+    <path transform="translate(56.9339 15.7649)" d="M0 0 L0 -4.464 L-13.37 -4.464 L-16.785 -7.879"/>
+    <path transform="translate(63.0892 37.4251)" d="M0 0 L3.299 -3.299 L-6.155 -12.754 L-6.155 -17.583"/>
+    <path transform="translate(52.3235 56.9495)" d="M0 0 L4.61 0 L4.61 -13.37 L8.064 -16.823"/>
+    <path transform="translate(30.8831 63.1761)" d="M0 0 L3.227 3.227 L12.682 -6.227 L17.627 -6.227"/>
+    <path transform="translate(11.2864 52.388)" d="M0 0 L0 4.562 L13.37 4.562 L16.904 8.096"/>
+    <path transform="translate(5.0823 30.8758)" d="M0 0 L-3.25 3.25 L6.204 12.704 L6.204 17.695"/>
+    <path transform="translate(15.9432 11.3006)" d="M0 0 L-4.657 0 L-4.657 13.371 L-8.153 16.867"/>
+    <path transform="translate(37.4339 5.1702)" d="M0 0 L-3.324 -3.323 L-12.778 6.13 L-17.651 6.13"/>
+    <path transform="translate(56.9339 16.0071)" d="M0 0 L0 -4.707 L-13.37 -4.707 L-16.785 -8.121"/>
+    <path transform="translate(63.0887 37.4251)" d="M0 0 L3.3 -3.299 L-6.155 -12.754 L-6.155 -17.583"/>
+    <path transform="translate(52.3235 56.9495)" d="M0 0 L4.61 0 L4.61 -13.37 L8.063 -16.822"/>
+    <path transform="translate(30.8831 63.1761)" d="M0 0 L3.227 3.227 L12.682 -6.227 L17.627 -6.227"/>
+    <path transform="translate(38.0267 43.5794)" d="M0 0 L-11.047 11.047"/>
+    <path transform="translate(45.8421 35.7635)" d="M0 0 L-5.5 5.5"/>
+    <path transform="translate(56.9339 24.6712)" d="M0 0 L-9.454 9.454"/>
+    <path transform="translate(30.1946 24.6712)" d="M0 0 L11.132 -11.134"/>
+    <path transform="translate(22.3221 32.5437)" d="M0 0 L5.556 -5.556"/>
+    <path transform="translate(11.2864 43.5794)" d="M0 0 L9.454 -9.454"/>
+    <path transform="translate(34.1102 20.7542)" d="M0 0 L-9.455 -9.454"/>
+    <path transform="translate(41.327 27.972)" d="M0 0 L-5.634 -5.635"/>
+    <path transform="translate(54.618 41.263)" d="M0 0 L-11.054 -11.053"/>
+    <path transform="translate(24.6565 38.0413)" d="M0 0 L-11.054 -11.054"/>
+    <path transform="translate(32.5281 45.9134)" d="M0 0 L-5.548 -5.548"/>
+    <path transform="translate(43.5647 56.9495)" d="M0 0 L-9.455 -9.454"/>
+    <path transform="translate(30.1946 43.5794)" d="M0 0 L-15.745 0"/>
+    <path transform="translate(41.327 43.5794)" d="M0 0 L-7.969 0"/>
+    <path transform="translate(56.9339 43.5794)" d="M0 0 L-13.369 0"/>
+    <path transform="translate(24.6565 24.6712)" d="M0 0 L-13.37 0"/>
+    <path transform="translate(34.7503 24.6712)" d="M0 0 L-7.77 0"/>
+    <path transform="translate(53.7708 24.6712)" d="M0 0 L-15.744 0"/>
+    <path transform="translate(43.5643 24.6712)" d="M0 0 L0 -13.371"/>
+    <path transform="translate(43.5643 34.8777)" d="M0 0 L0 -7.89"/>
+    <path transform="translate(43.5647 53.7864)" d="M0 0 L-0 -15.745"/>
+    <path transform="translate(24.6565 30.2097)" d="M0 0 L-0.001 -15.633"/>
+    <path transform="translate(24.6565 41.263)" d="M0 0 L0 -7.889"/>
+    <path transform="translate(24.6565 56.9495)" d="M0 0 L0 -13.37"/>
+    <path transform="translate(24.6556 53.7859)" d="M0 0 L-0.985 0.986"/>
+    <path transform="translate(34.8631 43.5794)" d="M0 0 L-7.883 7.882"/>
+    <path transform="translate(44.2605 34.1809)" d="M0 0 L-7.082 7.082"/>
+    <path transform="translate(54.7518 23.6907)" d="M0 0 L-8.853 8.853"/>
+    <path transform="translate(22.3221 35.7073)" d="M0 0 L-8.919 8.918"/>
+    <path transform="translate(31.0418 26.9876)" d="M0 0 L-7.138 7.138"/>
+    <path transform="translate(41.327 16.7014)" d="M0 0 L-7.969 7.97"/>
+    <path transform="translate(44.6775 13.3513)" d="M0 0 L-1.113 1.113"/>
+    <path transform="translate(41.327 54.7117)" d="M0 0 L0 1.545"/>
+    <path transform="translate(41.327 43.5794)" d="M0 0 L0 7.969"/>
+    <path transform="translate(41.327 41.263)" d="M0 0 L0 2.316"/>
+    <path transform="translate(41.327 40.2786)" d="M0 0 L0 0.984"/>
+    <path transform="translate(41.327 26.9876)" d="M0 0 L0 10.127"/>
+    <path transform="translate(41.327 12.0882)" d="M0 0 L0 12.583"/>
+    <path transform="translate(53.6585 43.5794)" d="M0 0 L1.168 1.169"/>
+    <path transform="translate(43.5643 33.4851)" d="M0 0 L7.778 7.778"/>
+    <path transform="translate(34.0545 23.9749)" d="M0 0 L7.272 7.273"/>
+    <path transform="translate(23.4222 13.3421)" d="M0 0 L9.05 9.051"/>
+    <path transform="translate(35.6927 45.9134)" d="M0 0 L8.984 8.985"/>
+    <path transform="translate(26.9803 37.2014)" d="M0 0 L7.13 7.13"/>
+    <path transform="translate(16.7664 26.9876)" d="M0 0 L7.89 7.89"/>
+    <path transform="translate(13.4505 23.6721)" d="M0 0 L1 0.999"/>
+    <path transform="translate(54.618 26.9876)" d="M0 0 L1.69 0"/>
+    <path transform="translate(40.3426 26.9876)" d="M0 0 L11.112 0"/>
+    <path transform="translate(26.9803 26.9876)" d="M0 0 L10.087 0"/>
+    <path transform="translate(11.8938 26.9876)" d="M0 0 L12.763 0"/>
+    <path transform="translate(43.5647 41.263)" d="M0 0 L12.781 0"/>
+    <path transform="translate(31.0418 41.263)" d="M0 0 L10.285 0"/>
+    <path transform="translate(16.7659 41.263)" d="M0 0 L11.112 0"/>
+    <path transform="translate(12.0306 41.263)" d="M0 0 L1.572 0"/>
+    <path transform="translate(26.9803 43.5794)" d="M0 0 L0 12.688"/>
+    <path transform="translate(26.9803 31.0496)" d="M0 0 L0 10.213"/>
+    <path transform="translate(26.9803 16.9007)" d="M0 0 L0 10.984"/>
+    <path transform="translate(26.9803 12.0374)" d="M0 0 L0 1.587"/>
+    <path transform="translate(44.677 13.3513)" d="M0 0 L10.172 0"/>
+    <path transform="translate(54.7518 23.6907)" d="M0 0 L0 -6.845"/>
+    <path transform="translate(54.827 44.7478)" d="M0 0 L0 10.13"/>
+    <path transform="translate(44.677 54.8982)" d="M0 0 L6.647 0"/>
+    <path transform="translate(23.4222 13.3421)" d="M0 0 L-6.471 0"/>
+    <path transform="translate(13.4505 13.3421)" d="M0 0 L0 10.33"/>
+    <path transform="translate(13.4031 44.6258)" d="M0 0 L0 6.843"/>
+    <path transform="translate(11.8938 26.9876)" d="M0 0 L-4.658 4.658"/>
+    <path transform="translate(4.825 34.0574)" d="M0 0 L7.206 7.206"/>
+    <path transform="translate(26.9803 56.2674)" d="M0 0 L4.761 4.762"/>
+    <path transform="translate(34.1478 63.4358)" d="M0 0 L7.179 -7.179"/>
+    <path transform="translate(26.9803 12.0027)" d="M0 0 L7.13 -7.131"/>
+    <path transform="translate(36.5516 7.3123)" d="M0 0 L4.775 4.776"/>
+    <path transform="translate(56.3084 26.9876)" d="M0 0 L7.181 7.182"/>
+    <path transform="translate(56.3455 41.263)" d="M0 0 L4.587 -4.588"/>
+    <path transform="translate(13.4031 54.7718)" d="M0 0 L10.267 0"/>
+    <path transform="translate(15.844 56.9495)" d="M0 0 C4.996 4.005 11.338 6.4 18.24 6.4 L18.391 6.4"/>
+    <path transform="translate(5.0721 37.366)" d="M0 0 C0.739 6.766 3.789 12.836 8.345 17.406"/>
+    <path transform="translate(11.2854 15.9422)" d="M0 0 C-3.997 4.993 -6.387 11.329 -6.387 18.223"/>
+    <path transform="translate(30.7942 5.1624)" d="M0 0 C-6.743 0.757 -12.792 3.811 -17.344 8.362"/>
+    <path transform="translate(52.2249 11.3006)" d="M0 0 C-4.981 -3.957 -11.285 -6.32 -18.141 -6.32"/>
+    <path transform="translate(63.0789 30.8152)" d="M0 0 C-0.778 -6.808 -3.898 -12.905 -8.535 -17.464"/>
+    <path transform="translate(56.9339 52.3225)" d="M0 0 C3.859 -4.849 6.206 -10.953 6.33 -17.6 C6.333 -17.786 6.335 -17.972 6.335 -18.157"/>
+    <path transform="translate(37.344 63.1702)" d="M0 0 C6.81 -0.757 12.912 -3.857 17.483 -8.475"/>
+    <path transform="translate(19.6575 56.9495)" d="M0 0 C4.172 2.647 9.12 4.181 14.426 4.181 C15.264 4.181 16.092 4.142 16.91 4.067"/>
+    <path transform="translate(7.7654 40.0589)" d="M0 0 C1.304 5.847 4.506 10.978 8.927 14.713"/>
+    <path transform="translate(11.2864 19.7586)" d="M0 0 C-2.639 4.168 -4.167 9.107 -4.167 14.407 C-4.167 15.175 -4.134 15.937 -4.072 16.689"/>
+    <path transform="translate(28.0877 7.8694)" d="M0 0 C-5.819 1.322 -10.922 4.524 -14.637 8.935"/>
+    <path transform="translate(48.3846 11.3006)" d="M0 0 C-4.146 -2.598 -9.047 -4.1 -14.301 -4.1 C-15.112 -4.1 -15.915 -4.064 -16.709 -3.995"/>
+    <path transform="translate(60.3636 28.0999)" d="M0 0 C-1.353 -5.884 -4.63 -11.034 -9.134 -14.749"/>
+    <path transform="translate(60.9324 36.6761)" d="M0 0 C0.004 -0.04 0.008 -0.079 0.011 -0.118 C0.08 -0.906 0.116 -1.705 0.116 -2.511 C0.116 -3.373 0.075 -4.226 -0.004 -5.068"/>
+    <path transform="translate(56.9344 48.4871)" d="M0 0 C2.188 -3.482 3.601 -7.5 3.998 -11.811"/>
+    <path transform="translate(40.0447 60.4685)" d="M0 0 C5.892 -1.33 11.051 -4.587 14.783 -9.075"/>
+    <path transform="translate(32.868 34.1653)" fill="#fff" stroke="none" d="M0 0 C0 0.671 0.544 1.216 1.216 1.216 C1.888 1.216 2.433 0.671 2.433 0 C2.433 -0.671 1.888 -1.216 1.216 -1.216 C0.544 -1.216 0 -0.671 0 0"/>
+    <path transform="translate(32.868 34.1653)" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" d="M0 0 C0 0.671 0.544 1.216 1.216 1.216 C1.888 1.216 2.433 0.671 2.433 0 C2.433 -0.671 1.888 -1.216 1.216 -1.216 C0.544 -1.216 0 -0.671 0 0 Z"/>
+</g>
+</svg>
+</svg>

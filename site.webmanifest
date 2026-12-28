@@ -9,19 +9,19 @@
   "theme_color": "#070c16",
   "icons": [
     {
-      "src": "/assets/icons/apf-192.png",
+      "src": "/assets/icons/apf-192.png?v=95d8ba661968",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/apf-512.png",
+      "src": "/assets/icons/apf-512.png?v=d9511e25b47c",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/apf-maskable-512.png",
+      "src": "/assets/icons/apf-maskable-512.png?v=4b903afa841c",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"

@@ -167,7 +167,6 @@ html.wave body:not(#top) :is(.hero h1,.paper-heading h1){font-size:clamp(36px,4.
 html.wave .paper-heading h1{overflow-wrap:anywhere}
 html.wave .paper-heading .button,html.wave .paper .entry-links{overflow-wrap:anywhere}
 html.wave .nav .brand img,html.wave .nav .wordmark{mix-blend-mode:screen}
-html.wave .brand img[src$="/esb-symbol.svg"]{filter:brightness(0) invert(.96)}
 html.wave .catalog-entry h3 a{color:#afd6ff}
 html.wave .catalog-entry h3 a:hover{color:var(--gilt)}
 html.wave body>footer a:focus-visible{outline-color:var(--gilt)}

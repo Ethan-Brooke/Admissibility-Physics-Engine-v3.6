@@ -224,3 +224,31 @@ for path in [*pages, ROOT/'engine.html']:
 for path in [ROOT/'index.html', ROOT/'start-here.html']:
     assert '<span class="wordmark">Admissibility Physics</span>' in path.read_text(encoding='utf-8'), path
 print('Local webfonts, licenses, text wordmark and font preloads: PASS')
+
+# Match the responsive header and versioned icon links on every public route.
+icon_links = (ROOT/'tools/home_icons.html').read_text(encoding='utf-8').strip()
+for path in [*pages, ROOT/'engine.html']:
+    markup = path.read_text(encoding='utf-8')
+    assert markup.count(icon_links) == 1, path
+    if path.name != 'engine.html':
+        assert markup.count('src="/assets/apf-mark.svg"') == 1, path
+    assert not re.search(r'/assets/(?:esb-symbol(?:-light)?|apf-silver-mark)\.svg', markup), path
+
+mark = (ROOT/'assets/apf-mark.svg').read_text(encoding='utf-8')
+assert '@media (min-width:96px)' in mark
+for version in ('compact', 'woven'):
+    artwork = (ROOT/f'assets/apf-{version}.svg').read_text(encoding='utf-8')
+    assert artwork[artwork.index('<g'):artwork.rindex('</svg>')] in mark
+manifest = json.loads((ROOT/'site.webmanifest').read_text(encoding='utf-8'))
+assert {(a['sizes'], a['purpose']) for a in manifest['icons']} == {
+    ('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')}
+icons = re.findall(r'href="([^"]+)"', icon_links) + [a['src'] for a in manifest['icons']]
+assert len(icons) == 9
+for icon in icons:
+    url = urlparse(icon)
+    content = (ROOT/url.path.lstrip('/')).read_bytes()
+    assert url.query == 'v=' + hashlib.sha256(content).hexdigest()[:12], icon
+    if url.path.endswith('.png'):
+        size = 180 if url.path == '/apple-touch-icon.png' else int(url.path.split('-')[-1][:-4])
+        assert content[1:4] == b'PNG' and content[16:24] == size.to_bytes(4, 'big') * 2, icon
+print('Responsive header, icon revisions and home-screen assets: PASS')

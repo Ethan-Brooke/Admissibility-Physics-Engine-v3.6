@@ -12,7 +12,7 @@ Commit only the intended site files, push to the existing Pages branch, wait for
 
 The manifest review date drives the catalog verification note. Advance it only after checking all current Zenodo records, edition metadata and PDF checksums. Update the route timestamp and manifest checksum together. Change sitemap dates for substantive page updates. A catalog check leaves the publication dates and article metadata intact. The catalog is complete and navigable without JavaScript; the script only adds filtering.
 
-Use the Sora design selected for the APF profile and site. Sora sets the wordmark and display headings, Source Sans 3 sets running text and IBM Plex Mono sets technical labels, values and code. Retain STIX Two Text on the Quantum Chain for mathematical notation. Keep the silver symbol, slanted gold second line, small-screen line breaks and selectable text in the wordmark. The homepage and Start Here use `tools/home_navigation.html`.
+Use the Sora design selected for the APF profile and site. Sora sets the wordmark and display headings, Source Sans 3 sets running text and IBM Plex Mono sets technical labels, values and code. Retain STIX Two Text on the Quantum Chain for mathematical notation. Keep the responsive white symbol, silver Möbius strip, slanted gold second line, small-screen line breaks and selectable text in the wordmark. The homepage and Start Here use `tools/home_navigation.html`.
 
 The shared font faces and type rules are in `assets/wave.css` and the homepage adjustments are in `assets/wave-home.css`. The original files, licenses and provenance for each local font are under `assets/fonts/`. Retain the font preloads for Sora and the upright reading font when creating a board. The validator checks each font file against its recorded checksum. Test at 320 and 390 pixels, near the menu breakpoint and on desktop, including a long publication title, the walkthrough, notes, equations and footer.
 
@@ -22,6 +22,12 @@ The shared font faces and type rules are in `assets/wave.css` and the homepage a
 `start-here.html` and `topics.html` use the same shared stylesheet and template as the publication pages. `corpus-routes.json` is the explicit public projection of the wiki generator: paper number, published title, topics and public document records only. Never copy the full internal wiki JSON or vault into this repository.
 
 When the public manifest or topic routes change, run the canonical wiki `gen_corpus_map.py` with the active wiki directory, map output path and this repository's reviewed `corpus.json` as its three arguments. Validate its source snapshot, then copy the generated `corpus-public-routes.json` to this repository as `corpus-routes.json`. The website build rejects a public-manifest hash mismatch or incomplete document coverage. Rebuild and validate as above. The sitemap includes both reader routes.
+
+## Website symbols and previews
+
+Use `/assets/apf-mark.svg` as an image in each header. At widths under 96 CSS pixels it shows the compact white line. At 96 pixels and above it shows the woven artwork. Use `assets/apf-compact.svg` and `assets/apf-woven.svg` as the fixed masters. Tab icons use the compact version on navy. Apple and Android icons use the woven version on opaque navy, with extra space for the Android mask.
+
+The assets are committed. To export them again after changing the artwork, run `node tools/build_brand.cjs` with Playwright and Chromium installed. Set `APF_BROWSER` to use an installed Chromium browser. This regenerates the responsive SVG, browser and mobile icons, icon revisions in `tools/home_icons.html` and `site.webmanifest`, and the two APF share cards. Then run the ordinary corpus build and validation. The page builder also updates the icon links in the static Quantum Chain pages and historical dashboard.
 
 ## The Quantum Chain
 
