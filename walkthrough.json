@@ -1,7 +1,7 @@
 {
   "title": "From distinction to physics",
-  "url": "https://admissibilityphysics.com/#walkthrough",
-  "updated": "2026-12-27",
+  "url": "https://admissibilityphysics.com/walkthrough.html#walkthrough",
+  "updated": "2026-12-29",
   "description": "Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.",
   "language": "en",
   "author": "Ethan Brooke",
@@ -10,11 +10,11 @@
     "version": "V1.9",
     "doi": "10.5281/zenodo.25621419",
     "summary": "The Quantum Chain V1.9 proves five stages and the closing theorem for one drawn example in Spencer-Brown’s calculus. We specify the wiring, unit record cost and tests. Lean verifies reversible motion before recording and persistence of recorded answers in this system. The 31 readings document the choices and interpretation. The trace gives cost shares. Their interpretation as probabilities and the composition of independently prepared systems remain open.",
-    "claims": "https://admissibilityphysics.com/quantum-chain/#proof",
+    "claims": "https://admissibilityphysics.com/quantum-chain/v1-9.html#proof",
     "construction": "https://admissibilityphysics.com/quantum-chain/calls.html#example",
-    "recordCosts": "https://admissibilityphysics.com/#record-growth",
-    "innerProduct": "https://admissibilityphysics.com/#inner-product",
-    "experiment": "https://admissibilityphysics.com/#record-test",
+    "recordCosts": "https://admissibilityphysics.com/walkthrough.html#record-growth",
+    "innerProduct": "https://admissibilityphysics.com/walkthrough.html#inner-product",
+    "experiment": "https://admissibilityphysics.com/walkthrough.html#record-test",
     "proofs": "https://admissibilityphysics.com/quantum-chain/calls.html#current"
   },
   "steps": [
@@ -22,83 +22,83 @@
       "@type": "ListItem",
       "position": 1,
       "name": "When is a distinction physical?",
-      "url": "https://admissibilityphysics.com/#step-1-occupant"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-1-occupant"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "How does a measurement leave a record?",
-      "url": "https://admissibilityphysics.com/#step-2-records"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-2-records"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "How much can a system record?",
-      "url": "https://admissibilityphysics.com/#step-3-cost"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-3-cost"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "name": "Can a pattern last while its state changes?",
-      "url": "https://admissibilityphysics.com/#step-4-reentry"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-4-reentry"
     },
     {
       "@type": "ListItem",
       "position": 5,
       "name": "Where does i come from?",
-      "url": "https://admissibilityphysics.com/#step-5-numbers"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-5-numbers"
     },
     {
       "@type": "ListItem",
       "position": 6,
       "name": "What stays the same when we turn together?",
-      "url": "https://admissibilityphysics.com/#step-6-holds"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-6-holds"
     },
     {
       "@type": "ListItem",
       "position": 7,
       "name": "How does a signal travel between sites?",
-      "url": "https://admissibilityphysics.com/#step-7-places"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-7-places"
     },
     {
       "@type": "ListItem",
       "position": 8,
       "name": "How do two parts of one system fit together?",
-      "url": "https://admissibilityphysics.com/#step-8-joint"
+      "url": "https://admissibilityphysics.com/walkthrough.html#step-8-joint"
     }
   ],
   "quantumNotes": {
-    "url": "https://admissibilityphysics.com/#quantum-notes",
+    "url": "https://admissibilityphysics.com/walkthrough.html#quantum-notes",
     "items": [
       {
         "name": "A mark gives us a yes-or-no question",
         "description": "Is the point inside the circle? We can write the answer as a mark or a blank. Later we’ll ask a question like this at each output of a circuit. A row of those answers gives us a pattern we can compare.",
-        "url": "https://admissibilityphysics.com/#chain-question",
-        "example": "https://admissibilityphysics.com/#distinction"
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-question",
+        "example": "https://admissibilityphysics.com/walkthrough.html#distinction"
       },
       {
         "name": "What can change while a comparison stays fixed?",
         "description": "Move both circles together and their separation stays fixed. Now picture two pointers turning together. The angle between them stays fixed too. We’ll use one pointer as a reference and read the other against it. That angle is their relative phase.",
-        "url": "https://admissibilityphysics.com/#chain-relation",
-        "example": "https://admissibilityphysics.com/#two-circles"
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-relation",
+        "example": "https://admissibilityphysics.com/walkthrough.html#two-circles"
       },
       {
         "name": "Two crossings can undo each other",
         "description": "Cross once and the answer flips. Nest a second mark around the first and the two crossings undo each other. The final answer alone can’t tell us whether we crossed twice or stayed put. What would it take to keep that difference?",
-        "url": "https://admissibilityphysics.com/#chain-undo",
-        "example": "https://admissibilityphysics.com/#crossing"
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-undo",
+        "example": "https://admissibilityphysics.com/walkthrough.html#crossing"
       },
       {
         "name": "The same place can carry two orientations",
         "description": "One lap of the Möbius strip brings the arrow back to the same spot pointing the other way. That models a sign change. The ring we’ll build can also stop halfway through that reversal. That extra step will give us a way to represent i.",
-        "url": "https://admissibilityphysics.com/#chain-orientation",
-        "example": "https://admissibilityphysics.com/#mobius"
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-orientation",
+        "example": "https://admissibilityphysics.com/walkthrough.html#mobius"
       },
       {
         "name": "Which differences can an experiment detect?",
         "description": "A lock can distinguish keys that look alike. We turn that idea around. When no allowed comparison can tell two procedures apart, we treat them as the same measurement. For at least two data rings with a fixed reference, these measurements give the full algebra of complex matrices.",
-        "url": "https://admissibilityphysics.com/#chain-test",
-        "example": "https://admissibilityphysics.com/#step-1-occupant",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-test",
+        "example": "https://admissibilityphysics.com/walkthrough.html#step-1-occupant",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/k1k2.html#k2"
         ]
@@ -106,8 +106,8 @@
       {
         "name": "A record changes which moves are possible",
         "description": "The point can cross back while the detector stays lit. We build that persistence into our circuit. A saved answer blocks the switches that could change it. Lean verifies that every allowed move preserves the answer, so we can count the marks at the end.",
-        "url": "https://admissibilityphysics.com/#chain-memory",
-        "example": "https://admissibilityphysics.com/#step-2-records",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-memory",
+        "example": "https://admissibilityphysics.com/walkthrough.html#step-2-records",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/calls.html#example"
         ]
@@ -115,8 +115,8 @@
       {
         "name": "The cost of agreement gives us a score",
         "description": "We choose a price ε for each new record. Suppose two circuits give us two bits each. Compare 00 · 01 with the target 00 · 11. Three bits match, so saving each match once costs 3ε. We count from the midpoint, two matches. Our first score is 3 − 2 = +1.",
-        "url": "https://admissibilityphysics.com/#chain-score",
-        "example": "https://admissibilityphysics.com/#record-growth",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-score",
+        "example": "https://admissibilityphysics.com/walkthrough.html#record-growth",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/k1k2.html#k1"
         ]
@@ -124,8 +124,8 @@
       {
         "name": "Two memories give us a four-step cycle",
         "description": "One mark fed back into itself alternates. Two coupled inverters can hold a bit. Connect two memories with crossed return paths. Each time we flip the input and let the ring settle, gates 3 and 7 move one step through four states. We read 00 → 10 → 11 → 01 → 00.",
-        "url": "https://admissibilityphysics.com/#chain-ring",
-        "example": "https://admissibilityphysics.com/#two-memories",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-ring",
+        "example": "https://admissibilityphysics.com/walkthrough.html#two-memories",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/figures.html#fig-3"
         ]
@@ -133,8 +133,8 @@
       {
         "name": "Why a quarter turn acts like i",
         "description": "Multiplying by i turns a pointer a quarter turn. Do it twice and the pointer reverses, just as i² = −1. Our first score gives the horizontal position. To find the height, prepare the same rings again, turn them once against the fixed reference and repeat the test.",
-        "url": "https://admissibilityphysics.com/#chain-phase",
-        "example": "https://admissibilityphysics.com/#lab-turn",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-phase",
+        "example": "https://admissibilityphysics.com/walkthrough.html#lab-turn",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/k3.html#quarter-turn-sources"
         ]
@@ -142,8 +142,8 @@
       {
         "name": "Two costs locate one point in the complex plane",
         "description": "Our first run cost 3ε. After the turn, 00 · 01 becomes 10 · 00. One bit matches 00 · 11, so this run costs 1ε. Subtract two from each count to get S = 1 and T = −1. The turn sends (x, y) to (−y, x), so the height is −T. The inner product is S − iT = 1 + i.",
-        "url": "https://admissibilityphysics.com/#chain-overlap",
-        "example": "https://admissibilityphysics.com/#inner-product",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-overlap",
+        "example": "https://admissibilityphysics.com/walkthrough.html#inner-product",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/k3.html#overlap-proof"
         ]
@@ -151,8 +151,8 @@
       {
         "name": "When can two alternatives cancel?",
         "description": "On the grid we supply, a change along one path can light a dark detector. What if we also keep a record of which path the signal took? When the paths leave the same record, opposite amplitudes can cancel. When a record tells them apart, their weights add separately.",
-        "url": "https://admissibilityphysics.com/#chain-interference",
-        "example": "https://admissibilityphysics.com/#link-test",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-interference",
+        "example": "https://admissibilityphysics.com/walkthrough.html#link-test",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/figures.html#fig-7"
         ]
@@ -160,8 +160,8 @@
       {
         "name": "Both parts share the same i",
         "description": "Take two parts of one system, each with at least two data rings. We can measure them in either order. Their measurements share the same i and generate the tensor product. A local operation preserves positivity even with an untouched reference of any allowed size. That’s complete positivity. How independently prepared systems combine remains open.",
-        "url": "https://admissibilityphysics.com/#chain-joint",
-        "example": "https://admissibilityphysics.com/#step-8-joint",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-joint",
+        "example": "https://admissibilityphysics.com/walkthrough.html#step-8-joint",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/k4.html#k4",
           "https://admissibilityphysics.com/quantum-chain/far-end.html#k5"
@@ -170,8 +170,8 @@
       {
         "name": "What fraction of the cost belongs to one outcome?",
         "description": "We started by charging ε for one new mark. Now we can say how a whole experiment divides its cost among outcomes. For a state described by the density matrix ρ and an outcome represented by the positive operator E, the trace tr(ρE) gives that outcome’s share. Why should it also predict how often we see that outcome? That remains open.",
-        "url": "https://admissibilityphysics.com/#chain-trace",
-        "example": "https://admissibilityphysics.com/#questions",
+        "url": "https://admissibilityphysics.com/walkthrough.html#chain-trace",
+        "example": "https://admissibilityphysics.com/walkthrough.html#questions",
         "sources": [
           "https://admissibilityphysics.com/quantum-chain/far-end.html#closing"
         ]
@@ -181,79 +181,79 @@
   "demonstrations": [
     {
       "name": "Where does physics begin?",
-      "url": "https://admissibilityphysics.com/#distinction"
+      "url": "https://admissibilityphysics.com/walkthrough.html#distinction"
     },
     {
       "name": "What keeps track of the distance?",
-      "url": "https://admissibilityphysics.com/#two-circles"
+      "url": "https://admissibilityphysics.com/walkthrough.html#two-circles"
     },
     {
       "name": "What is a crossing?",
-      "url": "https://admissibilityphysics.com/#crossing"
+      "url": "https://admissibilityphysics.com/walkthrough.html#crossing"
     },
     {
       "name": "One lap, one crossing",
-      "url": "https://admissibilityphysics.com/#mobius"
+      "url": "https://admissibilityphysics.com/walkthrough.html#mobius"
     },
     {
       "name": "What changes if we take out the twist?",
-      "url": "https://admissibilityphysics.com/#lab-occupant"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-occupant"
     },
     {
       "name": "Does it matter where we draw the second mark?",
-      "url": "https://admissibilityphysics.com/#lab-crossing"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-crossing"
     },
     {
       "name": "Eight readings. How many records?",
-      "url": "https://admissibilityphysics.com/#record-growth"
+      "url": "https://admissibilityphysics.com/walkthrough.html#record-growth"
     },
     {
       "name": "How does feedback produce an oscillation?",
-      "url": "https://admissibilityphysics.com/#lab-re-entry"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-re-entry"
     },
     {
       "name": "Can two coupled inverters settle?",
-      "url": "https://admissibilityphysics.com/#lab-pair"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-pair"
     },
     {
       "name": "How can two inverters remember?",
-      "url": "https://admissibilityphysics.com/#memory"
+      "url": "https://admissibilityphysics.com/walkthrough.html#memory"
     },
     {
       "name": "How do two memories make a ring?",
-      "url": "https://admissibilityphysics.com/#two-memories"
+      "url": "https://admissibilityphysics.com/walkthrough.html#two-memories"
     },
     {
       "name": "How does a change travel through the ring?",
-      "url": "https://admissibilityphysics.com/#lab-ring"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-ring"
     },
     {
       "name": "What does multiplying by i look like?",
-      "url": "https://admissibilityphysics.com/#lab-turn"
+      "url": "https://admissibilityphysics.com/walkthrough.html#lab-turn"
     },
     {
       "name": "Can we tell what comes next without a clock?",
-      "url": "https://admissibilityphysics.com/#event-order"
+      "url": "https://admissibilityphysics.com/walkthrough.html#event-order"
     },
     {
       "name": "Can a record stop a turn?",
-      "url": "https://admissibilityphysics.com/#record-test"
+      "url": "https://admissibilityphysics.com/walkthrough.html#record-test"
     },
     {
       "name": "How do two costs give us an inner product?",
-      "url": "https://admissibilityphysics.com/#inner-product"
+      "url": "https://admissibilityphysics.com/walkthrough.html#inner-product"
     },
     {
       "name": "Can two rings stay in step and still go back?",
-      "url": "https://admissibilityphysics.com/#common-turn"
+      "url": "https://admissibilityphysics.com/walkthrough.html#common-turn"
     },
     {
       "name": "How can one link light a dark detector?",
-      "url": "https://admissibilityphysics.com/#link-test"
+      "url": "https://admissibilityphysics.com/walkthrough.html#link-test"
     }
   ],
   "ring": {
-    "url": "https://admissibilityphysics.com/#two-memories",
+    "url": "https://admissibilityphysics.com/walkthrough.html#two-memories",
     "stages": [
       "Two memories. In the upper pair, 3 keeps 2 clear. That lets 3 stay marked. The lower pair, 6 and 7, can hold its own choice.",
       "One shared input. Input a feeds 0 and 4. Gate 0 leads to 2. Gate 4 leads to 3. Now we can connect the two memories.",
@@ -263,7 +263,7 @@
       "One ring at one site. The gold circle encloses all eight gates. In our grid model, the six bright links lead to the nearest sites along three axes."
     ],
     "E4": {
-      "url": "https://admissibilityphysics.com/#why-eight",
+      "url": "https://admissibilityphysics.com/walkthrough.html#why-eight",
       "minimum": "Eight is the minimum. We proved in Lean that a network of marks needs at least eight to give this four-step readout with half-turn symmetry. Spencer-Brown’s circuit, E4, achieves that minimum. Four marks store the two bits and four connect them. The shared input a is separate.",
       "uniqueness": "Now let each mark read at most two inputs and require the circuit to settle again after a flip from every settled start. Among the smallest circuits meeting these conditions, E4 is the only wiring up to renaming. We can draw it differently and still have the same circuit.",
       "criteria": [
@@ -329,11 +329,11 @@
       }
     },
     "circuit": "https://admissibilityphysics.com/quantum-chain/figures.html#fig-2",
-    "waveforms": "https://admissibilityphysics.com/#lab-ring",
-    "grid": "https://admissibilityphysics.com/#step-7-places"
+    "waveforms": "https://admissibilityphysics.com/walkthrough.html#lab-ring",
+    "grid": "https://admissibilityphysics.com/walkthrough.html#step-7-places"
   },
   "quarterTurn": {
-    "url": "https://admissibilityphysics.com/#lab-turn",
+    "url": "https://admissibilityphysics.com/walkthrough.html#lab-turn",
     "sources": [
       {
         "@type": "Book",

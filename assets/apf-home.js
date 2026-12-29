@@ -147,7 +147,7 @@ function setup(data){
  const progress=$('lap-progress'),places=Array.from(box.querySelectorAll('[data-lap]')),note=$('lap-state')
  const mark=loc('lap')
  let lap=0,job=0,dest=null
- const descriptions=['Start with the arrow pointing across the strip. Call this positive (+).','One lap. Same place, opposite direction. The orientation is negative (−).','Two laps. The arrow points the original way again. The orientation is positive (+).']
+ const descriptions=['Start with the arrow pointing across the strip. Call this positive (+).','One lap. Same place, opposite direction. The orientation is negative (−).','Two laps. The arrow points the original way again. Up, and back down: a wave has begun.']
  const local=APFReader.scene(box)
  const chart=APFReader.waveform(box,progress.parentElement.querySelector('#lap-state'),'Direction at each return','Reversed','Same',2)
  local.start(()=>travel(1))

@@ -69,7 +69,7 @@ def update_pages(check=False):
         assert data['version_doi'] in (ROOT/name).read_text(encoding='utf-8'), name
     # Keep the published attribution visible when regenerating the proof boards.
     turn='k3.html#quarter-turn-sources'
-    for path in ('tools/home_walkthrough.html','quantum-chain/index.html',
+    for path in ('tools/home_walkthrough.html','quantum-chain/index.html','quantum-chain/v1-9.html',
                  'quantum-chain/illustrated/index.html','quantum-chain/figures.html'):
         body=(ROOT/path).read_text(encoding='utf8').split('</head>')[-1]
         assert turn in body and 'Kauffman' in body and 'Collings' in body, path
@@ -78,7 +78,7 @@ def update_pages(check=False):
     assert 'id="quarter-turn-sources"' in board and 'quarter-turn.bib' in board
     assert 'Louis H. Kauffman and Arthur M. Collings' in board and 'Collings, Arthur M.' in refs
     assert 'id="from-calculus"' in board and 'id="try-overlap"' in board
-    for path in ('tools/home_walkthrough.html','tools/start_here.html','quantum-chain/index.html','quantum-chain/figures.html','llms.txt','quantum-chain/llms.txt'):
+    for path in ('tools/home_walkthrough.html','tools/start_here.html','quantum-chain/v1-9.html','quantum-chain/figures.html','llms.txt','quantum-chain/llms.txt'):
         assert 'k3.html#from-calculus' in (ROOT/path).read_text(encoding='utf8'), path
     for asset in ('overlap.css','overlap.js'):
         assert 'assets/'+asset+'?v=' in (ROOT/'quantum-chain/k3.html').read_text(encoding='utf8') and (ROOT/'quantum-chain/assets'/asset).is_file(), asset
@@ -97,7 +97,7 @@ def update_pages(check=False):
         assert 'id="record-test"' in front and 'V1.9' in front
         assert 'href="/quantum-chain/calls.html#example"' in front
         for n in ('README.md','llms.txt','quantum-chain/llms.txt','tools/start_here.html','quantum-chain/illustrated/index.html'):
-            assert '/#record-test' in (ROOT/n).read_text(encoding='utf-8'), n
+            assert '/walkthrough.html#record-test' in (ROOT/n).read_text(encoding='utf-8'), n
         assert {(v['row'],v['record']) for v in data['results']} == {(5683,284)}
         assert all(re.search(r'#L[1-9][0-9]*$',v['lean']) for v in data['results'])
         assert len({v['lean'].split('#')[0] for v in data['results']}) == 1
@@ -129,7 +129,7 @@ def update_pages(check=False):
         calls = (ROOT/'quantum-chain/calls.html').read_text(encoding='utf-8')
         assert '#how-the-count-has-moved' in calls
         # The count is always given with its scope.
-        for name in ('quantum-chain/index.html', 'quantum-chain/calls.html', 'quantum-chain/figures.html', 'quantum-chain/llms.txt', 'llms.txt', 'README.md'):
+        for name in ('quantum-chain/v1-9.html', 'quantum-chain/calls.html', 'quantum-chain/figures.html', 'quantum-chain/llms.txt', 'llms.txt', 'README.md'):
             text = re.sub(r'<[^>]+>', '', (ROOT/name).read_text(encoding='utf-8'))
             assert 'one drawn example' in text and 'nothing of the world' in text, name
     for row in data['results']:
@@ -142,7 +142,8 @@ def update_pages(check=False):
             assert 'href="'+row['lean']+'"' in body, target
         assert '/blob/'+data['source_commit']+'/Chain/Theorems/' in row['lean']
     assert data['version'] in (ROOT/'quantum-chain/citation.bib').read_text(encoding='utf-8')
-    for pg in data['pages'][:6]:
+    # The first page is the argument of Paper 50. V1.9 and its five boards follow it.
+    for pg in data['pages'][1:7]:
         t=(ROOT/pg['path']).read_text(encoding='utf-8').split('</head>')[-1]
         assert data['version'] in t and 'BASIS '+data['basis'] in t, pg['path']
     print(f"Quantum Chain metadata: {len(data['pages'])} pages, structured data, unique sitemap URLs, DOI and AI routes checked.")

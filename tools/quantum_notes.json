@@ -144,7 +144,7 @@
     "link": "Explore the joint system",
     "topic": "Two parts together",
     "title": "Both parts share the same i",
-    "text": "Take two parts of one system, each with at least two data rings. We can measure them in either order. Their measurements share the same i and generate the tensor product. A local operation preserves positivity even with an untouched reference of any allowed size. That’s complete positivity. How independently prepared systems combine remains open.",
+    "text": "Take two parts of one system, each with at least two data rings. We can measure them in either order. Their measurements share the same i and generate the tensor product. A local operation preserves positivity even with an untouched reference of any allowed size. That’s complete positivity. V1.9 leaves open how independently prepared systems combine.",
     "art": "<rect x=\"24\" y=\"14\" width=\"54\" height=\"54\" rx=\"6\"/><path d=\"M24 41H78M51 14V68\"/><g class=\"qn-dot\"><circle cx=\"38\" cy=\"27\" r=\"4\"/><circle cx=\"64\" cy=\"27\" r=\"4\"/><circle cx=\"38\" cy=\"55\" r=\"4\"/><circle cx=\"64\" cy=\"55\" r=\"4\"/></g>",
     "source": {
       "phrase": "tensor product",

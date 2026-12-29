@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "version": "V1.9",
   "basis": "81",
   "concept_doi": "10.5281/zenodo.25022021",
@@ -59,19 +59,118 @@
     {
       "path": "quantum-chain/index.html",
       "url": "https://admissibilityphysics.com/quantum-chain/",
-      "title": "The Quantum Chain: Lean 4 Quantum Structure | Admissibility Physics",
+      "title": "The Quantum Chain: Quantum Mechanics from Bits and Records in Eight Steps | Admissibility Physics",
       "name": "The Quantum Chain",
+      "description": "The argument of Paper 50 in eight steps: pairs of bits and lasting records, counting and the inner product, superposition, two systems, and Born’s rule from one symmetry. With examples and Lean statements.",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://admissibilityphysics.com/quantum-chain/",
+            "url": "https://admissibilityphysics.com/quantum-chain/",
+            "name": "The Quantum Chain",
+            "description": "The argument of Paper 50 in eight steps: pairs of bits and lasting records, counting and the inner product, superposition, two systems, and Born’s rule from one symmetry. With examples and Lean statements.",
+            "dateModified": "2026-12-29",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://admissibilityphysics.com/#website"
+            },
+            "about": {
+              "@type": "ScholarlyArticle",
+              "@id": "https://admissibilityphysics.com/papers/paper-50/",
+              "url": "https://admissibilityphysics.com/papers/paper-50/",
+              "name": "A Finite Foundation for Quantum Mechanics from Bits and Records"
+            },
+            "breadcrumb": {
+              "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb"
+            },
+            "hasPart": [
+              {
+                "@type": "WebPageElement",
+                "name": "The system",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-1"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "Counting gives an inner product",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-2"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "Four conditions lead to the system",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-3"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "Superposition",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-4"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "States, measurements and transformations",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-5"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "Two systems",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-6"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "Born’s rule",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-7"
+              },
+              {
+                "@type": "WebPageElement",
+                "name": "What is put in, and what is not shown",
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-8"
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
+                "url": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
+                "name": "The earlier construction, V1.9"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Admissibility Physics",
+                "item": "https://admissibilityphysics.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Quantum Chain",
+                "item": "https://admissibilityphysics.com/quantum-chain/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "quantum-chain/v1-9.html",
+      "url": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
+      "title": "The Quantum Chain V1.9: The Earlier Construction in Lean 4 | Admissibility Physics",
+      "name": "The earlier construction, V1.9",
       "description": "What does V1.9 prove from Spencer-Brown’s calculus? Follow one construction from binary rings and persistent records to quantum states and a trace rule for costs.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "CollectionPage",
-            "@id": "https://admissibilityphysics.com/quantum-chain/",
-            "url": "https://admissibilityphysics.com/quantum-chain/",
-            "name": "The Quantum Chain",
+            "@id": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
+            "url": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
+            "name": "The earlier construction, V1.9",
             "description": "What does V1.9 prove from Spencer-Brown’s calculus? Follow one construction from binary rings and persistent records to quantum states and a trace rule for costs.",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-29",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
@@ -80,7 +179,7 @@
               "@id": "https://admissibilityphysics.com/quantum-chain/#software"
             },
             "breadcrumb": {
-              "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb"
+              "@id": "https://admissibilityphysics.com/quantum-chain/v1-9.html#breadcrumb"
             },
             "hasPart": [
               {
@@ -127,7 +226,7 @@
               {
                 "@type": "WebPageElement",
                 "name": "What we’ve proved",
-                "url": "https://admissibilityphysics.com/quantum-chain/#proof"
+                "url": "https://admissibilityphysics.com/quantum-chain/v1-9.html#proof"
               }
             ],
             "citation": [
@@ -165,7 +264,7 @@
           },
           {
             "@type": "BreadcrumbList",
-            "@id": "https://admissibilityphysics.com/quantum-chain/#breadcrumb",
+            "@id": "https://admissibilityphysics.com/quantum-chain/v1-9.html#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -178,6 +277,12 @@
                 "position": 2,
                 "name": "The Quantum Chain",
                 "item": "https://admissibilityphysics.com/quantum-chain/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "The earlier construction, V1.9",
+                "item": "https://admissibilityphysics.com/quantum-chain/v1-9.html"
               }
             ]
           },

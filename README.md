@@ -4,17 +4,17 @@ The public website for the Admissibility Physics research programme by Ethan Bro
 
 ## Quantum Chain · V1.9
 
-[Try recording an output](https://admissibilityphysics.com/#record-test) in the walkthrough. We specify the lines a record blocks and the unit price. Lean proves that saved answers persist under every allowed continuation and that the cost of a run counts the distinct marks remaining at its end. The [two comparison runs](https://admissibilityphysics.com/quantum-chain/k3.html#try-overlap) use a fixed reference and separate fresh preparations.
+[Try recording an output](https://admissibilityphysics.com/walkthrough.html#record-test) in the walkthrough. We specify the lines a record blocks and the unit price. Lean proves that saved answers persist under every allowed continuation and that the cost of a run counts the distinct marks remaining at its end. The [two comparison runs](https://admissibilityphysics.com/quantum-chain/k3.html#try-overlap) use a fixed reference and separate fresh preparations.
 
-[What we’ve proved](https://admissibilityphysics.com/quantum-chain/#proof) summarizes the finite-dimensional quantum structure recovered on one constructed example of settled eight-mark circuits with a common reference. For this one drawn example, the twenty results stand on [the calculus of the Laws of Form alone](https://admissibilityphysics.com/quantum-chain/calls.html#basis81), with 31 readings disclosed. This says what the drawing proves, and nothing of the world. [Figure 7](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares alternatives with and without a distinguishing record. The trace gives a share of calibrated recording costs. An interpretation as an outcome frequency remains open. [Software release, December 24, 2026](https://doi.org/10.5281/zenodo.25621419).
+[What we’ve proved](https://admissibilityphysics.com/quantum-chain/v1-9.html#proof) summarizes the finite-dimensional quantum structure recovered on one constructed example of settled eight-mark circuits with a common reference. For this one drawn example, the twenty results stand on [the calculus of the Laws of Form alone](https://admissibilityphysics.com/quantum-chain/calls.html#basis81), with 31 readings disclosed. This says what the drawing proves, and nothing of the world. [Figure 7](https://admissibilityphysics.com/quantum-chain/figures.html#fig-7) compares alternatives with and without a distinguishing record. The trace gives a share of calibrated recording costs. An interpretation as an outcome frequency remains open. [Software release, December 24, 2026](https://doi.org/10.5281/zenodo.25621419).
 
 ## Illustrated walkthrough
 
-[Start with a distinction](https://admissibilityphysics.com/#walkthrough) and follow the eight steps from physical records to composite systems.
+[Start with a distinction](https://admissibilityphysics.com/walkthrough.html#walkthrough) and follow the eight steps from physical records to composite systems.
 
-- [See how two inverters remember a bit](https://admissibilityphysics.com/#memory).
-- [Connect two memory circuits into an eight-mark ring](https://admissibilityphysics.com/#two-memories) and [follow all eight waveforms](https://admissibilityphysics.com/#lab-ring).
-- [Why eight marks?](https://admissibilityphysics.com/#why-eight) See the Lean proofs of the minimum under half-turn symmetry and the conditions that make E4 unique up to relabeling.
+- [See how two inverters remember a bit](https://admissibilityphysics.com/walkthrough.html#memory).
+- [Connect two memory circuits into an eight-mark ring](https://admissibilityphysics.com/walkthrough.html#two-memories) and [follow all eight waveforms](https://admissibilityphysics.com/walkthrough.html#lab-ring).
+- [Why eight marks?](https://admissibilityphysics.com/walkthrough.html#why-eight) See the Lean proofs of the minimum under half-turn symmetry and the conditions that make E4 unique up to relabeling.
 - [Explore the six illustrated chapters](https://admissibilityphysics.com/quantum-chain/illustrated/) alongside the [published figures](https://admissibilityphysics.com/quantum-chain/figures.html#fig-2).
 - [Check the Lean statements and their assumptions](https://admissibilityphysics.com/quantum-chain/). The illustrations explain the model. Each theorem carries its own hypotheses.
 

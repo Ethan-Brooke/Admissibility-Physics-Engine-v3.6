@@ -61,9 +61,9 @@
         <div class="meter-totals"><span><b id="reading-total">1</b> <span>read</span></span><span><b id="record-total">1</b> <span>record</span></span><span><b id="cost-total">1ε</b> cost</span></div>
         <p class="meter-result">Rereading A uses the same record. Saving B as well takes a second record, even though both show 1.</p>
       </div>
-      <figcaption>We count one unit of cost (ε) for each distinct record kept in a run. <a href="/#step-3-cost">How we count</a></figcaption>
+      <figcaption>We count one unit of cost (ε) for each distinct record kept in a run. <a href="/walkthrough.html#step-3-cost">How we count</a></figcaption>
     </figure>
-    <div class="actions"><a class="button primary" href="/#walkthrough">Start the walkthrough <span aria-hidden="true">→</span></a><a href="#papers">Papers</a><a href="/quantum-chain/#proof">Lean proof</a></div>
+    <div class="actions"><a class="button primary" href="/walkthrough.html#walkthrough">Start the walkthrough <span aria-hidden="true">→</span></a><a href="#papers">Papers</a><a href="/quantum-chain/v1-9.html#proof">Lean proof</a></div>
   </div>
 </header>
 <section class="wrap section guide-tour" aria-labelledby="tour-title" id="experiments">
@@ -80,8 +80,8 @@
         <circle cx="128" cy="62" r="6" fill="#ae420d"/>
       </svg>
       <h3>Draw a distinction</h3>
-      <p>Draw a circle. Is the point inside or outside? Each time it <a href="/#crossing">crosses the line</a>, the answer switches.</p>
-      <a href="/#distinction">Draw the circle →</a>
+      <p>Draw a circle. Is the point inside or outside? Each time it <a href="/walkthrough.html#crossing">crosses the line</a>, the answer switches.</p>
+      <a href="/walkthrough.html#distinction">Draw the circle →</a>
     </li>
     <li>
       <svg class="tour-art" viewBox="0 0 300 124" aria-hidden="true">
@@ -93,8 +93,8 @@
         <g fill="currentColor" text-anchor="middle" font-size="23" font-family="monospace"><text x="99" y="70">1</text><text x="201" y="70">0</text></g>
       </svg>
       <h3>Build a memory</h3>
-      <p>Two gates can hold a bit by feeding their outputs back to each other. Four more gates link <a href="/#two-memories">two such pairs</a> into a ring of eight.</p>
-      <a href="/#memory">Store a bit →</a>
+      <p>Two gates can hold a bit by feeding their outputs back to each other. Four more gates link <a href="/walkthrough.html#two-memories">two such pairs</a> into a ring of eight.</p>
+      <a href="/walkthrough.html#memory">Store a bit →</a>
     </li>
     <li>
       <svg class="tour-art" viewBox="0 0 300 124" aria-hidden="true">
@@ -116,15 +116,15 @@
     <div>
       <p class="eyebrow">The Quantum Chain · V1.9</p>
       <h2 id="proof-title">What can we prove about these rings?</h2>
-      <p>Change the input of a settled ring and let it settle again. Its two outputs make a <a href="/#lab-turn">quarter turn</a>. In the mathematics of the measurements, that turn acts like multiplication by the imaginary unit <i>i</i>.</p>
+      <p>Change the input of a settled ring and let it settle again. Its two outputs make a <a href="/walkthrough.html#lab-turn">quarter turn</a>. In the mathematics of the measurements, that turn acts like multiplication by the imaginary unit <i>i</i>.</p>
       <a href="/quantum-chain/k3.html#quarter-turn-sources">From Spencer-Brown to Kauffman and Collings →</a>
       <p style="margin:12px 0 0"><a href="/quantum-chain/k3.html#from-calculus">What APF adds to the calculus →</a></p>
     </div>
     <div>
-      <p>We build the rings, their switches and their memory from the same marks. <a href="/#record-test">Save an output and try to turn its ring.</a> We choose which moves a record blocks. Lean verifies that the answer then survives every allowed move.</p>
+      <p>We build the rings, their switches and their memory from the same marks. <a href="/walkthrough.html#record-test">Save an output and try to turn its ring.</a> We choose which moves a record blocks. Lean verifies that the answer then survives every allowed move.</p>
       <p>Compare several rings against one reference using specified tests. In <a href="/quantum-chain/calls.html#basis81">this construction in Spencer-Brown’s calculus</a>, the recording costs give us complex inner products. The proof goes on to density matrices, quantum channels and the trace rule.</p>
-      <p>The trace rule gives each outcome’s share of the total recording cost. <strong>Does that share predict how often the outcome occurs?</strong> That remains open.</p>
-      <a class="button" href="/quantum-chain/#proof">What we’ve proved →</a>
+      <p>The trace rule gives each outcome’s share of the total recording cost. This construction leaves open whether that share predicts how often the outcome occurs. Paper 50 adds <a href="/quantum-chain/#step-7">one symmetry of outcomes</a>, from which Born’s rule follows.</p>
+      <a class="button" href="/quantum-chain/v1-9.html#proof">What we’ve proved →</a>
     </div>
   </div>
 </section>

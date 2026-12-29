@@ -30,10 +30,10 @@ items=data['publications']; assert len(items)==75
 assert len({x['concept_doi'] for x in items})==75
 assert len({x['version_doi'] for x in items})==75
 assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[44,30,1]
-pages=[ROOT/'index.html',ROOT/'reading-room.html',ROOT/'start-here.html',ROOT/'topics.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
+pages=[ROOT/'index.html',ROOT/'walkthrough.html',ROOT/'reading-room.html',ROOT/'start-here.html',ROOT/'topics.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
 quantum=json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
 quantum_pages={ROOT/x['path'] for x in quantum['pages']}
-assert len(quantum['pages'])==len(quantum_pages)==8
+assert len(quantum['pages'])==len(quantum_pages)==9
 assert len({p['url'] for p in quantum['pages']})==len(quantum_pages)
 assert {ROOT/'quantum-chain/figures.html',ROOT/'quantum-chain/illustrated/index.html'} <= quantum_pages
 pages+=sorted(quantum_pages)
@@ -63,7 +63,7 @@ for p,doc in docs.items():
 guide=ROOT/'quantum-chain/illustrated/index.html'
 route='/quantum-chain/illustrated/'
 assert {'occupant','crossing','re-entry','pair','ring','turn'} <= docs[guide].ids
-assert all(route in docs[p].links for p in (ROOT/'index.html', ROOT/'quantum-chain/index.html', ROOT/'quantum-chain/figures.html'))
+assert all(route in docs[p].links for p in (ROOT/'quantum-chain/v1-9.html', ROOT/'quantum-chain/index.html', ROOT/'quantum-chain/figures.html'))
 assert all('/quantum-chain/' in docs[ROOT/'papers'/x['slug']/'index.html'].links for x in items)
 for x in items:
     p=ROOT/'papers'/x['slug']; doc=docs[p/'index.html']; pdf=p/x['pdf']['filename']; raw=pdf.read_bytes()
@@ -78,8 +78,8 @@ for x in items:
     assert doc.ld[0]['identifier']['value']==x['version_doi']
     assert not re.search(r'/bracehtip|\ufffd|\x00', ' '.join(x['abstract'])),(x['slug'],'bad text')
 sitemap=ET.parse(ROOT/'sitemap.xml'); locations=[x.text for x in sitemap.findall('.//{*}loc')]
-assert set(locations)=={BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html'}|{x['url'] for x in items}|{x['url'] for x in quantum['pages']}
-assert len(locations)==len(pages)==87 and len(locations)==len(set(locations))
+assert set(locations)=={BASE+'/',BASE+'/walkthrough.html',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html'}|{x['url'] for x in items}|{x['url'] for x in quantum['pages']}
+assert len(locations)==len(pages)==89 and len(locations)==len(set(locations))
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
 print(json.dumps({'publications':75,'html_pages':len(pages),'verified_pdf_checksums':75,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':len(locations),'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
 
@@ -97,7 +97,7 @@ print('Public topic coverage, exact editions and public-only field projection: P
 # The walkthrough is embedded in real pages. Check the visible anchors as
 # well as the index and the social images on every rebuild.
 tour = json.loads((ROOT/'walkthrough.json').read_text(encoding='utf-8'))
-front = docs[ROOT/'index.html']
+front = docs[ROOT/'walkthrough.html']
 resource = docs[guide]
 home_ld = front.ld[0]['@graph'][-1]
 assert len(tour['steps']) == 8 and len(tour['ring']['stages']) == 6
@@ -105,7 +105,7 @@ assert tour['steps'] == home_ld['mainEntity']['itemListElement']
 assert [v['url'] for v in tour['demonstrations']] == [v['url'] for v in home_ld['hasPart']]
 assert len(tour['demonstrations']) == 18
 notes=tour['quantumNotes']
-assert notes['url']==BASE+'/#quantum-notes' and 'quantum-notes' in front.ids
+assert notes['url']==BASE+'/walkthrough.html#quantum-notes' and 'quantum-notes' in front.ids
 assert len(notes['items'])==len(set(v['url'] for v in notes['items']))==13
 for item in notes['items']:
     for target in (item['url'],item['example']):
@@ -113,13 +113,13 @@ for item in notes['items']:
         assert fragment in front.ids and '#'+fragment in front.links, target
     assert item['name'] and item['description']
 assert 'inner-product' in front.ids and '#inner-product' in front.links
-assert tour['quantumChain']['innerProduct']==BASE+'/#inner-product'
-assert sum(v['url']==BASE+'/#inner-product' for v in tour['demonstrations']) == 1
+assert tour['quantumChain']['innerProduct']==BASE+'/walkthrough.html#inner-product'
+assert sum(v['url']==BASE+'/walkthrough.html#inner-product' for v in tour['demonstrations']) == 1
 assert 'record-growth' in front.ids and '#record-growth' in front.links
-assert tour['quantumChain']['recordCosts']==BASE+'/#record-growth'
-assert sum(v['url']==BASE+'/#record-growth' for v in tour['demonstrations']) == 1
+assert tour['quantumChain']['recordCosts']==BASE+'/walkthrough.html#record-growth'
+assert sum(v['url']==BASE+'/walkthrough.html#record-growth' for v in tour['demonstrations']) == 1
 assert 'record-test' in front.ids
-assert sum(v['url']==BASE+'/#record-test' for v in tour['demonstrations']) == 1
+assert sum(v['url']==BASE+'/walkthrough.html#record-test' for v in tour['demonstrations']) == 1
 assert tour['quantumChain']['version']==quantum['version']
 assert tour['quantumChain']['doi']==quantum['version_doi']
 assert tour['quantumChain']['summary']==quantum['software']['description']
@@ -183,7 +183,7 @@ for source, aliases in MODULATOR_ALIASES.items():
         assert sorted(edges) == sorted('80 84 70 64 01 02 43 45 21 35 16 57 23 32 67 76'.split()), source
     for alias in aliases:
         assert (ROOT/alias).read_bytes() == artwork, alias
-for path in ['index.html', 'quantum-chain/illustrated/index.html']:
+for path in ['walkthrough.html', 'quantum-chain/illustrated/index.html']:
     page = (ROOT/path).read_text(encoding='utf-8')
     assert '/assets/e4-memories.svg' in page and 'Original circular drawing' not in page, path
 print('Modulator connections and previous image URLs: PASS')
@@ -200,6 +200,11 @@ for path in [*pages, ROOT/'engine.html']:
     assert re.search(r'<html\b[^>]*\bclass="[^"]*\bwave\b', markup), path
     assert markup.count('name="theme-color" content="#070c16"') == 1, path
 home = (ROOT/'index.html').read_text(encoding='utf-8')
+# The homepage is short. The long walkthrough has a page of its own, and old links into it are passed on.
+assert 'id="walkthrough"' not in home and 'location.replace("/walkthrough.html"+location.hash)' in home
+assert '/papers/paper-50/Paper_50_Central_Argument_v1.0.pdf' in home and home.count('data-strip') == 1
+chain = (ROOT/'quantum-chain/index.html').read_text(encoding='utf-8')
+assert [f'id="step-{i}"' in chain for i in range(1,9)] == [True]*8 and 'id="boards"' in chain
 home_revision = hashlib.sha256((ROOT/'assets/wave-home.css').read_bytes()).hexdigest()[:12]
 assert f'href="/assets/wave-home.css?v={home_revision}"' in home
 assert home.count('id="linescape"') == 1
