@@ -32,8 +32,8 @@
 <link rel="manifest" href="/site.webmanifest?v=85f73e3b6d08">
 <meta name="apple-mobile-web-app-title" content="APF">
 <script defer src="assets/records-motion.js?v=28cb37f6094a"></script>
-<link rel="stylesheet" href="assets/chain.css?v=b925131421ea">
-<script defer src="assets/chain.js?v=84db83e7cbf7"></script>
+<link rel="stylesheet" href="assets/chain.css?v=4f0eca68626e">
+<script defer src="assets/chain.js?v=898ccf9185da"></script>
 </head>
 <body>
 <style>.qc-site-header{background:var(--sw-meterLow);border-bottom:1px solid #22324a;font:16px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#a9b6c6;position:relative;z-index:5}.qc-nav{box-sizing:border-box;width:min(100%,1120px);margin:auto;padding:0 28px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.qc-brand{display:flex;align-items:center;gap:11px;font-family:ui-monospace,"Cascadia Code","Segoe UI Mono",Consolas,Menlo,monospace;font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;white-space:nowrap;color:var(--sw-boardText)}.qc-cyan{color:var(--sw-boardLink)}.qc-nav-links{display:flex;gap:26px;align-items:center;font-size:14px}.qc-nav-links a{color:#a9b6c6;text-decoration:none}.qc-nav-links a:hover,.qc-nav-links a:focus-visible{color:var(--sw-boardText);text-decoration:underline;text-underline-offset:4px}.qc-nav-links a[aria-current]{color:var(--sw-boardLink);font-weight:600}.qc-skip{position:absolute;left:16px;top:-90px;background:var(--sw-boardLink);color:var(--sw-boardBase);padding:12px;z-index:100}.qc-skip:focus{top:12px}@media(max-width:990px){.qc-nav{padding:16px 20px 14px;flex-wrap:wrap;gap:12px}.qc-nav-links{gap:8px 20px;flex-wrap:wrap}.qc-nav-links a{white-space:nowrap}}.qc-nav-links a.qc-figs{color:var(--sw-boardBase);background:var(--sw-boardLink);border-radius:999px;padding:3px 13px;font-weight:600;text-decoration:none}.qc-nav-links a.qc-figs:hover,.qc-nav-links a.qc-figs:focus-visible{color:var(--sw-boardBase);background:#ffffff;text-decoration:none}.qc-nav-links a.qc-figs[aria-current]{color:var(--sw-boardBase);box-shadow:0 0 0 2px var(--sw-meterLow),0 0 0 3px var(--sw-boardLink)}</style>
@@ -184,11 +184,22 @@
 <div class="ch-lists"><div><h3>Put in</h3><ul><li><b>Capacity:</b> a finite number of strips, and with it a finite number of records</li><li><b>Distinctions:</b> the strips, their step and their exchanges, or the four conditions of step 3</li><li><b>Records:</b> the rules by which a bit is recorded and stays so</li><li><b>Coherence:</b> a run without a record retains neither the order nor the pairing of its signals</li><li><b>Composition:</b> the assumptions on the parts of a whole, among them the common direction of the cycle</li></ul><p>For Born’s rule, in addition:</p><ul><li>Repetitions that start anew, and questions that can be undone until an answer is recorded</li><li>The symmetry of outcomes</li></ul></div><div><h3>Not shown</h3><ul><li>That nature satisfies these assumptions</li><li>Why one outcome occurs and not another in a single case</li><li>Anything about infinite systems, masses, forces or distances</li></ul></div></div>
 <p class="ch-src"><b>Theorem 15(d)</b> <a href="https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics/blob/v1.1/Lean/Paper50Statement.lean#L486">Claim 7 in Lean</a></p>
 </div>
-<div class="ch-bench" id="b8"><h3>The pointer</h3>
-<p class="ch-hint">With both outcomes the same is left. You choose which one is triggered first.</p>
-<div class="ch-ctl"><button data-t="A" class="main">Trigger A first</button><button data-t="B" class="main">Trigger B first</button><button data-t="new" class="quiet">Clear</button></div>
+<div class="ch-bench" id="b8">
+<div class="pt-head"><h3>The pointer</h3><button type="button" data-t="new" class="quiet" disabled>Clear</button></div>
+<p class="ch-hint">The source starts each trial with a 1. Which slot gets to swap its bit with the source first?</p>
+<div class="pt-face">
+<svg viewBox="0 0 360 174" role="img" aria-label="Ready. Source 1. Slots A and B both 0.">
+<text x="180" y="21">Source</text>
+<path d="M162 66L108 102M198 66L252 102" stroke="#486589" stroke-width="2" fill="none"/>
+<g class="pt-stage"></g>
+</svg>
+<div class="ch-ctl"><button type="button" data-t="A" class="main">Trigger A first</button><button type="button" data-t="B">Trigger B first</button></div>
+</div>
+<p class="ch-say" aria-live="polite" aria-atomic="true">Try A first, then B first. What happens if you keep choosing the same slot?</p>
+<div class="pt-tally"><span data-score="A">A · 0</span><span data-trials>0 trials</span><span data-score="B">B · 0</span></div>
+<div class="pt-track" aria-hidden="true"><i></i><b></b></div>
 <div class="ch-seq" aria-hidden="true"></div>
-<p class="ch-say" aria-live="polite"></p>
+<p class="pt-note"><span class="pt-window" hidden>Last 12 trials shown above. </span>The center tick marks a 50–50 split. The pointer records your choices. Nothing forces them to balance.</p>
 </div>
 </section>
 </div>

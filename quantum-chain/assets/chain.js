@@ -242,16 +242,76 @@ if (at('b7')) {
   draw()
 }
 
-// 8. the order of the triggers is free
+// 8. A fresh source and two empty slots for each trial. Only the p bits are shown.
 if (at('b8')) {
-  const box = at('b8'), seq = box.querySelector('.ch-seq'), say = box.querySelector('.ch-say')
-  let s = []
-  const draw = () => {
-    seq.innerHTML = s.slice(-24).map(v => `<b class="${v.toLowerCase()}">${v}</b>`).join('')
-    const n = s.filter(v => v === 'A').length
-    say.textContent = s.length ? `${s.length === 1 ? 'One repetition' : s.length + ' repetitions'}, and A was recorded in ${n}. The relative frequency of A is ${(n / s.length).toFixed(2)}. The symmetry would require that it tends to 0.50, and the model accepts any order.` : 'Each repetition uses a new pointer. Only the first trigger makes a record.'
+  const box = at('b8'), find = s => box.querySelector(s)
+  const stage = find('.pt-stage'), say = find('.ch-say'), ready = say.textContent
+  const count = {A: 0, B: 0}, recent = [], track = find('.pt-track')
+  const x = {A: 90, B: 270}, color = {A: G, B}
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const node = (cx, cy, v, c, recorded) =>
+    (recorded ? `<rect x="${cx-22}" y="${cy-22}" width="44" height="44" rx="5" fill="${c}"/>`
+      : `<circle cx="${cx}" cy="${cy}" r="21" fill="${v ? W : P}" stroke="${c}" stroke-width="2"/>`) +
+    words(cx, cy + 7, v, v ? 'class="pt-value pt-one"' : 'class="pt-value"')
+  const draw = first => {
+    const slots = {A: 0, B: 0}, other = first === 'A' ? 'B' : 'A'
+    let source = 1
+    if (first) {
+      for (const k of [first, other]) {
+        [source, slots[k]] = [slots[k], source]
+        if (slots[k]) { count[k]++; recent.push(k) }
+      }
+      if (recent.length > 12) recent.shift()
+    }
+    const slot = k => {
+      const label = !first ? 'Slot ' + k : k + (slots[k] ? ' · recorded' : ' · empty')
+      return `<g data-slot="${k}"><rect x="${x[k]-65}" y="82" width="130" height="89" fill="transparent"/><g class="pt-bit">${node(x[k],114,slots[k],slots[k] ? color[k] : W,slots[k])}</g>${words(x[k],159,label)}</g>`
+    }
+    stage.innerHTML = (first ? arrow(180 + (x[first]-180)*.24, 68, (x[first]-180)*.46, 28, color[first]) : '') +
+      `<g class="pt-source">${node(180,53,source,W,false)}</g>` + slot('A') + slot('B')
+    find('svg').setAttribute('aria-label', `Source ${source}. Slot A ${slots.A}. Slot B ${slots.B}.` +
+      (first ? ` ${first} recorded first.` : ' Ready.'))
+    // Replacing the SVG groups on every click also cancels an unfinished exchange.
+    if (first && !calm.matches && stage.animate) {
+      const pos = (dx,dy,offset) => ({transform: `translate(${dx}px,${dy}px)`, offset})
+      const dx = x[first] - 180, d = Math.sign(dx)
+      const move = (el, frames) => el.animate(frames, {duration: 1350, easing: 'ease-in-out'})
+      const start = {rx: '22px', ry: '22px', fill: W}
+      move(find('.pt-bit rect'), [{...start,offset:0}, {...start,offset:.30},
+        {rx:'5px',ry:'5px',fill:color[first],offset:.44}, {rx:'5px',ry:'5px',fill:color[first]}])
+      // The two bits pass on opposite sides of each connecting line.
+      move(find('[data-slot='+first+'] > text'), [{opacity:0,offset:0}, {opacity:0,offset:.35}, {opacity:1,offset:.46}, {opacity:1}])
+      move(find('[data-slot='+first+'] .pt-bit'), [
+        pos(-dx,-61,0), pos(-dx,-61,.10), pos(-dx/2+14*d,-51,.27), pos(0,0,.44),
+        pos(0,0,1)
+      ])
+      move(find('.pt-source'), [
+        pos(dx,61,0), pos(dx,61,.10), pos(dx/2-14*d,51,.27), pos(0,0,.44),
+        pos(0,0,.56), pos(-dx/2-14*d,10,.73), pos(-dx,61,.90), pos(-dx,61,1)
+      ])
+      move(find('[data-slot='+other+'] .pt-bit'), [
+        pos(0,0,0), pos(0,0,.56), pos(dx/2+14*d,-10,.73), pos(dx,-61,.90), pos(dx,-61,1)
+      ])
+    }
+    const n = count.A + count.B, pctA = n ? Math.round(1000 * count.A / n) : 0
+    find('[data-t=new]').disabled = !n
+    say.textContent = n ? `Trial ${n}. ${first} recorded the 1. ${other} then swapped 0 for 0.` : ready
+    for (const k of ['A','B']) {
+      find('[data-score='+k+']').textContent = `${k} · ${count[k]}` + (n ? ` (${(k === 'A' ? pctA : 1000 - pctA) / 10}%)` : '')
+    }
+    find('[data-trials]').textContent = n + (n === 1 ? ' trial' : ' trials')
+    track.classList.toggle('filled', n > 0)
+    track.style.setProperty('--share', (n ? count.A / n * 100 : 0) + '%')
+    find('.ch-seq').innerHTML = recent.map(k => `<b class="${k.toLowerCase()}">${k}</b>`).join('')
+    find('.pt-window').hidden = n <= 12
   }
-  box.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.t === 'new') s = []; else s.push(b.dataset.t); draw() })
+  box.addEventListener('click', ev => {
+    const control = ev.target.closest('[data-t],[data-slot]')
+    if (!control) return
+    const k = control.dataset.t || control.dataset.slot
+    if (k === 'new') { count.A = count.B = recent.length = 0; draw() }
+    else if (k === 'A' || k === 'B') draw(k)
+  })
   draw()
 }
 
