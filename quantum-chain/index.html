@@ -25,7 +25,29 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 a.board{text-decoration:none;color:inherit}
 a.board:hover h3,a.board:focus-visible h3{color:#ffffff}
 a.board:focus-visible{outline:2px solid var(--sw-boardLink);outline-offset:3px}
-.lof-ground{background-color:var(--sw-boardBase);background-image:url(assets/lof_equations.svg);background-repeat:repeat-y;background-position:center top;background-size:1440px auto}
+/* Records on the overview only. Match the fade to the 1100px reading area. */
+.lof-ground{--lof-image:none;isolation:isolate;background-color:var(--sw-boardBase)}
+@media screen {
+  .lof-ground::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    --records:url(assets/records-c13.webp);
+    background:
+      linear-gradient(90deg,#0b14208a, #0b1420e0 max(5%,50% - 550px),
+        #0b1420e0 min(74%,50% + 245px), #0b1420d1 min(95%,50% + 550px), #0b142080),
+      var(--records) center/cover no-repeat;
+  }
+}
+@media screen and (max-width:1199px) {
+  .lof-ground::before{
+    background-image:linear-gradient(#0b1420d0,#0b1420de 55%,#0b1420e0),var(--records);
+  }
+}
+@media screen and (max-aspect-ratio:4/5) {
+  .lof-ground::before{--records:url(assets/records-c13-portrait.webp)}
+}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  .lof-ground::before{content:none}
+}
 .lof-x{display:inline-block;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;padding:6px 8px 0 5px;margin:0 3px 0 2px;vertical-align:bottom;line-height:1.1}.lof-v{font-family:'STIX Two Text',Georgia,serif;font-style:italic;color:var(--sw-boardText)}.lof-op{margin:0 .4em;color:#a9b6c6}.lof-eq{display:inline-block;white-space:nowrap;line-height:1.5}.lof-eq sub{font-size:.6em;font-style:normal;color:var(--sw-boardText)}.lof-eq{font-family:'STIX Two Text',Georgia,serif;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="assets/boards.css?v=f34d373077b1">
