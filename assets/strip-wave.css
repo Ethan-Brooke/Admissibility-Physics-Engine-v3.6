@@ -1,0 +1,90 @@
+/* The shared silver Möbius experiment on the home page and the walkthrough. */
+#strip-model.apf-dialog {
+  --warm:#ffc36a; --sky:#9acbff; --muted:#becbde;
+  width:min(94vw,1040px); background:#080808; border-color:#293546;
+  color:#f3f6fc; margin:32px auto 64px; scroll-margin-top:20px;
+}
+#strip-model [hidden] { display:none!important }
+#strip-model>div { padding:clamp(14px,3vw,32px) }
+#strip-model header { justify-content:center; text-align:center }
+#strip-model h2 { font-size:clamp(23px,3vw,34px); font-weight:480; letter-spacing:-.035em; line-height:1.2 }
+#strip-model header p { margin:8px auto 0; font-size:clamp(15px,1.55vw,18px); color:var(--muted); line-height:1.5; text-wrap:balance }
+#strip-model #stage { height:clamp(160px,min(40vw,33dvh),345px) }
+#strip-model .mw-scope {
+  border:1px solid #283954; border-radius:14px; background:linear-gradient(125deg,#0d1829,#09111f 80%);
+  padding:12px 20px 14px;
+}
+#strip-model .mw-bar,#strip-model .mw-actions,#strip-model .mw-count,#strip-model .mw-mode { display:flex; align-items:center }
+#strip-model .mw-bar { justify-content:space-between; gap:4px; flex-wrap:wrap }
+#strip-model .mw-count { font:14px/1.25 var(--mono); color:var(--muted); gap:7px; font-variant-numeric:tabular-nums }
+#strip-model #mw-laps { color:var(--warm); font-size:21px; letter-spacing:-.05em }
+#strip-model .mw-rule { width:1px; height:15px; background:#394862; margin:0 5px }
+#strip-model .mw-mode { border-radius:24px; background:#070e1a; border:1px solid #2e405b; padding:2px }
+#strip-model .mw-mode button { font-size:14px; padding:4px 16px; min-height:37px; color:var(--muted); border:1px solid transparent }
+#strip-model .mw-mode button[aria-pressed=true] { background:#213858; color:#fff; border-color:#435e84 }
+#strip-model .mw-mode button:hover { color:#fff; background:#182a43 }
+#strip-model .mw-plot { position:relative; margin:4px 0; cursor:ew-resize; touch-action:pan-y pinch-zoom; user-select:none }
+#strip-model #mw-chart { width:100%; height:clamp(155px,19dvh,190px); padding:0; cursor:inherit; pointer-events:none }
+#strip-model #lap-progress {
+  position:absolute; top:0; left:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none;
+}
+#strip-model .mw-plot:focus-within { outline:2px solid var(--sky); outline-offset:2px; border-radius:4px }
+#strip-model #lap-state { margin:0 auto; font:15px/1.45 var(--sans); text-align:center; text-wrap:balance; color:var(--muted) }
+#strip-model .mw-actions { margin:16px auto 9px; justify-content:center; gap:9px }
+#strip-model .mw-actions :is(select,button) {
+  min-height:44px; border-radius:9px; font:500 15px/1.25 var(--sans); color:#f3f6fc; background:#101b2c;
+  border:1px solid #344965; padding:10px 18px; cursor:pointer; white-space:nowrap; justify-content:center;
+}
+#strip-model .mw-actions select { padding:7px 9px; font-variant-numeric:tabular-nums }
+#strip-model .mw-actions :is(select,button):hover { background:#213858 }
+#strip-model #mw-play { background:var(--warm); border-color:var(--warm); color:#090f1b; min-width:110px; font-weight:650 }
+#strip-model #mw-play:hover { background:#ffd28e }
+#strip-model #mw-play:before { content:''; width:0; height:0; border-left:10px solid; border-block:7px solid transparent }
+#strip-model #mw-play.running:before { width:4px; height:13px; border:0; border-inline:3px solid; box-sizing:content-box }
+#strip-model #mw-message { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+#strip-model summary { color:var(--muted); text-align:center; font-weight:450; min-height:44px; padding:10px 0 }
+#strip-model .angles { margin:0 }
+#strip-model .oc-narrative { border-top:1px solid #253144; margin-top:6px; padding-top:6px; gap:0 12px }
+#strip-model .oc-narrative a { color:var(--sky); font:14px/1.4 var(--sans) }
+#strip-model .oc-narrative a.oc-next { color:var(--warm) }
+@media(max-width:620px){
+  #strip-model.apf-dialog { margin:18px auto 32px; width:calc(100% - 20px) }
+  #strip-model>div { padding:18px 12px 10px }
+  #strip-model .mw-scope { margin-inline:-4px; padding:8px 9px 12px }
+  #strip-model .mw-count { gap:3px; font-size:12px }
+  #strip-model #mw-laps { font-size:16px }
+  #strip-model .mw-mode button { padding:5px 10px; font-size:13px; min-height:38px }
+  #strip-model #lap-state { font-size:14px }
+  #strip-model .mw-actions { gap:5px; margin:12px 0 7px }
+  #strip-model .mw-actions :is(select,button) { font-size:14px; padding:9px 10px; gap:5px }
+  #strip-model #mw-play { min-width:84px }
+  #strip-model .mw-actions select { padding-inline:5px }
+  #strip-model .oc-narrative { justify-content:center }
+}
+@media(max-width:380px){
+  #strip-model .mw-mode button { padding-inline:7px }
+  #strip-model .mw-rule { margin-inline:1px }
+  #strip-model .mw-actions :is(select,button) { font-size:13px; padding:7px }
+  #strip-model #mw-play { min-width:72px }
+  #strip-model .mw-actions select { padding-inline:2px }
+}
+
+#strip-model .mw-hint { color:#a7b8d0; text-align:center; text-wrap:balance; line-height:1.35; margin:0; font-size:14px }
+#strip-model #lap-state { min-height:1.45em }
+@media(max-width:620px){
+  #strip-model .mw-bar { justify-content:center; flex-direction:column; gap:7px }
+  #strip-model .mw-count { gap:6px; font-size:13px }
+  #strip-model .mw-mode { width:100% }
+  #strip-model .mw-mode button { flex:1; justify-content:center; white-space:nowrap; padding-inline:5px; min-height:40px }
+  #strip-model .mw-hint { font-size:13px }
+  #strip-model #lap-state { min-height:4.35em; display:grid; align-items:center }
+  #strip-model .oc-narrative a { font-size:13px }
+}
+/* Keep both query buttons on the same row in the two-bit example. */
+#try .ch-ctl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
+#try .ch-ctl button { padding-inline:4px }
+#try .ch-ctl .quiet { grid-column:1/-1; justify-self:center; padding-inline:14px }
+@media(max-width:400px) {
+  #try .ch-ctl { gap:5px }
+  #try .ch-ctl button { padding-inline:1px; font-size:14px }
+}

@@ -19,7 +19,7 @@ document.addEventListener('keydown',event=>{
 })
 const box = $('strip-model'), trigger = $('apf-open'), canvas = $('stage')
 trigger.hidden=false
-trigger.onclick=()=>{if(location.hash==='#strip-model')box.scrollIntoView();else location.hash='strip-model'}
+if(trigger.tagName==='BUTTON')trigger.onclick=()=>{if(location.hash==='#strip-model')box.scrollIntoView();else location.hash='strip-model'}
 let ready=false, loading=false, render=()=>{}
 const unready=()=>{
   $('model').hidden=true
@@ -45,7 +45,13 @@ async function loadModel(){
   } catch {unready()}
   finally {loading=false}
 }
-window.addEventListener('load',loadModel,{once:true})
+// Leave the GLB off the critical path until the experiment is near the viewport.
+if('IntersectionObserver' in window){
+ const loader=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){loader.disconnect();loadModel()}
+ },{rootMargin:'640px 0px'})
+ loader.observe(box)
+}else window.addEventListener('load',loadModel,{once:true})
 const vert=`
 precision highp float;
 attribute vec3 P,N;
@@ -63,6 +69,7 @@ void main(){
  float w=1.-pt.z/28.;
  gl_Position=vec4(pt.xy*scale,-pt.z*.12,w);
 }`
+const arrowStart=.639
 const frag=`
 precision highp float;
 varying vec3 n,pt;
@@ -90,7 +97,7 @@ void main(){
   col=(material<1.5?vec3(.956):vec3(.956))*shade+vec3(.075*edge+keys*.15);
  }else if(material>2.5)col=vec3(.72+keys*.42+.23*edge);
  // Measure across the actual surface. Flip v at each seam of the unrolled ribbon.
- float u0=.639;
+ float u0=${arrowStart};
  float du=lap+u0-uv.x;
  float sheet=floor(du+.5);
  float dx=abs(du-sheet)*18.94;
@@ -107,6 +114,136 @@ void main(){
  float fade=clamp(.97+pt.z*.033, .77,1.05);
  gl_FragColor=vec4(min(col*fade,vec3(1.)),1.);
 }`
+// Sample the same silver mesh and UV coordinates used by the arrow shader.
+// Compare its tail-to-tip vector with its initial vector in model space, so
+// rotating the camera cannot change the trace. Cache just one circuit.
+function stripAlignment(mesh,data,body,attributes,start) {
+ const view=key=>{
+   const accessor=mesh.accessors[attributes[key]]
+   const buf=mesh.bufferViews[accessor.bufferView]
+   return new Float32Array(data.buffer,body+buf.byteOffset,buf.byteLength/4)
+ }
+ const p=view('POSITION'),uv=view('TEXCOORD_0')
+ const rows=new Map()
+ for(let i=0;i<uv.length/2;i++){
+   const u=uv[2*i]
+   if(!rows.has(u))rows.set(u,[])
+   rows.get(u).push(i)
+ }
+ function between(row,v){
+   const k=row.findIndex(i=>uv[2*i+1]>=v)
+   const a=row[k-1], b=row[k]
+   const f=(v-uv[a*2+1])/(uv[b*2+1]-uv[a*2+1])
+   return [0,1,2].map(j=>p[3*a+j]+f*(p[3*b+j]-p[3*a+j]))
+ }
+ const vectors=Array.from(rows,([u,row])=>{
+   row.sort((a,b)=>uv[2*a+1]-uv[2*b+1])
+   // Sample the arrow symmetrically about its centre so the seam swaps the endpoints.
+   const tail=between(row,.179),tip=between(row,.821)
+   return {u,d:tip.map((x,i)=>x-tail[i])}
+ }).sort((a,b)=>a.u-b.u)
+ function direction(u){
+   let lo=0,hi=vectors.length-1
+   while(hi-lo>1){const m=(hi+lo)>>1;if(vectors[m].u<u)lo=m;else hi=m}
+   const a=vectors[lo],b=vectors[hi],f=(u-a.u)/(b.u-a.u)
+   const d=a.d.map((x,i)=>x+f*(b.d[i]-x))
+   const len=Math.hypot(...d)
+   return d.map(x=>x/len)
+ }
+ const initial=direction(start)
+ // Crossing the UV seam exchanges the two edges. A second lap restores them.
+ const N=2048, table=new Float32Array(N+1)
+ for(let k=0;k<=N;k++){
+   const u=start+k/N
+   table[k]=(u<1?1:-1)*direction(u%1).reduce((sum,x,i)=>sum+x*initial[i],0)
+ }
+ return lap=>{
+   const full=Math.floor(lap),idx=(lap-full)*N,k=Math.floor(idx)
+   return (full%2?-1:1)*(table[k]+(idx-k)*(table[k+1]-table[k]))
+ }
+}
+
+// Each full lap returns the arrow to the same point. In Returns, only the sign
+// is sampled. The other views use the mesh or an ideal evenly distributed half-turn.
+function makePlot(canvas,alignment) {
+ const ctx=canvas.getContext('2d')
+ const mono=getComputedStyle(canvas).getPropertyValue('--mono')||'monospace'
+ const gold='#ffc268', ice='#94cbff'
+ let w,h,left,right,top,bottom,span,step,mid,ink
+ function resize() {
+   w=canvas.clientWidth; h=canvas.clientHeight
+   const scale=Math.min(2,devicePixelRatio||1)
+   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
+   ctx.setTransform(scale,0,0,scale,0,0)
+   span=w<500?4:w<740?6:8
+   left=w<500?40:88;right=w-12
+   step=(right-left)/span
+   top=23;bottom=h-39;mid=(top+bottom)/2
+   ink=ctx.createLinearGradient(0,top,0,bottom)
+   ink.addColorStop(0,gold);ink.addColorStop(.5,'#f1f6ff');ink.addColorStop(1,ice)
+ }
+ function draw(lap,mode,origin) {
+   const digital=mode==='returns'
+   if(!w || !h)return
+   const x=v=>left+(v-origin)*step
+   const y=v=>mid-(mid-top)*(mode==='strip'?alignment(v):Math.cos(Math.PI*(v%2)))
+   const last=Math.floor(lap), stop=origin+span, pen=x(lap), level=digital?y(last):y(lap)
+   const line=(a,b,c,d,col,width=1)=>{
+     ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()
+   }
+   const point=(a,b,r,c)=>{ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+   const label=(s,a,b,col,size=12,align='center')=>{
+     ctx.font=size+'px '+mono;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(s,a,b)
+   }
+   ctx.clearRect(0,0,w,h)
+   label(w<500?'+':'Same +',left-17,top,gold,w<500?18:13,'right')
+   label(w<500?'−':'Reverse −',left-17,bottom,ice,w<500?18:13,'right')
+   label(w<500?'Lap':'Laps',left-14,h-12,'#a8bad3',12,'right')
+   const skip=2**Math.max(0,Math.ceil(Math.log2((String(Math.floor(stop)).length*8+6)/step)))
+   for(let i=Math.ceil(origin);i<=stop;i++) {
+     if(i%skip===0)label(String(i),x(i),h-12,i<=lap?'#d0ddf0':'#8196b5',12)
+   }
+   ctx.save()
+   ctx.beginPath();ctx.rect(left-8,0,right-left+16,h-23);ctx.clip()
+   for(let i=0;i<=4;i++)line(left,top+i*(bottom-top)/4,right,top+i*(bottom-top)/4,i===2?'#40526e':i%2?'#17283f':'#293e58')
+   for(let i=Math.ceil(origin*4);i<=stop*4;i++){
+     const u=x(i/4)
+     if(i%4===0)line(u,top-7,u,bottom+8,i%8?'#263956':'#354965')
+     else line(u,mid-2,u,mid+2,'#53657e')
+   }
+   const path=(a,b)=>{
+     ctx.beginPath();ctx.moveTo(x(a),digital?y(Math.floor(a)):y(a))
+     if(digital){
+       for(let i=Math.floor(a)+1;i<=b;i++){ctx.lineTo(x(i),y(i-1));ctx.lineTo(x(i),y(i))}
+       ctx.lineTo(x(b),y(Math.floor(b)))
+     }else{
+       const count=Math.ceil((b-a)*step/(mode==='strip' ? .7 : 2))
+       for(let i=1;i<=count;i++){const t=a+(b-a)*i/count;ctx.lineTo(x(t),y(t))}
+     }
+   }
+   ctx.lineCap='round';ctx.lineJoin='round'
+   // Dashes are a preview. Keep a small amount ahead of the writing point.
+   path(lap,stop);ctx.setLineDash([4,6]);ctx.strokeStyle='#536a89';ctx.lineWidth=1.7;ctx.stroke();ctx.setLineDash([])
+   if(lap>origin){
+     path(origin,lap)
+     ctx.strokeStyle=ink;ctx.lineWidth=2.7
+     ctx.shadowBlur=10;ctx.shadowColor='#8bb7ff77';ctx.stroke();ctx.shadowBlur=0
+     ctx.lineTo(pen,mid);ctx.lineTo(left,mid);ctx.closePath()
+     ctx.fillStyle=ink;ctx.globalAlpha=.095;ctx.fill();ctx.globalAlpha=1
+   }
+   for(let i=Math.ceil(origin);i<=last;i++){
+     const c=i%2?ice:gold
+     point(x(i),y(i),5.6,'#0c1726');point(x(i),y(i),3.6,c)
+   }
+   line(pen,top-12,pen,bottom+12,'#f6fafdb3',1)
+   const halo=ctx.createRadialGradient(pen,level,0,pen,level,21)
+   halo.addColorStop(0,'#fffaf2aa');halo.addColorStop(1,'#bddcff00')
+   point(pen,level,21,halo);point(pen,level,6.3,'#0c1726');point(pen,level,4.6,'#fff')
+   ctx.restore()
+ }
+ return {resize,draw,get span(){return span},get left(){return left},get right(){return right}}
+}
+
 function setup(data){
  const gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:false});if(!gl)throw Error('WebGL unavailable')
 
@@ -132,54 +269,140 @@ function setup(data){
   const halfHeight=Math.max(1.65,.61+Math.abs(Math.sin(pr))*Math.hypot(3.6*Math.sin(yr),2.42*Math.cos(yr)))
   const zoom=Math.min(width/8.13,height/(2.21*halfHeight))
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-  gl.uniform2f(scale,2*zoom/width,2*zoom/height);gl.uniform2f(angle,yr,pr);gl.uniform1f(grid,+wire);gl.uniform1f(mark,lap)
+  gl.uniform2f(scale,2*zoom/width,2*zoom/height);gl.uniform2f(angle,yr,pr);gl.uniform1f(grid,+wire);gl.uniform1f(mark,lap%2)
   sets.forEach(({b,count},i)=>{gl.uniform1f(mat,i);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)})
   $('yaw').textContent=Math.round(turned)+'°';$('pitch').textContent=Math.round(tilted)+'°';$('turn').value=turned;$('tilt').value=tilted
  }
  function go(x,y){turned=(x+180)%360; if(turned<0)turned+=360; turned-=180;tilted=Math.min(89,Math.max(-89,y));render()}
  $('turn').oninput=e=>go(+e.target.value,tilted);$('tilt').oninput=e=>go(turned,+e.target.value)
- $('reset').onclick=()=>{halt();trace(0);wire=false;$('lines').setAttribute('aria-pressed',false);go(0,20)}
+ $('reset').onclick=()=>{wire=false;$('lines').setAttribute('aria-pressed',false);go(0,20)}
  $('lines').onclick=()=>{wire=!wire;$('lines').setAttribute('aria-pressed',wire);render()}
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turned,tilted]}
  canvas.onpointermove=e=>{if(drag)go(drag[2]+(e.clientX-drag[0])*280/canvas.clientWidth,drag[3]+(e.clientY-drag[1])*130/canvas.clientHeight)}
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null
  canvas.onkeydown=e=>{let s=e.shiftKey?15:4;const steps={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]};if(e.key==='Home'){$('reset').click();e.preventDefault()}if(steps[e.key]){e.preventDefault();go(turned+steps[e.key][0],tilted+steps[e.key][1])}}
- const progress=$('lap-progress'),places=Array.from(box.querySelectorAll('[data-lap]')),note=$('lap-state')
- const mark=loc('lap')
- let lap=0,job=0,dest=null
- const descriptions=['Start with the arrow pointing across the strip. Call this positive (+).','One lap. Same place, opposite direction. The orientation is negative (−).','Two laps. The arrow points the original way again. Up, and back down: a wave has begun.']
- const local=APFReader.scene(box)
- const chart=APFReader.waveform(box,progress.parentElement.querySelector('#lap-state'),'Direction at each return','Reversed','Same',2)
- local.start(()=>travel(1))
- function trace(x) {
-   lap=x
-   chart([0,1,0].slice(0,1+Math.floor(x)))
-   const stop=Number.isInteger(x)
-   places.forEach(b=>b.setAttribute('aria-pressed',String(stop&&Number(b.dataset.lap)===x)))
-   progress.value=String(Math.round(x*1000))
-   const state=stop?descriptions[x]:x<1?'First lap. Follow the arrow through the half-twist.':'Second lap. Watch the arrow pass through the twist again.'
-   if(note.textContent!==state)note.textContent=state
-   progress.setAttribute('aria-valuetext',stop?state:Math.floor(x*100)/100+' laps')
+const alignment=stripAlignment(mesh,data,body,parts[0].attributes,arrowStart)
+ const mark=loc('lap'), plot=makePlot($('mw-chart'),alignment), progress=$('lap-progress')
+ const play=$('mw-play'), rate=$('mw-speed'), message=$('mw-message'), note=$('lap-state')
+ const modes=[...box.querySelectorAll('[data-plot]')]
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), autoplay=$('play-on-scroll')
+ const onStrip=note.textContent
+ let lap=0, origin=0, mode='strip', pointer=null, moving=false, manual=false
+ let frame=0, last=null, visible=false, target=null
+ function paint(){
+   // Fold the shader input only. Keep the chart and its labels on total laps.
+   if(pointer===null)origin=Math.max(0,lap-plot.span*.75)
+   plot.draw(lap,mode,origin)
+   const n=Math.floor(lap), cycles=Math.floor(n/2)
+   const set=(id,t)=>{const node=$(id);if(node.textContent!==t)node.textContent=t}
+   set('mw-laps',(Math.floor(lap*100+1e-8)/100).toFixed(2))
+   set('mw-unit',$('mw-laps').textContent==='1.00'?'lap':'laps')
+   set('mw-cycles',cycles+(cycles===1?' cycle':' cycles'))
+   progress.max=String(Math.ceil((origin+plot.span)*1000))
+   progress.value=String(Math.round(lap*1000))
+   const description=$('mw-laps').textContent+ ' '+$('mw-unit').textContent+'. '+(n%2?'Reversed':'Same direction')+' at lap '+n+'.'
+   progress.setAttribute('aria-valuetext',description)
    render()
  }
- function halt(){local.cancel(job);job=0;dest=null}
- function travel(to) {
-   const was=dest
-   halt()
-   if(was===to||to===0||lap===to||matchMedia('(prefers-reduced-motion: reduce)').matches){trace(to);return}
-   const from=lap,start=local.now(),duration=Math.max(390,Math.abs(to-from)*3400)
-   dest=to
-   function move(t){
-     const v=Math.min(1,Math.max(0,(t-start)/duration))
-     trace(v===1?to:from+(to-from)*(v*v*(3-2*v)))
-     if(v<1)job=local.frame(move)
-     else {halt();if(to===1&&local.handsOff())local.later(()=>{if(local.handsOff())travel(2)},1750)}
-   }
-   job=local.frame(move)
+ function schedule(){
+   if(frame)return
+   if(moving && visible && !document.hidden && !document.querySelector('dialog[open]'))frame=requestAnimationFrame(tick)
  }
- places.forEach(b=>b.onclick=()=>travel(+b.dataset.lap))
- progress.oninput=()=>{halt();trace(Number(progress.value)/1000)}
- trace(0)
+ function sync(){
+   if(!manual)moving=autoplay?autoplay.checked:!reduce.matches
+   play.textContent=moving?'Pause':'Play'
+   play.classList.toggle('running',moving)
+   last=null
+   cancelAnimationFrame(frame);frame=0;schedule()
+ }
+ function tick(stamp){
+   frame=0
+   const delta=last===null?0:Math.max(0,Math.min(100,stamp-last))
+   last=stamp
+   lap+=delta*Number(rate.value)/3000
+   if(target!==null && lap>=target){
+     lap=target;target=null;moving=false;sync()
+   }
+   paint()
+   if(!moving)message.textContent=progress.getAttribute('aria-valuetext')
+   schedule()
+ }
+ function control(run,to=null){
+   manual=true;target=to;moving=run;sync()
+   if(!run)message.textContent=progress.getAttribute('aria-valuetext')
+ }
+ play.onclick=()=>control(!moving)
+ $('mw-next').onclick=()=>{
+   const to=Math.floor(lap)+1
+   if(reduce.matches){lap=to;paint();control(false)}
+   else control(true,to)
+ }
+ $('mw-restart').onclick=()=>{lap=0;paint();control(false)}
+ modes.forEach(b=>b.onclick=()=>{
+   mode=b.dataset.plot
+   modes.forEach(k=>k.setAttribute('aria-pressed',String(k===b)))
+   note.textContent=mode==='strip'?onStrip:
+     mode==='returns'?'At each return the arrow points the same way (+) or the opposite way (−). The line holds the last answer.':
+     'Each dot marks a return. Spreading the half-twist evenly between returns gives a smooth cosine wave.'
+   paint()
+ })
+ // Scrub the time window as it was at pointer-down. The input also
+ // supports the keyboard and assistive technologies independent of dragging.
+ function scrub(e){
+   const dx=e.clientX-progress.getBoundingClientRect().left-plot.left
+   lap=origin+plot.span*Math.max(0,Math.min(1,dx/(plot.right-plot.left)))
+   if(Math.abs(lap-Math.round(lap))<.04)lap=Math.round(lap)
+   paint()
+ }
+ const surface=progress.parentElement
+ let pending=null
+ function begin(e){
+   progress.focus({preventScroll:true})
+   pointer=e.pointerId;pending=null
+   control(false);scrub(e)
+ }
+ surface.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary||pointer!==null)return
+   e.preventDefault()
+   surface.setPointerCapture(e.pointerId)
+   if(e.pointerType==='touch')pending={id:e.pointerId,x:e.clientX}
+   else begin(e)
+ }
+ surface.onpointermove=e=>{
+   if(e.pointerId===pointer)scrub(e)
+   else if(e.pointerId===pending?.id && Math.abs(e.clientX-pending.x)>6)begin(e)
+ }
+ surface.onpointerup=e=>{
+   if(e.pointerId===pending?.id)begin(e)
+   else if(e.pointerId===pointer)scrub(e)
+ }
+ surface.onlostpointercapture=e=>{
+   if(e.pointerId===pending?.id)pending=null
+   if(e.pointerId!==pointer)return
+   pointer=null;message.textContent=progress.getAttribute('aria-valuetext')
+ }
+ progress.oninput=()=>{if(pointer===null){lap=Number(progress.value)/1000;paint();control(false)}}
+ progress.onkeydown=e=>{
+   const dist={ArrowLeft:-.05,ArrowDown:-.05,ArrowRight:.05,ArrowUp:.05,PageUp:1,PageDown:-1,Home:-lap,End:origin+plot.span-lap}[e.key]
+   if(dist===undefined)return
+   e.preventDefault()
+   lap=Math.max(0,Math.round((lap+dist)*1000)/1000);paint();control(false)
+ }
+ const resize=()=>{if(box.isConnected){plot.resize();paint()}}
+ resize()
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe($('mw-chart'))
+ else window.addEventListener('resize',resize)
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(es=>{
+     visible=es[es.length-1].isIntersecting;sync()
+   },{threshold:0}).observe($('model'))
+ }else visible=true
+ document.addEventListener('visibilitychange',sync)
+ document.addEventListener('toggle',e=>{if(e.target.matches('dialog'))sync()},true)
+ autoplay?.addEventListener('change',sync)
+ reduce.addEventListener('change',()=>{if(reduce.matches){moving=false;target=null}sync()})
+ canvas.addEventListener('webglcontextlost',()=>control(false))
+ sync()
 
  window.addEventListener('resize',render);render()
 }

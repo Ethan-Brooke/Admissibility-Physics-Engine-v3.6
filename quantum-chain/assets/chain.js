@@ -78,31 +78,52 @@ const strip = box => {
     say.textContent = text
   }
   const fresh = () => { s = [0, 0]; r = [0, 0]; n = 0; past = []; draw('The strip is in the state (0, 0), and its number is −1 − i.') }
+  const advance = () => {
+    const old = s
+    past.push([s, [...r]])
+    if (past.length > 10) past.shift()
+    s = next(s, r)
+    if (r[0] && r[1]) return draw('Both bits are recorded. A step has no effect, and the strip does not change any more.')
+    if (r[0] || r[1]) return draw(`The step inverts the bit ${r[0] ? 'q' : 'p'}, which is free. The recorded bit keeps its value.`)
+    n++
+    return draw(n % 4 === 2 ? `${num(z(old))} times i is ${num(z(s))}. Once around the Möbius strip, both bits are inverted: i² = −1.` : n % 4 ? `${num(z(old))} times i is ${num(z(s))}.` : 'After four steps, twice around, the strip is back in its first state: i⁴ = 1.')
+  }
+  // The home page rolls on while visible. A manual step or query pauses it
+  // so that a reading can be inspected. The proof page stays manual.
+  const play = box.querySelector('[data-do=play]')
+  let playing = false, visible = false, timer
+  const playback = on => {
+    clearInterval(timer)
+    playing = on
+    play.textContent = on ? 'Pause' : 'Play'
+    say.setAttribute('aria-live', on ? 'off' : 'polite')
+    if (on && visible && !document.hidden) timer = setInterval(advance, 900)
+  }
+  if (play) {
+    playback(!calm)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting
+        playback(playing)
+      }).observe(wave)
+    } else { visible = true; playback(playing) }
+    document.addEventListener('visibilitychange', () => playback(playing))
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) playback(false) })
+  }
   box.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return
     const d = b.dataset.do
+    if (d === 'play') return playback(!playing)
+    if (play) playback(false)
     if (d === 'new') return fresh()
-    if (d === 'step') {
-      const old = s
-      past.push([s, [...r]]); s = next(s, r)
-      if (r[0] && r[1]) return draw('Both bits are recorded. A step has no effect, and the strip does not change any more.')
-      if (r[0] || r[1]) return draw(`The step inverts the bit ${r[0] ? 'q' : 'p'}, which is free. The recorded bit keeps its value.`)
-      n++
-      return draw(n % 4 === 2 ? `${num(z(old))} times i is ${num(z(s))}. Once around the Möbius strip, both bits are inverted: i² = −1.` : n % 4 ? `${num(z(old))} times i is ${num(z(s))}.` : 'After four steps, twice around, the strip is back in its first state: i⁴ = 1.')
-    }
+    if (d === 'step') return advance()
     const k = d === 'p' ? 0 : 1
     if (r[k]) return draw(`The bit ${d} is already recorded, and no operation of the model removes the record.`)
     if (!s[k]) return draw(`The bit ${d} has the value 0. The query has no effect.`)
     r[k] = 1; draw(`The bit ${d} has the value 1. The query made a record of it. From now on the bit keeps its value.`)
   })
   fresh()
-  // on the homepage it takes five steps by itself, once, unless the reader is quicker
-  if (!box.hasAttribute('data-strip') || calm) return
-  const go = box.querySelector('[data-do=step]'); let mine = false, used = false
-  box.addEventListener('click', () => { if (!mine) used = true }, true)
-  const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect()
-    for (let k = 0; k < 5 && !used; k++) { mine = true; go.click(); mine = false; await new Promise(r => setTimeout(r, 780)) } }, {threshold: .6})
-  io.observe(wave)
+
 }
 document.querySelectorAll('[data-strip],#b1').forEach(strip)
 
