@@ -25,28 +25,55 @@ a{color:var(--sw-boardLink)}a:hover{color:#ffffff}
 a.board{text-decoration:none;color:inherit}
 a.board:hover h3,a.board:focus-visible h3{color:#ffffff}
 a.board:focus-visible{outline:2px solid var(--sw-boardLink);outline-offset:3px}
-/* Records on the overview only. Match the fade to the 1100px reading area. */
+/* Records is clipped to the viewport. Its full height leaves half a screen to explore. */
 .lof-ground{--lof-image:none;isolation:isolate;background-color:var(--sw-boardBase)}
-@media screen {
-  .lof-ground::before{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    --records:url(assets/records-c13.webp);
-    background:
-      linear-gradient(90deg,#0b14208a, #0b1420e0 max(5%,50% - 550px),
-        #0b1420e0 min(74%,50% + 245px), #0b1420d1 min(95%,50% + 550px), #0b142080),
-      var(--records) center/cover no-repeat;
+.records-window{display:none}
+@media screen and (forced-colors:none) {
+  .records-window{
+    display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+  }
+  .records-art{
+    position:absolute;bottom:0;width:100%;height:150%;
+    --records:url(assets/records-rise.webp);
+    --shade:linear-gradient(90deg,#0b14208a, #0b1420e0 max(5%,50% - 550px),
+      #0b1420e0 min(74%,50% + 245px), #0b1420d1 min(95%,50% + 550px), #0b142080);
+    background:var(--shade),var(--records) 60% bottom/cover no-repeat;
   }
 }
-@media screen and (max-width:1199px) {
-  .lof-ground::before{
-    background-image:linear-gradient(#0b1420d0,#0b1420de 55%,#0b1420e0),var(--records);
+@media (max-width:1199px) {
+  .records-art{--shade:linear-gradient(#0b1420d0,#0b1420de 55%,#0b1420e0)}
+}
+/* The portrait crop and the wire overlay share the same 60% focal point. */
+@media (max-aspect-ratio:4/5) {
+  .records-art{--records:url(assets/records-rise-portrait.webp)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll(root)) {
+    .records-art{animation:records-drift auto linear both;animation-timeline:scroll(root)}
+  }
+  @keyframes records-drift {
+    from{transform:translate3d(0,33.333333%,0)}
+    to{transform:translate3d(0,0,0)}
+  }
+  .records-art::after{
+    content:"";position:absolute;inset:0;opacity:0;
+    background:url(assets/records-light.svg) 60% bottom/cover no-repeat;
+    mask-image:linear-gradient(90deg,#0009,#0005 16%,#0004 63%,#0006 78%,#000b);
+  }
+  @media (max-width:1199px) {
+    .records-art::after{mask-image:linear-gradient(90deg,#0007,#0004 9%,#0004 91%,#0007)}
+  }
+  .records-art.is-lit::after{animation:records-pulse 360ms linear}
+  @keyframes records-pulse {
+    0%,100%{opacity:0}
+    9%{opacity:1}
+    21%{opacity:.72}
+    45%{opacity:.28}
+    70%{opacity:.08}
   }
 }
-@media screen and (max-aspect-ratio:4/5) {
-  .lof-ground::before{--records:url(assets/records-c13-portrait.webp)}
-}
-@media (prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active) {
-  .lof-ground::before{content:none}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .records-window{display:none}
 }
 .lof-x{display:inline-block;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;padding:6px 8px 0 5px;margin:0 3px 0 2px;vertical-align:bottom;line-height:1.1}.lof-v{font-family:'STIX Two Text',Georgia,serif;font-style:italic;color:var(--sw-boardText)}.lof-op{margin:0 .4em;color:#a9b6c6}.lof-eq{display:inline-block;white-space:nowrap;line-height:1.5}.lof-eq sub{font-size:.6em;font-style:normal;color:var(--sw-boardText)}.lof-eq{font-family:'STIX Two Text',Georgia,serif;white-space:nowrap}
 </style>
@@ -78,6 +105,7 @@ a.board:focus-visible{outline:2px solid var(--sw-boardLink);outline-offset:3px}
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=d89cc080869c">
 <link rel="manifest" href="/site.webmanifest?v=85f73e3b6d08">
 <meta name="apple-mobile-web-app-title" content="APF">
+<script defer src="assets/records-motion.js?v=28cb37f6094a"></script>
 </head>
 <body>
 <style>.qc-site-header{background:var(--sw-meterLow);border-bottom:1px solid #22324a;font:16px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#a9b6c6;position:relative;z-index:5}.qc-nav{box-sizing:border-box;width:min(100%,1120px);margin:auto;padding:0 28px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.qc-brand{display:flex;align-items:center;gap:11px;font-family:ui-monospace,"Cascadia Code","Segoe UI Mono",Consolas,Menlo,monospace;font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;white-space:nowrap;color:var(--sw-boardText)}.qc-cyan{color:var(--sw-boardLink)}.qc-nav-links{display:flex;gap:26px;align-items:center;font-size:14px}.qc-nav-links a{color:#a9b6c6;text-decoration:none}.qc-nav-links a:hover,.qc-nav-links a:focus-visible{color:var(--sw-boardText);text-decoration:underline;text-underline-offset:4px}.qc-nav-links a[aria-current]{color:var(--sw-boardLink);font-weight:600}.qc-skip{position:absolute;left:16px;top:-90px;background:var(--sw-boardLink);color:var(--sw-boardBase);padding:12px;z-index:100}.qc-skip:focus{top:12px}@media(max-width:990px){.qc-nav{padding:16px 20px 14px;flex-wrap:wrap;gap:12px}.qc-nav-links{gap:8px 20px;flex-wrap:wrap}.qc-nav-links a{white-space:nowrap}}.qc-nav-links a.qc-figs{color:var(--sw-boardBase);background:var(--sw-boardLink);border-radius:999px;padding:3px 13px;font-weight:600;text-decoration:none}.qc-nav-links a.qc-figs:hover,.qc-nav-links a.qc-figs:focus-visible{color:var(--sw-boardBase);background:#ffffff;text-decoration:none}.qc-nav-links a.qc-figs[aria-current]{color:var(--sw-boardBase);box-shadow:0 0 0 2px var(--sw-meterLow),0 0 0 3px var(--sw-boardLink)}</style>
@@ -85,6 +113,7 @@ a.board:focus-visible{outline:2px solid var(--sw-boardLink);outline-offset:3px}
 <div id="qc-main"></div>
 
 <div class="lof-ground" style="font-family: var(--sans); color: var(--sw-boardText); font-size: 16px; line-height: 1.6">
+<div class="records-window" aria-hidden="true"><div class="records-art"></div></div>
 <header style="padding: clamp(36px, 5vw, 72px) clamp(16px, 5vw, 64px) 32px; border-bottom: 1px solid #22324a">
 <div style="max-width: 1100px; margin: 0 auto">
 <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9b6c6"><a href="/" style="color: #a9b6c6; text-decoration: none">← Admissibility Physics</a> · Lean 4 · <a href="/quantum-chain/figures.html" style="color:var(--sw-boardLink);text-underline-offset:4px">Figures</a></p>
