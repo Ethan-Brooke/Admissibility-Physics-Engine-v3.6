@@ -48,6 +48,3 @@ Use the catalog's exact-edition DOI when citing a particular paper version. The 
 ## Maintaining the site
 
 The site includes a corpus generator and validator under `tools/`. Publication metadata and navigation should stay consistent with the reviewed published editions. Preserve the existing typography when updating content.
-
-
-The [previous engine README](history/github-refresh-2026-12-06/README.md) is preserved for historical reference.
