@@ -203,6 +203,14 @@ home = (ROOT/'index.html').read_text(encoding='utf-8')
 # The homepage is short. The long walkthrough has a page of its own, and old links into it are passed on.
 assert 'id="walkthrough"' not in home and 'location.replace("/walkthrough.html"+location.hash)' in home
 assert '/papers/paper-50/Paper_50_Central_Argument_v1.0.pdf' in home and home.count('data-strip') == 1
+# The 3D generator is shared by the two separately maintained entry points.
+assert '#strip-model' in docs[ROOT/'index.html'].links
+for entry in ('index.html', 'walkthrough.html'):
+    markup = (ROOT/entry).read_text(encoding='utf-8')
+    assert {'strip-model','stage','mw-chart','mw-play','lap-progress'} <= docs[ROOT/entry].ids, entry
+    for asset in ('apf-home.js', 'strip-wave.css'):
+        revision = hashlib.sha256((ROOT/'assets'/asset).read_bytes()).hexdigest()[:12]
+        assert f'"/assets/{asset}?v={revision}"' in markup, (entry, asset)
 chain = (ROOT/'quantum-chain/index.html').read_text(encoding='utf-8')
 assert [f'id="step-{i}"' in chain for i in range(1,9)] == [True]*8 and 'id="boards"' in chain
 home_revision = hashlib.sha256((ROOT/'assets/wave-home.css').read_bytes()).hexdigest()[:12]

@@ -42,6 +42,8 @@ PAGE_UPDATES[BASE+'/start-here.html'] = PAGE_UPDATES[BASE+'/topics.html'] = '202
 for path in ('/', '/quantum-chain/illustrated/', '/quantum-chain/figures.html'):
     PAGE_UPDATES[BASE+path] = max(PAGE_UPDATES[BASE+path], '2026-12-26')
 PAGE_UPDATES[BASE+'/'] = max(PAGE_UPDATES[BASE+'/'], '2026-12-27')
+TOUR = BASE+'/walkthrough.html'
+PAGE_UPDATES[TOUR] = '2026-12-29'
 WALK_TITLE = 'Admissibility Physics Framework (APF) | Ethan Brooke'
 WALK_DESCRIPTION = 'Explore APF with Ethan Brooke. Follow one construction in Spencer-Brown’s calculus from a distinction to quantum measurements, with interactive rings and Lean proofs.'
 WALK_IMAGE = BASE+'/assets/apf-distinction-share.png'
@@ -120,7 +122,7 @@ def write_paper(item):
 <div class="paper-grid"><article class="reading-copy">{abstract}<section class="citation"><h2>Cite this edition</h2><p>{e(cite)}</p><a href="citation.bib" download>Download BibTeX</a></section>{'<section><h2>Companion works</h2><ul class="related">'+related_html+'</ul></section>' if related else ''}</article>
 <aside aria-label="Publication details"><h2>Publication details</h2><dl><dt>Version</dt><dd>{e(item['version'])}</dd><dt>Published</dt><dd>{item['publication_date']}</dd><dt>Edition DOI</dt><dd><a href="https://doi.org/{item['version_doi']}">{item['version_doi']}</a></dd><dt>All versions</dt><dd><a href="https://doi.org/{item['concept_doi']}">{item['concept_doi']}</a></dd><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd><dt>Repository</dt><dd>Zenodo</dd></dl><p class="small">We verified this edition against Zenodo on {CATALOG_CHECK}. Use the edition DOI to cite this PDF. The all-versions DOI leads to the publication history.</p><a href="/reading-room.html">← All 73 publications</a></aside></div></div>'''
     if item['slug']=='paper-0':
-        body=body.replace('</article>\n<aside','<section><h2>Explore the framework</h2><p>Start with <a href="/#distinction">a single distinction</a> and follow the <a href="/#walkthrough">eight-step APF walkthrough</a> from physical records to composite systems.</p></section></article>\n<aside')
+        body=body.replace('</article>\n<aside','<section><h2>Explore the framework</h2><p>Start with <a href="/walkthrough.html#distinction">a single distinction</a> and follow the <a href="/walkthrough.html#walkthrough">eight-step APF walkthrough</a> from physical records to composite systems.</p></section></article>\n<aside')
     if item['paper'] == 5: body = body.replace('</article>\n<aside', QC_COMPANION + '</article>\n<aside')
     path=ROOT/'papers'/item['slug']; path.mkdir(parents=True,exist_ok=True)
     (path/'index.html').write_text(page(item['title']+' | Admissibility Physics',f"{item['title']}. Ethan Brooke. Version {item['version']}, published {item['publication_date']}. Open-access PDF, publication details, and citation.",url(item),body,paper_schema(item),extra),encoding='utf-8')
@@ -147,7 +149,7 @@ def build_reading_room():
     for n,(label,subset) in enumerate([('Papers 0–10',[x for x in ITEMS if x['paper']<=10]),('Papers 11–28',[x for x in ITEMS if 10<x['paper']<=28]),('Papers 29–39',[x for x in ITEMS if 28<x['paper']<=39]),('Papers 40–48',[x for x in ITEMS if 39<x['paper']])]):
         entries.append(f'<section class="catalog-group" id="range-{n}"><h2>{label}</h2>'+''.join(card(x) for x in subset)+'</section>')
     body='''<header class="hero"><div class="wrap"><p class="eyebrow">The Admissibility Physics Reading Room</p><h1>The whole corpus.<br><span class="cyan">A place for every paper.</span></h1><p class="lede">Read the published papers, follow their technical supplements, and cite the exact edition. Every publication is freely available here and on Zenodo.</p><div class="stats"><span><strong>73</strong> publications</span><span><strong>43</strong> main works</span><span><strong>29</strong> supplements</span><span><strong>1</strong> application note</span></div><p class="small">Published editions verified against Zenodo on '''+CATALOG_CHECK+'''.</p></div></header>
-<div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/#walkthrough">Start with the illustrated walkthrough</a> to see how a distinction leads to questions about measurement and memory.</p><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
+<div class="wrap"><section class="start-panel" aria-labelledby="start-title"><div><p class="eyebrow">New to the series?</p><h2 id="start-title">Start with the overview.<br>Then open the core.</h2></div><div><p><a href="/walkthrough.html#walkthrough">Start with the illustrated walkthrough</a> to see how a distinction leads to questions about measurement and memory.</p><p><a href="/papers/paper-0/">Paper 0 · What Physics Permits</a> introduces the program.</p><p><a href="/papers/paper-13/">Paper 13 · The Minimal Admissibility Core</a> states the commitments and their limits, with its <a href="/papers/paper-13-supplement/">technical supplement</a>.</p><p class="small">Main papers and supplements are separate publications, with their own versions and DOIs. Numbering follows the published series.</p></div></section>
 <section id="guide" class="catalog"><div id="extensions"></div><div class="catalog-heading"><h2>All publications</h2><div class="downloads"><a href="/corpus.bib">BibTeX</a><a href="/corpus.json">JSON</a></div></div><form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a publication</label><input id="search" type="search" placeholder="Title, paper number, version, or DOI" autocomplete="off"></div><div><label for="kind">Publication type</label><select id="kind"><option value="all">All publications</option><option value="main">Main papers</option><option value="supp">Technical supplements</option><option value="note">Application note</option></select></div></form><p id="result-count" class="small" role="status" aria-live="polite">Showing all 73 publications</p><div class="jump-links" aria-label="Jump to paper range"><a href="#range-0">0–10</a><a href="#range-1">11–28</a><a href="#range-2">29–39</a><a href="#range-3">40–48</a></div>'''+''.join(entries)+'''<p id="empty" hidden>No publications match. Try a shorter title or another publication type.</p></section></div>'''
     body = body.replace('<section id="guide" class="catalog">', QC_COMPANION + '\n<section id="guide" class="catalog">')
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+'/reading-room.html','name':'Admissibility Physics Reading Room','url':BASE+'/reading-room.html','dateModified':PAGE_UPDATES.get(BASE+'/reading-room.html',DATE),'author':PERSON,'mainEntity':{'@type':'ItemList','numberOfItems':len(ITEMS),'itemListElement':[{'@type':'ListItem','position':n+1,'url':url(x),'name':x['title']} for n,x in enumerate(ITEMS)]}}
@@ -165,7 +167,7 @@ def add_quantum_notes(tour):
         anchor=item['anchor']
         marker='<!-- quantum-note:'+item['section']+' -->'
         assert tour.count(marker)==1 and 'id="'+anchor+'"' in tour, marker
-        links.append(dict(name=item['title'],description=item['text'],url=BASE+'/#'+slug,example=BASE+'/#'+anchor))
+        links.append(dict(name=item['title'],description=item['text'],url=TOUR+'#'+slug,example=TOUR+'#'+anchor))
         copy=e(item['text'])
         for field in ('source','further'):
             if field not in item:
@@ -194,24 +196,27 @@ def add_quantum_notes(tour):
     return tour,links
 
 def build_home():
-    p0=next(x for x in ITEMS if x['slug']=='paper-0')
-    latest=sorted(ITEMS,key=lambda x:x['publication_date'],reverse=True)[:4]
-    intro = (ROOT/'tools/home_intro.html').read_text(encoding='utf-8')
-    body = '''<section class="wrap section" id="idea"><p class="eyebrow">The program in its own words</p><h2>What can a finite world sustain?</h2><blockquote>'''+e(p0['abstract'][0])+'''</blockquote><p class="small"><a href="/papers/paper-0/">From the abstract of Paper 0, version '''+e(p0['version'])+'''</a></p></section>
-<section class="band" id="guide"><div class="wrap section"><p class="eyebrow">Ways into the work</p><h2>Choose your starting point.</h2><div class="feature-grid"><article><span class="feature-number">00</span><h3>Read the overview</h3><p>Paper 0 introduces the program and places the papers in context.</p><a href="/papers/paper-0/">What Physics Permits →</a></article><article><span class="feature-number">13</span><h3>Examine the commitments</h3><p>Paper 13 separates the starting commitments, accounting results, and conditional routes.</p><a href="/papers/paper-13/">The Minimal Admissibility Core →</a></article><article><span class="feature-number">73</span><h3>Follow the full series</h3><p>Main papers, technical supplements, and the application note, each with its published edition and DOI.</p><a href="/reading-room.html">Enter the Reading Room →</a></article></div></div></section>
-<section class="wrap section" id="papers"><div class="catalog-heading"><div><p class="eyebrow">Recent papers and supplements</p><h2>Latest editions in the Reading Room</h2></div><a href="/reading-room.html">View the full catalog →</a></div>'''+''.join(card(x) for x in latest)+'''</section>
-<section class="band" id="engine"><div class="wrap section split"><div><p class="eyebrow">Code and reproducibility</p><h2>Read the arguments.<br>Inspect the implementation.</h2></div><div><p>The public engine repository accompanies the research. The published Engine paper documents its release context. Written arguments, executable checks, and machine-checked statements are distinct forms of evidence.</p><div class="actions"><a class="button" href="https://github.com/Ethan-Brooke/APF-Engine">Open the code repository ↗</a><a href="/papers/paper-21/">Read the Engine paper →</a></div></div></div></section>
-<section class="wrap section split" id="about"><div><p class="eyebrow">About the author</p><h2>Ethan Brooke<br><span class="cyan">E. S. Brooke</span></h2><p>Independent Researcher<br>San Anselmo, California, USA</p></div><div><p>The Reading Room brings the published Admissibility Physics corpus together in one place. Each page provides the edition DOI, publication date, license, and a freely readable PDF.</p><p>For questions about the work, contact <a href="mailto:brooke.ethan@gmail.com">brooke.ethan@gmail.com</a>.</p><div class="profile-links"><a href="https://orcid.org/0009-0001-2261-4682">ORCID ↗</a><a href="https://openalex.org/A5134431994">OpenAlex ↗</a><a href="https://www.semanticscholar.org/author/Ethan-Brooke/91664375">Semantic Scholar ↗</a><a href="https://scholar.google.com/citations?user=nghp6kAAAAAJ">Google Scholar ↗</a></div></div></section>'''
+    # The home and walkthrough are separate editorial pages. Refresh the selected
+    # cards in place so a rebuild never reinstalls the old combined page.
+    path = ROOT/'index.html'
+    original = path.read_text(encoding='utf-8')
+    by_slug = {x['slug']:x for x in ITEMS}
+    def refresh_card(m):
+        return card(by_slug[m.group(1)])
+    home, count = re.subn(r'<article class="catalog-entry" [^>]*id="([^"]+)">.*?</article>',
+                          refresh_card, original, flags=re.S)
+    assert count, 'No homepage publication cards found'
+    home = re.sub(r'Editions checked against Zenodo on [A-Za-z]+ [0-9]+, [0-9]{4}',
+                  'Editions checked against Zenodo on '+CATALOG_CHECK, home)
+    if home != original:
+        path.write_text(home,encoding='utf-8')
+
     tour = (ROOT/'tools/home_walkthrough.html').read_text(encoding='utf-8')
     tour,notes = add_quantum_notes(tour)
-    assert intro.count('<!-- home-walkthrough -->') == 1
-    viewer = (ROOT/'tools/home_viewer.html').read_text(encoding='utf8')
-    intro = intro.replace('<!-- inline-viewer -->',viewer)
-    body = intro.replace('<!-- home-walkthrough -->',tour) + QC_HOME + body
     schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Admissibility Physics','author':{'@id':BASE+'/#author'}},PERSON,{'@type':'WebPage','@id':BASE+'/','url':BASE+'/','name':'Admissibility Physics','dateModified':PAGE_UPDATES[BASE+'/'],'about':{'@id':BASE+'/quantum-chain/#software'},'isPartOf':{'@id':BASE+'/#website'}}]}
     steps = re.findall(r'<section class="slide" id="([^"]+)"[^>]*>.*?<h3[^>]*>(.*?)</h3>',tour,re.S)
     assert len(steps)==8
-    schema['@graph'][-1]['hasPart']={'@type':'ItemList','@id':BASE+'/#walkthrough','name':'From distinction to physics','numberOfItems':len(steps),'itemListElement':[{'@type':'ListItem','position':i,'name':html.unescape(re.sub('<[^>]*>','',h)),'url':BASE+'/#'+a} for i,(a,h) in enumerate(steps,1)]}
+    schema['@graph'][-1]['hasPart']={'@type':'ItemList','@id':TOUR+'#walkthrough','name':'From distinction to physics','numberOfItems':len(steps),'itemListElement':[{'@type':'ListItem','position':i,'name':html.unescape(re.sub('<[^>]*>','',h)),'url':TOUR+'#'+a} for i,(a,h) in enumerate(steps,1)]}
     experiments = re.findall(r'<section class="event-study" id="([^"]+)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
     assert len(experiments)==3
     opening = re.findall(r'<section class="slide origin" id="([^"]+)"[^>]*>.*?<h3[^>]*>(.*?)</h3>',tour,re.S)
@@ -226,7 +231,7 @@ def build_home():
         return ' '.join(html.unescape(re.sub('<[^>]*>','',t)).split())
     def element(item):
         slug,h=item
-        link=BASE+'/#'+slug
+        link=TOUR+'#'+slug
         return {'@type':'WebPageElement','@id':link,'url':link,'name':plain(h)}
     record = re.findall(r'<section class="record-lab" id="(record-test)"[^>]*>.*?<h4[^>]*>(.*?)</h4>',tour,re.S)
     assert len(record)==1
@@ -236,7 +241,7 @@ def build_home():
     assert len(overlap)==1
     examples=sorted(opening+animations+memories+experiments+record+growth+overlap,key=lambda x:tour.index('id="'+x[0]+'"'))
     parts=[element(item) for item in examples]
-    e4_link=BASE+'/#why-eight'
+    e4_link=TOUR+'#why-eight'
     evidence=tour.split('id="why-eight"',1)[1].split('</details>',1)[0]
     refs=[{'name':plain(label),'url':link} for link,label in re.findall('<a href="(https://[^"]+)">(.*?)</a>',evidence)]
     assert len(refs)==6
@@ -271,19 +276,19 @@ def build_home():
         'description':WALK_DESCRIPTION,'language':'en','author':PERSON['name'],
         'scope':'One construction in Spencer-Brown’s calculus gives reversible moves and persistent records. We choose the circuitry, tests and unit cost. The spatial grid is supplied separately. The interpretation of trace shares as probabilities and composition of independently prepared systems remain open.',
         'quantumChain':{'version':QC['version'],'doi':QC['version_doi'],'summary':QC['software']['description'],
-            'claims':BASE+'/quantum-chain/#proof','construction':BASE+'/quantum-chain/calls.html#example',
-            'recordCosts':BASE+'/#record-growth','innerProduct':BASE+'/#inner-product','experiment':BASE+'/#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
+            'claims':BASE+'/quantum-chain/v1-9.html#proof','construction':BASE+'/quantum-chain/calls.html#example',
+            'recordCosts':TOUR+'#record-growth','innerProduct':TOUR+'#inner-product','experiment':TOUR+'#record-test','proofs':BASE+'/quantum-chain/calls.html#current'},
         'steps':sequence['itemListElement'],
-        'quantumNotes':{'url':BASE+'/#quantum-notes','items':notes},
+        'quantumNotes':{'url':TOUR+'#quantum-notes','items':notes},
         'demonstrations':[{'name':part['name'],'url':part['url']} for part in parts],
-        'ring':{'url':BASE+'/#two-memories','stages':captions,
+        'ring':{'url':TOUR+'#two-memories','stages':captions,
                 'E4':{'url':e4_link,'minimum':e4_summary,'uniqueness':unique,
                       'criteria':[plain(t) for t in re.findall(r'<p(?: class="e4-cycle"[^>]*)?>(.*?)</p>',evidence,re.S)[:4]],
                       'sources':refs},
                 'drawing':BASE+'/assets/e4-memories.svg',
                 'memories':{'upper':[0,4,2,3],'lower':[1,5,6,7],'returnWires':[[7,0],[6,4]],'outputs':{'p':3,'f':7}},
-                'circuit':BASE+'/quantum-chain/figures.html#fig-2','waveforms':BASE+'/#lab-ring',
-                'grid':BASE+'/#step-7-places'},
+                'circuit':BASE+'/quantum-chain/figures.html#fig-2','waveforms':TOUR+'#lab-ring',
+                'grid':TOUR+'#step-7-places'},
         'quarterTurn':{'url':turn_part['url'],'sources':turn_refs,'explanation':turn_url,
             'operation':'(u, v) → (−v, u)','bibliography':BASE+'/quantum-chain/quarter-turn.bib'},
         'reading':{'illustratedGuide':BASE+'/quantum-chain/illustrated/', 'overview':BASE+'/papers/paper-0/',
@@ -291,7 +296,6 @@ def build_home():
             'proofs':BASE+'/quantum-chain/','assumptions':BASE+'/quantum-chain/calls.html',
             'formalScope':BASE+'/quantum-chain/llms.txt','publishedEditions':BASE+'/corpus.json'}}
     (ROOT/'walkthrough.json').write_text(json.dumps(resource,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (ROOT/'index.html').write_text(page(WALK_TITLE,WALK_DESCRIPTION,BASE+'/',body,schema),encoding='utf-8')
 
 
 ROUTES = json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
@@ -326,8 +330,8 @@ def build_reader_routes():
             companions=' · '.join('<a href="'+href(x)+'">'+e(kind(x))+' v'+e(x['version'])+'</a>' for x in related)
             entries.append('<article class="catalog-entry"><div class="entry-number">Paper '+str(p['paper'])+'</div><div><h3><a href="'+href(main)+'">'+e(title(main))+'</a></h3><p class="entry-meta">Published v'+e(main['version'])+' · '+e(main['publication_date'])+'</p><div class="entry-links">'+companions+'</div></div></article>')
         example={
-            'foundational':'<p>Try drawing <a href="/#distinction">one distinction</a> and then <a href="/#two-circles">two circles</a>. What would it take to record their separation?</p>',
-            'quantum':'<p>Follow <a href="/#two-memories">two memories into an eight-mark ring</a>, explore <a href="/#lab-turn">quarter turns</a> and test <a href="/#link-test">interference at a detector</a>. For the quantum result, see <a href="/quantum-chain/#proof">the V1.9 construction and its scope</a>, <a href="/#record-test">test what a record blocks</a> and compare <a href="/quantum-chain/figures.html#fig-7">alternatives with and without a record</a>.</p>'
+            'foundational':'<p>Try drawing <a href="/walkthrough.html#distinction">one distinction</a> and then <a href="/walkthrough.html#two-circles">two circles</a>. What would it take to record their separation?</p>',
+            'quantum':'<p>Follow <a href="/walkthrough.html#two-memories">two memories into an eight-mark ring</a>, explore <a href="/walkthrough.html#lab-turn">quarter turns</a> and test <a href="/walkthrough.html#link-test">interference at a detector</a>. For the quantum result, see <a href="/quantum-chain/#proof">the V1.9 construction and its scope</a>, <a href="/walkthrough.html#record-test">test what a record blocks</a> and compare <a href="/quantum-chain/figures.html#fig-7">alternatives with and without a record</a>.</p>'
         }.get(topic,'')
         sections.append('<section class="wrap section" id="'+e(topic,quote=True)+'"><h2>'+e(labels.get(topic,topic.replace('-',' ').title()))+'</h2>'+example+''.join(entries)+'</section>')
     links=' · '.join('<a href="#'+e(t,quote=True)+'">'+e(labels.get(t,t.replace('-',' ').title()))+'</a>' for t in sorted(groups))
@@ -364,7 +368,7 @@ build_reading_room(); build_home(); build_reader_routes()
 ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 root=ET.Element(ns+'urlset')
-for location in [BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html']+[url(x) for x in ITEMS]+[p['url'] for p in QC['pages']]:
+for location in [BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html']+[url(x) for x in ITEMS]+[p['url'] for p in QC['pages']]+[TOUR]:
     node=ET.SubElement(root,ns+'url'); ET.SubElement(node,ns+'loc').text=location; ET.SubElement(node,ns+'lastmod').text=PAGE_UPDATES.get(location, '2026-12-05')
 ET.ElementTree(root).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
