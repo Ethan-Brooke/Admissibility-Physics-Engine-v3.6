@@ -38,12 +38,14 @@ V1.9 (BASIS 81, 24 December 2026) proves K1–K5 and the closing theorem togethe
 
 ## Published corpus
 
-- [Start here](https://admissibilityphysics.com/start-here.html) illustrates why rereading a saved result and keeping a second detector’s result count differently. It links to the walkthrough, Papers 0 and 13, and the scope of the Lean proof.
-- [Reading Room](https://admissibilityphysics.com/reading-room.html): 73 publications verified against Zenodo on December 23, 2026. The Quantum Chain is cataloged separately as software.
+- [Start here](https://admissibilityphysics.com/start-here.html) illustrates why rereading a saved result and keeping a second detector’s result count differently. It links to the walkthrough, Papers 50, 0 and 13, and the scope of the Lean proof.
+- [Reading Room](https://admissibilityphysics.com/reading-room.html): 75 publications verified against Zenodo on December 28, 2026. The Quantum Chain is cataloged separately as software.
 - [Topics](https://admissibilityphysics.com/topics.html).
+- [Paper 50: A Finite Foundation for Quantum Mechanics from Bits and Records](https://admissibilityphysics.com/papers/paper-50/): the paper to read first. One finite model of pairs of bits and permanent records approximates the states, measurements and transformations of finite-dimensional quantum mechanics. Born’s rule follows from one symmetry of outcomes, which is an assumption. The model is put forward as a possible description of nature. [Technical Supplement](https://admissibilityphysics.com/papers/paper-50-supplement/), [Lean files](https://doi.org/10.5281/zenodo.25728918).
 - [Paper 0: program overview](https://admissibilityphysics.com/papers/paper-0/).
-- [Paper 5: quantum structure](https://admissibilityphysics.com/papers/paper-5/): companion paper; its published abstract and scope remain authoritative for that edition.
-- [Paper 13: Minimal Admissibility Core](https://admissibilityphysics.com/papers/paper-13/).
+- [Paper 1: The Enforceability of Distinction](https://admissibilityphysics.com/papers/paper-1/): what follows if records have a price and the budget is finite.
+- [Paper 5: Quantum Structure in Finite Systems](https://admissibilityphysics.com/papers/paper-5/): companion paper; its published abstract and scope remain authoritative for that edition.
+- [Paper 13: The Minimal Admissibility Core](https://admissibilityphysics.com/papers/paper-13/): the nineteen assumptions of Papers 1 and 5, shown to be consistent and each of them needed. The shares 19/61 and 42/61 are stated as a conjecture.
 - [Publication metadata](https://admissibilityphysics.com/corpus.json).
 - [Bibliography](https://admissibilityphysics.com/corpus.bib).
 - [Sitemap](https://admissibilityphysics.com/sitemap.xml).

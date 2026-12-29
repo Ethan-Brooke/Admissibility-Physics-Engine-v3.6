@@ -1,9 +1,9 @@
 {
   "title": "Admissibility Physics published corpus",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "author": "Ethan Brooke",
   "orcid": "https://orcid.org/0009-0001-2261-4682",
-  "publication_count": 73,
+  "publication_count": 75,
   "publications": [
     {
       "paper": 0,
@@ -49,11 +49,11 @@
       "paper": 1,
       "family": "main",
       "title": "APF Paper 1 — The Enforceability of Distinction",
-      "version": "5.15",
-      "publication_date": "2026-09-17",
+      "version": "6.4",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.18439200",
-      "version_doi": "10.5281/zenodo.22819512",
-      "landing_page_url": "https://zenodo.org/records/22819512",
+      "version_doi": "10.5281/zenodo.25743842",
+      "landing_page_url": "https://zenodo.org/records/25743842",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -62,9 +62,9 @@
         }
       ],
       "resource_type": {
-        "title": "Journal article",
+        "title": "Preprint",
         "type": "publication",
-        "subtype": "article"
+        "subtype": "preprint"
       },
       "license": {
         "id": "cc-by-4.0"
@@ -72,28 +72,27 @@
       "slug": "paper-1",
       "url": "https://admissibilityphysics.com/papers/paper-1/",
       "abstract": [
-        "We study distinctions that can be held available at finite cost. An admissibility interface consists of a substrate, a specified family of distinctions, and a capacity budget. We adopt finite capacity (A1), a uniform positive cost floor at the stated resolution (MD), minimum-cost realization (A2), and the specified cost-spectrum or budget-window condition (BW). Physical identity through admissible continuation, the meaning of an enforceable separator, and the occupancy commitment belong to the starting interpretation. Minimum-cost selection and the budget window are not consequences of positive prices or of taking an infimum.",
-        "The accounting results have precise scopes. A common budget and a uniform marginal floor bound the paid novelty that can be supported together. They do not by themselves bound the number of physical states, predicates, or Hilbert-space dimensions. Two affordable demands may fail to be jointly affordable. This is failure of closure under joint enforcement, not a proof of non-convexity. A positive joint-defense premium requires an unavoidable extra task and a lower cost bound valid across the admitted implementations.",
-        "The Technical Supplement classifies finite tested interfaces by the existence of a faithful Boolean-record defender. Static-Sep means such a defender exists; Static-IJC means it does not. The process branch asks a different question, using a specified class of classical process models and their composition and equivalence constraints. Classical invasive processes can display order effects and can separate these two classifications. Neither coupling cost nor a comparison of differently priced requests alone excludes classical physics.",
-        "Paper 10 supplies the continuation language and conditional quotient, accounting, and representation interfaces. We keep protocol existence, attainment, exact quotient-cost descent, and physical price calibration as distinct obligations. The main paper gives the physical reading and elementary cost arguments. The supplement carries the finite-interface classification and its hypotheses. Positive representation, adjoints, composition, field selection, and probability measures are additional requirements for the Hilbert-space and quantum-probability previews. No unconditional reconstruction of quantum theory from finite capacity is established here."
+        "To distinguish two things is one task, and to keep them distinguished is another, which has a price. We ask what follows from two assumptions about this price: the budget is finite, and no additional record costs less than a fixed amount ε. A budget C then allows at most C/ε records at once. The two assumptions do not order events. An order follows from a condition on the available operations, that none of them removes a record, regardless of what records cost. Then a change in which a record is made cannot be undone, and the budget limits the number of such changes. If, in addition, every operation permutes the finitely many conditions at which it makes no record, a change can be undone exactly when the price of what is held stays the same.",
+        "We apply the theorems to a film of magnetic grains, in which budget and cost are volumes. The values are written once, the film is left alone, and it is read once. Let the grains reverse independently according to the law of Arrhenius and Néel, with an attempt time of a nanosecond, and let N two-valued records be read correctly after ten years, all of them with a probability of 99 %. For every way of writing and reading, error-correcting codes included, the volume is then at least 44N in units of k_B T/K, where K is the anisotropy energy per volume. An explicit code needs 48.7 units for each of 5 × 10¹³ records, and one grain for each record needs 76.",
+        "The reversal of a run is local: if a run and its inverse are confined to a region, the inverse restores the region exactly when the region is as the run had left it. A reversible correction that restores a system after every history of N possible disturbances requires a memory with at least 2^N conditions, and this bound is attained. Answers that two parties draw from one shared record satisfy Bell’s inequality, which is violated in experiments. A finite deterministic model shows that the assumptions are consistent. Quantum mechanics is not derived. All numbered results except one that is cited have been verified in the proof assistant Lean."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_1_Enforceability_of_Distinction_v5.15.pdf",
-        "source_url": "https://zenodo.org/api/records/22819512/files/Paper_1_Enforceability_of_Distinction_v5.15.pdf/content",
-        "checksum": "md5:f086b798657dc245909302f99286b392",
-        "size": 492180
+        "filename": "Paper_1_Enforceability_of_Distinction_v6.4.pdf",
+        "source_url": "https://zenodo.org/api/records/25743842/files/Paper_1_Enforceability_of_Distinction_v6.4.pdf/content",
+        "checksum": "md5:2419712069ec64e97cf8a778bd62d76d",
+        "size": 577642
       }
     },
     {
       "paper": 1,
       "family": "supp",
       "title": "APF Paper 1 — The Enforceability of Distinction (Technical Supplement)",
-      "version": "9.27",
-      "publication_date": "2026-09-17",
+      "version": "10.8",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.19714957",
-      "version_doi": "10.5281/zenodo.22819519",
-      "landing_page_url": "https://zenodo.org/records/22819519",
+      "version_doi": "10.5281/zenodo.25743695",
+      "landing_page_url": "https://zenodo.org/records/25743695",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -102,9 +101,9 @@
         }
       ],
       "resource_type": {
-        "title": "Journal article",
+        "title": "Other",
         "type": "publication",
-        "subtype": "article"
+        "subtype": "other"
       },
       "license": {
         "id": "cc-by-4.0"
@@ -112,15 +111,16 @@
       "slug": "paper-1-supplement",
       "url": "https://admissibilityphysics.com/papers/paper-1-supplement/",
       "abstract": [
-        "This supplement gives a self-contained formal foundation for Paper 1. We keep the primitive spine small: physical identity is finite admissible continuation identity, a physical distinction is a finite enforceable separator of continuation profiles, and physical distinctions carry positive admissibility cost. From this spine we construct the physical quotient, descent of distinctions and filters, an admissibility ledger, convex mixtures from finite classical control, and a continuationword algebra for finite sequential interrogation. The classification is carried at two levels, kept separate by type. At the record level, a finite joint-query interface is Static-Sep exactly when its tested continuation-word behavior admits a faithful commutative record representation — equivalently a finite Boolean-record defender; this equivalence is a normal form, and the accompanying feasibility reduction is exact. IJC names the failure of every such faithful commuting completion, and is a statement about record representability only: ordinary classical stochastic dynamics can be IJC while remaining entirely classical. At the process level, the interface is Process-Sep when a faithful finite ontological process model — ontic states, stochastic instrument kernels, response functions, with operationally equivalent objects identically represented, composite equivalences and retained structural relations descending pointwise, and distinct resolved classes distinctly represented — reproduces the tested sequential behavior; failure of Process-Sep, relative to that model class, is the supplement’s nonclassicality claim. On static nondisturbing fragments the exclusion direction holds relative to explicitly named causal hypotheses — ontic noninvasiveness, and ontic factorization for Bell-type fragments — together with a per-fragment witnessing hypothesis: tested repeatability of the sharp coordinates, or a multi-affine pointwise product-word witness, the form the worked fragments satisfy. Under those hypotheses the Bell/CHSH and Kochen–Specker-type witnesses, in the stated witnessed forms, exclude every causally constrained classical process model, exactly as Bell’s theorem excludes local ones (the exact two-level coincidence additionally carries sharp outcome determinism, and its forward Static-to-process construction the process-tested-witnessing condition); without those hypotheses, any no-signalling table admits an exact finite classical hidden-memory simulation at the raw-table level — a full member of the APF process-model class on the joint-readout fragments whose quotient and tested structural signature impose no additional nonautomatic constraints — and the static witnesses certify Static-IJC only. Neither classification is used as a synonym for quantum behavior. The scope is finite-interface foundations. The finite query family, finite tested word set, operational resolution, and positive resolved floor arise from finite interrogation. Compact",
-        "robust-interface hypotheses extend this finite normal form under explicit continuity and lowersemicontinuity assumptions. Cost monotonicity requires no-added-resource coarse-graining; additivity and independent counting require factorized or ledger-independent support. We state these trigger conditions, give concrete examples and counterexamples, relate the static finite fragment to GPT, Spekkens, and sheaf-theoretic criteria, and separate classical Boolean feasibility from downstream quantum-admissibility questions such as NPA certification. Hilbert space and the Born rule are deferred to the quantum-structure supplement, where additional record-positivity and composite-tomography assumptions enter."
+        "To maintain a distinction requires a record, and we assume that records have a price: there is a finite budget C, and every additional record that is held costs at least a fixed amount ε. This supplement contains the complete statements and proofs of what follows from these two assumptions, with every further condition stated in the theorem that uses it. The assumptions limit how many records are held at once, to C/ε. They do not order events. An order follows from a condition on the available operations, that none of them removes a record, whatever records cost. The gains of records then define a strict partial order and cannot be undone, and the budget limits the number of steps that make a record. If records can also be released, more of them can be made only as others are released. A step that makes no record has a way back if every operation permutes the finitely many conditions at which it makes none. In this case a change can be undone exactly when the price of what is held stays the same.",
+        "We apply the theorems to a film of magnetic grains, in which budget and cost are volumes. The values are written once, the film is left alone, and it is read once. For every way of writing and reading, error-correcting codes included, we prove two lower bounds on the volume, if the grains reverse independently according to the law of Arrhenius and Néel. If N two-valued records are to be read correctly after ten years, all of them with a probability of 99 %, and the attempt time is a nanosecond, the volume is at least 44N and at least 46.9(√N − 0.13)² in units of k_B T/K, where K is the anisotropy energy per volume. An explicit code needs 48.7 units for each of 5 × 10¹³ records, and one grain for each record needs 76. Correct reading at the end is a weaker requirement than that no grain reverses in the meantime. Where the latter holds with a given probability, so do the theorems on irreversibility.",
+        "The reversal of a run is local: if a run and its inverse are confined to a region, the inverse restores the region exactly when the region is as the run had left it. A one-to-one correction that restores a system after every history of N possible disturbances requires a memory with at least 2^N conditions, and this bound is attained. A finite deterministic model shows that the assumptions are consistent and that the bound on irreversible steps is attained. All numbered results except one that is cited have been verified in the proof assistant Lean 4. Quantum mechanics is not derived."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_1_Enforceability_of_Distinction_Supplement_v9.27.pdf",
-        "source_url": "https://zenodo.org/api/records/22819519/files/Paper_1_Enforceability_of_Distinction_Supplement_v9.27.pdf/content",
-        "checksum": "md5:56354ba0b0b2b09ed5edc677f3531d72",
-        "size": 861480
+        "filename": "Paper_1_Enforceability_of_Distinction_Supplement_v10.8.pdf",
+        "source_url": "https://zenodo.org/api/records/25743695/files/Paper_1_Enforceability_of_Distinction_Supplement_v10.8.pdf/content",
+        "checksum": "md5:f28ca76c0c7d2a91f2edfb9c92d1a1b5",
+        "size": 692989
       }
     },
     {
@@ -353,12 +353,12 @@
     {
       "paper": 5,
       "family": "main",
-      "title": "APF Paper 5 — Quantum Structure from Finite Enforceability",
-      "version": "2.29",
-      "publication_date": "2026-09-17",
+      "title": "APF Paper 5 — Quantum Structure in Finite Systems",
+      "version": "3.0",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.18439433",
-      "version_doi": "10.5281/zenodo.22819559",
-      "landing_page_url": "https://zenodo.org/records/22819559",
+      "version_doi": "10.5281/zenodo.25743893",
+      "landing_page_url": "https://zenodo.org/records/25743893",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -377,25 +377,27 @@
       "slug": "paper-5",
       "url": "https://admissibilityphysics.com/papers/paper-5/",
       "abstract": [
-        "This paper develops a conditional reconstruction of finite-dimensional quantum structure from the admissibility programme. For a finite protocol fragment whose physical scores, completed readouts, coherent Held structure, composite embeddings, and reference-locality conditions satisfy the Technical Supplement’s Q1–Q5 gates, the representation has complex matrix blocks, density states, POVM measurements, Born probabilities, and completely positive processes. The mathematical implications and the physical conditions they consume are kept separate. Paper 1 supplies the continuation and ledger language and the distinctions between separable and irreducibly joint interfaces. A structural IJC verdict excludes the corresponding faithful common Boolean representation. It does not by itself construct a Hilbert space, an ordered positive score, complex scalars, or a Born law. The existence of actual irreducibly joint distinctions is an occupancy commitment. The physical suppliers needed for the quantum representation remain explicit obligations, not consequences established here from finite capacity alone. The complete actual held-family and original possible-output constructions preserve source content needed by this programme. They do not yet construct the completed record experiments required by the quantum readout bridge. The Technical Supplement states the five physical obligation packages for finite-fragment quantum soundness, the separate global-compatibility obligation, and the stronger optional saturation claims. Measurement and collapse are treated downstream of that conditional representation. No foundation-only derivation of the full quantum formalism is claimed."
+        "Quantum mechanics describes a system by complex vectors, operators and traces. We ask which properties of a finite system, stated in terms of comparisons, operations and answers, are sufficient for this description, and which part of it each property supplies. Four conditions concern the comparison of preparations. It is a real number that is symmetric and positive. Finitely many preparations determine it. Every operation has an adjoint. One operator commutes with all others and has the square −1. These conditions characterize the algebras of complex matrices that contain i and with each matrix its conjugate transpose, classical systems among them. A fifth condition makes every effect of the algebra an available answer. A sixth leads to the tensor product for two systems if one of them is a full matrix system, and for a full system a seventh gives the completely positive maps.",
+        "Chances are not determined by these conditions. We give two sets of assumptions for them. If chances are additive, a density matrix gives them. If they depend on the amplitudes alone, if the names of the answers do not matter, and if a further question about one answer does not change how often any answer occurs, they are the squares of the amplitudes. The last assumption is needed only for questions that are as large as the one considered, or for three answers if it is smaller. Neither continuity nor equal chances for equal amplitudes are assumed.",
+        "A system of pairs of bits, constructed in Paper 50 of this series, satisfies the first four conditions exactly and realizes answers, pairs and transformations with errors that are bounded. All numbered results have been verified in the proof assistant Lean. The conditions are not derived, and nothing is said about which answer occurs in a single trial."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_5_Quantum_Structure_Hilbert_Born_v2.29.pdf",
-        "source_url": "https://zenodo.org/api/records/22819559/files/Paper_5_Quantum_Structure_Hilbert_Born_v2.29.pdf/content",
-        "checksum": "md5:684e382955e84537e06de7247a9c4f2d",
-        "size": 521469
+        "filename": "Paper_5_Quantum_Structure_in_Finite_Systems_v3.0.pdf",
+        "source_url": "https://zenodo.org/api/records/25743893/files/Paper_5_Quantum_Structure_in_Finite_Systems_v3.0.pdf/content",
+        "checksum": "md5:4dd61da9e7787d7740195eefcf4fc48c",
+        "size": 557299
       }
     },
     {
       "paper": 5,
       "family": "supp",
-      "title": "APF Paper 5 — Quantum Structure from Finite Enforceability (Technical Supplement)",
-      "version": "7.33",
-      "publication_date": "2026-09-17",
+      "title": "APF Paper 5 — Quantum Structure in Finite Systems (Technical Supplement)",
+      "version": "8.6",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.19908706",
-      "version_doi": "10.5281/zenodo.22819562",
-      "landing_page_url": "https://zenodo.org/records/22819562",
+      "version_doi": "10.5281/zenodo.25743857",
+      "landing_page_url": "https://zenodo.org/records/25743857",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -414,14 +416,16 @@
       "slug": "paper-5-supplement",
       "url": "https://admissibilityphysics.com/papers/paper-5-supplement/",
       "abstract": [
-        "This supplement develops a five-gate architecture for finite-dimensional quantum representation while keeping quantum soundness, operational saturation, and global finite-rank collapse separate. The state-profile space, continuation-process algebra, full closed-readout algebra, and self-adjoint observable space remain different types. Q1 is fragmentwise: every fixed finite protocol table has finite score rank, while one uniform rank for all finite protocols is a stronger global theorem. Q2 gives an exact conditional reduction: a completed ordered two-ended score bilinearizes, and its symmetric part is a positive ledger when a typed boundary-role isomorphism and a faithful nonnegative diagonal are supplied. Algebraic duality does not make every adjoint a physically admitted reverse. The full involutive closed-readout quotient is constructed before its self-adjoint part; completed-record context totality, linear score separation, certain-effect typing, and physical readout realization remain separate APF obligations. Q3 requires order soundness rather than equality with the full positive interval; under the named positive-state premise — every physical state extends to a positive unital functional on the physical operator system — every physical state has a density extension and every physical finite measurement is a POVM without state or measurement saturation. Q4 constructs the effective relative-loop holonomy of an elementary occupied first-order Held component. Complete operational path identity with reversal-as-inverse gives the loop group, recombination gives operational nontriviality, coherent path connectedness gives the connected branch, and the Q2 inverse-adjoint identity gives exact ledger isometry. The minimum complete first-jet carrier is two-dimensional, and under the faithful-action and finite-dimensional Lie-image gates on the positive-definite ledger plane the effective image is the full SO(2) circle, whose quarter-turn supplies the local complex orientation. Naturality and generator completeness are separate gates before finite real C∗ classification. Outside the elementary first-order regime the result remains conditional on the corresponding enlarged continuation-lift theorem. The quarter-turn reaches the observable algebra only through a faithful Held-to-observable action and J -module closure; commutation alone is insufficient. Commuting, unital, orientation-synchronized subsystem embeddings yield complex quantum composite quotients, while tensor faithfulness is a stronger equality except on any Choi corner used for Q5. Q5 derives complete positivity blockwise from tensor-faithful same-type Choi corners, local identity extension, and joint positivity. The former eleven-item register is reduced and retyped, not erased: six explicit physical obligations remain, with effect, state, measurement, tensor, process, and global-rank saturation kept independent. The dependency contract enforces that the Held circle consumes the ordered-score ledger and may not be used to derive it. A closing section states the two-layer quantum position of record: the machine-checked mathematics, and the named physical gates a world must certify for that mathematics to become physics."
+        "Which properties must a finite system have so that the mathematics of quantum mechanics describes it? We state seven conditions and determine which part of the formalism follows from which of them. Preparations are compared by a real number that is symmetric and positive and is extended linearly to formal sums. Finitely many of them determine all others. Every operation has an adjoint with respect to the comparison. One operator commutes with all others and has the square −1. These four conditions characterize the algebras of complex matrices that contain i and the conjugate transpose of each member, classical systems and systems with sectors among them. That the operator of square −1 preserves the comparison is a consequence. A fifth condition, on answers, makes every effect of the algebra an available answer. If the operations of two systems commute, share the operator of square −1 and generate those of the pair, the tensor product describes the pair if one of them is a full matrix system, and in general if and only if every sector of one occurs together with every sector of the other. For full systems, the condition that no negative chance arises for a system with an untouched copy beside it gives the completely positive maps.",
+        "Chances require assumptions of their own. If they are nonnegative, normalized and additive, a density matrix gives them. In a second approach an answer may be divided, and the names of the answers do not matter. The chances are then the squares of the amplitudes for all questions with at most M answers, if division is admitted up to M answers and M ≥ 3. Neither continuity nor equal chances for equal amplitudes are assumed.",
+        "A finite deterministic model of pairs of bits satisfies the first four conditions exactly and realizes answers, pairs and maps with an error that is bounded. The numbered results have been verified in the proof assistant Lean 4. The conditions are not derived, and nothing is said about which answer occurs in a single trial."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_5_Quantum_Structure_Hilbert_Born_Supplement_v7.33.pdf",
-        "source_url": "https://zenodo.org/api/records/22819562/files/Paper_5_Quantum_Structure_Hilbert_Born_Supplement_v7.33.pdf/content",
-        "checksum": "md5:0f7e4e6ed58811e94e5dca396d6278e1",
-        "size": 410392
+        "filename": "Paper_5_Quantum_Structure_in_Finite_Systems_Supplement_v8.6.pdf",
+        "source_url": "https://zenodo.org/api/records/25743857/files/Paper_5_Quantum_Structure_in_Finite_Systems_Supplement_v8.6.pdf/content",
+        "checksum": "md5:4a649b395b03bf05a399a4732df6b110",
+        "size": 680372
       }
     },
     {
@@ -962,11 +966,11 @@
       "paper": 13,
       "family": "main",
       "title": "APF Paper 13 — The Minimal Admissibility Core",
-      "version": "9.0",
-      "publication_date": "2026-12-01",
+      "version": "10.1",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.18361446",
-      "version_doi": "10.5281/zenodo.24732709",
-      "landing_page_url": "https://zenodo.org/records/24732709",
+      "version_doi": "10.5281/zenodo.25744855",
+      "landing_page_url": "https://zenodo.org/records/25744855",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -985,28 +989,27 @@
       "slug": "paper-13",
       "url": "https://admissibilityphysics.com/papers/paper-13/",
       "abstract": [
-        "A finite region of the world cannot hold unlimited distinctions. This paper asks how much of physics follows from taking that sentence seriously, and it answers in two parts that we keep apart.",
-        "The first part is accounting. We adopt eight commitments: what a physical thing is, what a distinction is, that a distinction has a positive cost, that capacity is finite, that new support has a uniform cost floor, that the world is actually occupied, that what is realized sits at a cost minimum, and that costs tell configurations apart. From these, with the model hypotheses stated beside each, a short list of results follows by arithmetic on a ledger. They are modest. A budget bounds how much new support can be paid for. Affordable demands can fail to be jointly affordable. None of this is quantum, and a classical device obeys every line of it.",
-        "The second part is a fork. Either all of a system’s tested distinctions can be written on one shared record, or they cannot. Paper 1 proves a criterion that decides, for a given finite interface, which side it falls on. That the actual world contains interfaces on the second side is not proved. It is a commitment, and it is the one place an actual instance of the world enters the framework.",
-        "Everything the series says about quantum structure, the gauge group, the matter content, spacetime and the cosmological fractions lies downstream of that fork, and each result is carried under hypotheses that this paper names where it states the result. We give the capacity count that the quantitative predictions use, a scorecard of those predictions against observation with the comparators stated, and the tensions. We say where the foundation is moving, and how far the machine-checked chain from the commitments has reached. The executable engine behind the series is being ported from Python to Lean, and the Lean statements and proofs are published on Prove2Me under the account FiniteUniverse."
+        "Papers 1 and 5 of this series state assumptions on records, on the comparison of preparations, on answers and their chances, on pairs of systems and on copies. Here they are collected in one list of nineteen. We show that they are consistent, since one family of finite systems satisfies all of them, and that none of them can be omitted: for each there is a system in which the others of its group hold and this one fails. We state which result of the series uses which of them, and for each what kind of observation would contradict it. For four of the groups the converse also holds. The conclusion of the group implies its assumptions, so that every other list with the same conclusion implies ours.",
+        "A second part concerns the number 61, which has been used in this series as the number of types of the Standard Model. We define a kind of states by what a given set of symmetries cannot change, and prove that the greatest number of exclusive kinds is the number of irreducible parts. For the free fields of the Standard Model before the Higgs mechanism, with three generations and without right-handed neutrinos, the symmetries of space-time together with CPT give 61, and the gauge symmetry reduces this to 19. The field content is taken from experiment. That the ratios 19/61 and 42/61 are the shares of matter and of dark energy today, and 3/19 the share of baryons in matter, is a conjecture. We state the observations that support it and those that do not.",
+        "The theorems have been verified in the proof assistant Lean. The assumptions are not derived."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_13_Minimal_Admissibility_Core_v9.0.pdf",
-        "source_url": "https://zenodo.org/api/records/24732709/files/Paper_13_Minimal_Admissibility_Core_v9.0.pdf/content",
-        "checksum": "md5:f328c8e77340a0af0f1ddeada54f0bce",
-        "size": 369810
+        "filename": "Paper_13_Minimal_Admissibility_Core_v10.1.pdf",
+        "source_url": "https://zenodo.org/api/records/25744855/files/Paper_13_Minimal_Admissibility_Core_v10.1.pdf/content",
+        "checksum": "md5:56f65b233c49a81fc089a4af4cefad3d",
+        "size": 472690
       }
     },
     {
       "paper": 13,
       "family": "supp",
       "title": "APF Paper 13 — The Minimal Admissibility Core (Technical Supplement)",
-      "version": "1.0",
-      "publication_date": "2026-12-01",
+      "version": "10.3",
+      "publication_date": "2026-12-28",
       "concept_doi": "10.5281/zenodo.24732702",
-      "version_doi": "10.5281/zenodo.24732703",
-      "landing_page_url": "https://zenodo.org/records/24732703",
+      "version_doi": "10.5281/zenodo.25743894",
+      "landing_page_url": "https://zenodo.org/records/25743894",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -1025,14 +1028,16 @@
       "slug": "paper-13-supplement",
       "url": "https://admissibilityphysics.com/papers/paper-13-supplement/",
       "abstract": [
-        "This supplement carries the formal content behind Paper 13. Section 1 fixes notation. Section 2 states each accounting result with its hypotheses and proves the ones whose proofs are elementary; for the two classification theorems and the locality statement it gives the statement and points to Paper 1’s Technical Supplement. Section 3 gives small examples of what the commitments do not imply. Section 4 sets out the arithmetic of the count, with each assumption marked. Section 5 gives the mechanisms behind the exact predictions: the weak mixing angle as a fixed point of a two-sector model, the density fractions by equipartition, the de Sitter count, and the generation number. Where a number in the series’ executable engine and a number in a source paper differ, both are given."
+        "Papers 1 and 5 of this series state their assumptions one group at a time. Here they are collected in one list of nineteen, on records, the comparison of preparations, answers, chances, pairs and copies. We prove that they are consistent, since one family of finite systems satisfies all of them, and that none can be omitted: for each assumption there is a system in which the others of its group hold and this one fails. For comparison, answers, additive chances and copies we prove in addition that the group is equivalent to its conclusion, namely complex matrices with their conjugate transposes, the availability of every effect, a density matrix, and the form of Kraus for transformations. Any other assumptions that lead to one of these conclusions therefore imply those listed here. For each assumption we state what kind of observation would contradict it.",
+        "In a second part we ask how many kinds of states a given set of symmetries can distinguish. The answer is the number of irreducible parts. For the free fields of the Standard Model before the Higgs mechanism, with three generations, one Higgs doublet and no right-handed neutrino, the symmetries of space-time together with CPT give 61, and the gauge symmetry reduces this to 19. The field content is taken from experiment and is not derived. That the ratios 19/61 and 42/61 are the shares of matter and dark energy today, and 3/19 the share of baryons in matter, is stated as a conjecture, together with the observations that support it and those that do not.",
+        "The theorems have been verified in the proof assistant Lean 4. The assumptions are not derived."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_13_Minimal_Admissibility_Core_Supplement_v1.0.pdf",
-        "source_url": "https://zenodo.org/api/records/24732703/files/Paper_13_Minimal_Admissibility_Core_Supplement_v1.0.pdf/content",
-        "checksum": "md5:7428aa228904c6498c8566d26d24eaf0",
-        "size": 321223
+        "filename": "Paper_13_Minimal_Admissibility_Core_Supplement_v10.3.pdf",
+        "source_url": "https://zenodo.org/api/records/25743894/files/Paper_13_Minimal_Admissibility_Core_Supplement_v10.3.pdf/content",
+        "checksum": "md5:36fe4b37bd4d646a8bef7779b3ceb398",
+        "size": 549524
       }
     },
     {
@@ -2734,6 +2739,84 @@
         "source_url": "https://zenodo.org/api/records/21199631/files/Paper_48_Light_Bending_Weight_Not_Free_Supplement_v0.1.pdf/content",
         "checksum": "md5:f770e4a1e44655ff95375e29fba15cb4",
         "size": 410642
+      }
+    },
+    {
+      "paper": 50,
+      "family": "main",
+      "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
+      "version": "1.0",
+      "publication_date": "2026-12-28",
+      "concept_doi": "10.5281/zenodo.25728551",
+      "version_doi": "10.5281/zenodo.25728552",
+      "landing_page_url": "https://zenodo.org/records/25728552",
+      "creators": [
+        {
+          "name": "Brooke, Ethan",
+          "affiliation": "Independent Researcher, San Anselmo, California, USA",
+          "orcid": "0009-0001-2261-4682"
+        }
+      ],
+      "resource_type": {
+        "title": "Preprint",
+        "type": "publication",
+        "subtype": "preprint"
+      },
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "slug": "paper-50",
+      "url": "https://admissibilityphysics.com/papers/paper-50/",
+      "abstract": [
+        "Superposition, measurement, entanglement, the order of time and the comparison of phases that underlies gauge theory are usually introduced separately. We show that in one finite model they have a common origin: pairs of bits that run through a cycle of four states and can be exchanged, and one irreversible act, the making of a record. While nothing is recorded, a system passes through many configurations, and each contributes an amplitude that one step of the cycle multiplies by i. The operations themselves only permute a finite set. The sums of the amplitudes over a run, however, approximate all states, measurements and transformations of finite-dimensional quantum mechanics to arbitrary accuracy. Records cannot be undone, and this gives events an order in time. Two systems taken together as one can be entangled by a single step of one pair of bits. Phases that refer to local references are compared by links that follow the rules of a lattice gauge field with the group ℤ₄. We derive Born’s rule from one symmetry: outcomes that leave the same state behind come equally often. Every outcome then comes, in the long run, exactly as often as Born’s rule says. The numbered theorems have formal counterparts verified in the proof assistant Lean 4. We put the model forward as a possible description of nature."
+      ],
+      "abstract_source": "Published PDF",
+      "pdf": {
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_v1.0.pdf",
+        "source_url": "https://zenodo.org/api/records/25728552/files/Paper_50_Finite_Foundation_Quantum_Mechanics_v1.0.pdf/content",
+        "checksum": "md5:bfdb5b235356a8d92ab30a45acc0e492",
+        "size": 1044094
+      }
+    },
+    {
+      "paper": 50,
+      "family": "supp",
+      "title": "A Finite Foundation for Quantum Mechanics from Bits and Records (Technical Supplement)",
+      "version": "1.0",
+      "publication_date": "2026-12-28",
+      "concept_doi": "10.5281/zenodo.25729580",
+      "version_doi": "10.5281/zenodo.25729581",
+      "landing_page_url": "https://zenodo.org/records/25729581",
+      "creators": [
+        {
+          "name": "Brooke, Ethan",
+          "affiliation": "Independent Researcher, San Anselmo, California, USA",
+          "orcid": "0009-0001-2261-4682"
+        }
+      ],
+      "resource_type": {
+        "title": "Other",
+        "type": "publication",
+        "subtype": "other"
+      },
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "slug": "paper-50-supplement",
+      "url": "https://admissibilityphysics.com/papers/paper-50-supplement/",
+      "abstract": [
+        "We give the definitions, complete statements and proofs for a finite model of quantum mechanics that consists of pairs of bits and permanent records. A strip is a pair of bits with the step t(p, q) = (1 − q, p), which has order four. A system consists of n strips, each described relative to a further strip, the reference. Its operations are steps, exchanges of strips, and queries. A query of a bit with value 1 records the bit, which is then fixed, at a cost ε > 0.",
+        "A sequence of operations can be undone if and only if it adds no record. Its cost is ε log₂(W/W′), where W and W′ count the configurations compatible with the records before and after it. Comparing two configurations e and x makes n + ½ Re⟨ψₑ, ψₓ⟩ records, where the amplitudes ψ ∈ ℂⁿ are multiplied by i when all strips are stepped. Let every two strips be exchangeable. Then the model approximates every density matrix, every measurement and every trace-preserving completely positive map on ℂⁿ to arbitrary accuracy. If subsystems of m and n strips are contained in a larger system and their processes commute, they act, up to a unitary map, on the first two factors of ℂᵐ ⊗ ℂⁿ ⊗ ℂᵏ for some k ≥ 1. A Bell–CHSH comparison attains S = 14/5, whereas |S| ≤ 2 for all product states and |S| ≤ 2√2 for all superpositions. Conversely, a machine with finitely many two-valued elements that satisfies four independent conditions acts on such strips by steps and permutations alone.",
+        "The relative frequency of every outcome of every experiment converges to its weight under Born’s rule if and only if outcomes that leave the same state behind occur equally often in the long run, whatever is asked afterwards. This symmetry is a hypothesis. By itself, the model permits every sequence of outcomes of positive weight. For runs without records, the system is found at strip a with the share |ψₐ|²/‖ψ‖² if and only if the runs leave no trace, a property defined by four independent conditions.",
+        "The relation “later”, defined by accessibility in one direction only, is a strict partial order, and every additive, nonnegative duration vanishes on reversible transitions. A wave with two amplitudes at each point of a finite-dimensional real vector space V admits a uniform motion whose velocity depends on the spin in every direction if and only if dim V ≤ 3. If each position has its own reference, the passage of charged systems between positions commutes with all changes of the references only if it is coupled to link variables in ℤ₄, whose fluxes satisfy a discrete form of Gauss’s law.",
+        "The theorems hold for everything that satisfies the definitions they name. That outcomes, runs and devices in nature do so is not derived."
+      ],
+      "abstract_source": "Zenodo record",
+      "pdf": {
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.0.pdf",
+        "source_url": "https://zenodo.org/api/records/25729581/files/Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.0.pdf/content",
+        "checksum": "md5:170450cdd9d781b2a57dd1961a40d949",
+        "size": 915866
       }
     }
   ]

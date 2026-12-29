@@ -50,7 +50,7 @@
     ],
     "citation": {
       "@type": "ScholarlyArticle",
-      "name": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+      "name": "APF Paper 5 — Quantum Structure in Finite Systems",
       "url": "https://admissibilityphysics.com/papers/paper-5/",
       "identifier": "https://doi.org/10.5281/zenodo.18439433"
     }
@@ -226,7 +226,7 @@
             ],
             "citation": {
               "@type": "ScholarlyArticle",
-              "name": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+              "name": "APF Paper 5 — Quantum Structure in Finite Systems",
               "url": "https://admissibilityphysics.com/papers/paper-5/",
               "identifier": "https://doi.org/10.5281/zenodo.18439433"
             },

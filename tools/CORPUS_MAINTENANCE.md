@@ -2,7 +2,7 @@
 
 The website is served from the root of this repository by GitHub Pages. The custom domain is recorded in `CNAME`. The public engine source remains in its separate APF-Engine repository.
 
-`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The catalog verified against Zenodo on 2026-12-23 contains 43 main works, 29 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
+`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The catalog verified against Zenodo on 2026-12-28 contains 44 main works, 30 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
 
 For a new edition, resolve the concept DOI to the current published Zenodo record, verify the title, date, version, creators and license, and download the published PDF into the corresponding `papers/paper-N/` directory. Verify its MD5 against the repository record. Do not substitute an unpublished local PDF. Update the abstract from that exact published PDF, preserving scope and corrections. Nine supplements in this snapshot have no separate abstract; their pages link directly to the complete published text.
 
@@ -42,7 +42,7 @@ The corpus generator now preserves the Quantum Chain menu entry, includes its ei
 
 Keep the Figures page and the six-chapter walkthrough registered in quantum-chain/metadata.json. The walkthrough lives at /quantum-chain/illustrated/ and links back to the original figure anchors. Its art, CSS and JavaScript are static files in that directory. The guide introduces an illustrated edition. Updating the guide does not change the Lean release, the edition DOI or the paper manifest.
 
-Run tools/build_corpus.py, tools/update_quantum_metadata.py --check and tools/validate_corpus.py. The sitemap should include 85 distinct URLs at this edition, including the eight section pages. Test the links from the homepage, Figures and the Quantum Chain overview, the return from the 3D viewer and the individual chapter controls on a phone.
+Run tools/build_corpus.py, tools/update_quantum_metadata.py --check and tools/validate_corpus.py. The sitemap should include 87 distinct URLs at this edition, including the eight section pages. Test the links from the homepage, Figures and the Quantum Chain overview, the return from the 3D viewer and the individual chapter controls on a phone.
 
 The homepage uses tools/home_navigation.html, tools/home_intro.html, tools/quantum_home_card.html, tools/home_viewer.html and tools/home_icons.html. Its CSS and JavaScript are under assets/apf-home.*. Update the source templates before rebuilding. The catalog, the Paper 0 quotation, the latest papers, webmaster tags, analytics and original footer still come from the generator.
 

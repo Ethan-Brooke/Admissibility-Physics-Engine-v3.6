@@ -26,10 +26,10 @@ class Document(HTMLParser):
         if tag=='nav': self.in_main_nav=False
         if tag=='script' and self.current_ld is not None: self.ld.append(json.loads(self.current_ld)); self.current_ld=None
 
-items=data['publications']; assert len(items)==73
-assert len({x['concept_doi'] for x in items})==73
-assert len({x['version_doi'] for x in items})==73
-assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[43,29,1]
+items=data['publications']; assert len(items)==75
+assert len({x['concept_doi'] for x in items})==75
+assert len({x['version_doi'] for x in items})==75
+assert [sum(x['family']==f for x in items) for f in ['main','supp','note']]==[44,30,1]
 pages=[ROOT/'index.html',ROOT/'reading-room.html',ROOT/'start-here.html',ROOT/'topics.html']+[ROOT/'papers'/x['slug']/'index.html' for x in items]
 quantum=json.loads((ROOT/'quantum-chain/metadata.json').read_text(encoding='utf-8'))
 quantum_pages={ROOT/x['path'] for x in quantum['pages']}
@@ -79,12 +79,12 @@ for x in items:
     assert not re.search(r'/bracehtip|\ufffd|\x00', ' '.join(x['abstract'])),(x['slug'],'bad text')
 sitemap=ET.parse(ROOT/'sitemap.xml'); locations=[x.text for x in sitemap.findall('.//{*}loc')]
 assert set(locations)=={BASE+'/',BASE+'/reading-room.html',BASE+'/start-here.html',BASE+'/topics.html'}|{x['url'] for x in items}|{x['url'] for x in quantum['pages']}
-assert len(locations)==len(pages)==85 and len(locations)==len(set(locations))
+assert len(locations)==len(pages)==87 and len(locations)==len(set(locations))
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
-print(json.dumps({'publications':73,'html_pages':len(pages),'verified_pdf_checksums':73,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':len(locations),'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
+print(json.dumps({'publications':75,'html_pages':len(pages),'verified_pdf_checksums':75,'abstracts':sum(bool(x['abstract']) for x in items),'sitemap_urls':len(locations),'internal_links':'PASS','metadata':'PASS','pdf_size_under_5_MB':'PASS'},indent=2))
 
 routes=json.loads((ROOT/'corpus-routes.json').read_text(encoding='utf-8'))
-assert len(routes['papers'])==43
+assert len(routes['papers'])==44
 assert {p['paper'] for p in routes['papers']}=={x['paper'] for x in items}
 assert all(set(p)=={'paper','title','topics','documents'} for p in routes['papers'])
 assert {d['version_doi'] for p in routes['papers'] for d in p['documents']}=={x['version_doi'] for x in items}

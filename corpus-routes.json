@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-24T03:36:04+00:00",
-  "publication_manifest_reviewed": "2026-12-23",
-  "publication_manifest_sha256": "03c21931912d56965bdefdae9e7055fbc8804ce618f2f822d94f66854f83eadf",
+  "generated": "2026-12-29T07:54:27+00:00",
+  "publication_manifest_reviewed": "2026-12-28",
+  "publication_manifest_sha256": "dd5999991881500f90f0c4a7e52d514e1c2335ec2f06f946807da7372e13ccca",
   "scope": "Public document routes only; no internal cards or wiki bodies",
   "papers": [
     {
@@ -35,22 +35,22 @@
         {
           "family": "main",
           "title": "APF Paper 1 — The Enforceability of Distinction",
-          "version": "5.15",
-          "publication_date": "2026-09-17",
+          "version": "6.4",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.18439200",
-          "version_doi": "10.5281/zenodo.22819512",
+          "version_doi": "10.5281/zenodo.25743842",
           "url": "https://admissibilityphysics.com/papers/paper-1/",
-          "landing_page_url": "https://zenodo.org/records/22819512"
+          "landing_page_url": "https://zenodo.org/records/25743842"
         },
         {
           "family": "supp",
           "title": "APF Paper 1 — The Enforceability of Distinction (Technical Supplement)",
-          "version": "9.27",
-          "publication_date": "2026-09-17",
+          "version": "10.8",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.19714957",
-          "version_doi": "10.5281/zenodo.22819519",
+          "version_doi": "10.5281/zenodo.25743695",
           "url": "https://admissibilityphysics.com/papers/paper-1-supplement/",
-          "landing_page_url": "https://zenodo.org/records/22819519"
+          "landing_page_url": "https://zenodo.org/records/25743695"
         }
       ]
     },
@@ -147,7 +147,7 @@
     },
     {
       "paper": 5,
-      "title": "APF Paper 5 — Quantum Structure from Finite Enforceability",
+      "title": "APF Paper 5 — Quantum Structure in Finite Systems",
       "topics": [
         "quantum",
         "foundational"
@@ -155,23 +155,23 @@
       "documents": [
         {
           "family": "main",
-          "title": "APF Paper 5 — Quantum Structure from Finite Enforceability",
-          "version": "2.29",
-          "publication_date": "2026-09-17",
+          "title": "APF Paper 5 — Quantum Structure in Finite Systems",
+          "version": "3.0",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.18439433",
-          "version_doi": "10.5281/zenodo.22819559",
+          "version_doi": "10.5281/zenodo.25743893",
           "url": "https://admissibilityphysics.com/papers/paper-5/",
-          "landing_page_url": "https://zenodo.org/records/22819559"
+          "landing_page_url": "https://zenodo.org/records/25743893"
         },
         {
           "family": "supp",
-          "title": "APF Paper 5 — Quantum Structure from Finite Enforceability (Technical Supplement)",
-          "version": "7.33",
-          "publication_date": "2026-09-17",
+          "title": "APF Paper 5 — Quantum Structure in Finite Systems (Technical Supplement)",
+          "version": "8.6",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.19908706",
-          "version_doi": "10.5281/zenodo.22819562",
+          "version_doi": "10.5281/zenodo.25743857",
           "url": "https://admissibilityphysics.com/papers/paper-5-supplement/",
-          "landing_page_url": "https://zenodo.org/records/22819562"
+          "landing_page_url": "https://zenodo.org/records/25743857"
         }
       ]
     },
@@ -399,22 +399,22 @@
         {
           "family": "main",
           "title": "APF Paper 13 — The Minimal Admissibility Core",
-          "version": "9.0",
-          "publication_date": "2026-12-01",
+          "version": "10.1",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.18361446",
-          "version_doi": "10.5281/zenodo.24732709",
+          "version_doi": "10.5281/zenodo.25744855",
           "url": "https://admissibilityphysics.com/papers/paper-13/",
-          "landing_page_url": "https://zenodo.org/records/24732709"
+          "landing_page_url": "https://zenodo.org/records/25744855"
         },
         {
           "family": "supp",
           "title": "APF Paper 13 — The Minimal Admissibility Core (Technical Supplement)",
-          "version": "1.0",
-          "publication_date": "2026-12-01",
+          "version": "10.3",
+          "publication_date": "2026-12-28",
           "concept_doi": "10.5281/zenodo.24732702",
-          "version_doi": "10.5281/zenodo.24732703",
+          "version_doi": "10.5281/zenodo.25743894",
           "url": "https://admissibilityphysics.com/papers/paper-13-supplement/",
-          "landing_page_url": "https://zenodo.org/records/24732703"
+          "landing_page_url": "https://zenodo.org/records/25743894"
         }
       ]
     },
@@ -1159,6 +1159,36 @@
           "version_doi": "10.5281/zenodo.21199631",
           "url": "https://admissibilityphysics.com/papers/paper-48-supplement/",
           "landing_page_url": "https://zenodo.org/records/21199631"
+        }
+      ]
+    },
+    {
+      "paper": 50,
+      "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
+      "topics": [
+        "foundational",
+        "quantum"
+      ],
+      "documents": [
+        {
+          "family": "main",
+          "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
+          "version": "1.0",
+          "publication_date": "2026-12-28",
+          "concept_doi": "10.5281/zenodo.25728551",
+          "version_doi": "10.5281/zenodo.25728552",
+          "url": "https://admissibilityphysics.com/papers/paper-50/",
+          "landing_page_url": "https://zenodo.org/records/25728552"
+        },
+        {
+          "family": "supp",
+          "title": "A Finite Foundation for Quantum Mechanics from Bits and Records (Technical Supplement)",
+          "version": "1.0",
+          "publication_date": "2026-12-28",
+          "concept_doi": "10.5281/zenodo.25729580",
+          "version_doi": "10.5281/zenodo.25729581",
+          "url": "https://admissibilityphysics.com/papers/paper-50-supplement/",
+          "landing_page_url": "https://zenodo.org/records/25729581"
         }
       ]
     }

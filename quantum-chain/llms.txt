@@ -98,4 +98,4 @@ See the [current scope](https://admissibilityphysics.com/quantum-chain/calls.htm
 - v1.0 (BASIS 35): https://doi.org/10.5281/zenodo.25022022
 - Author: Ethan Brooke, ORCID 0009-0001-2261-4682. License: Apache-2.0.
 - Website: https://ethan-brooke.github.io/The-Quantum-Chain/
-- Companion paper: APF Paper 5, Quantum Structure from Finite Enforceability, https://doi.org/10.5281/zenodo.18439433
+- Companion paper: APF Paper 5, Quantum Structure in Finite Systems, https://doi.org/10.5281/zenodo.18439433

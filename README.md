@@ -20,11 +20,11 @@ The public website for the Admissibility Physics research programme by Ethan Bro
 
 **Start reading** [Reading guide](https://admissibilityphysics.com/start-here.html) · [Topics](https://admissibilityphysics.com/topics.html) · [Reading Room](https://admissibilityphysics.com/reading-room.html)
 
-The Reading Room connects published papers, technical supplements, and an application note to abstracts, PDFs, and exact-edition DOI citations. Its reviewed catalog contains 73 publications verified against Zenodo on December 23, 2026.
+The Reading Room connects published papers, technical supplements, and an application note to abstracts, PDFs, and exact-edition DOI citations. Its reviewed catalog contains 75 publications verified against Zenodo on December 28, 2026.
 
 ## Research scope
 
-APF studies what physical distinctions and continuations can be supported under stated capacity and cost commitments. The current [Paper 13](https://admissibilityphysics.com/papers/paper-13/) separates the adopted starting commitments, accounting results, and conditional downstream claims.
+APF studies what physical distinctions and continuations can be supported under stated capacity and cost commitments. [Paper 50](https://admissibilityphysics.com/papers/paper-50/) is the paper to read first: it constructs one finite system from pairs of bits and lasting records and shows how much of quantum mechanics is contained in it. [Paper 13](https://admissibilityphysics.com/papers/paper-13/) collects the assumptions of Papers 1 and 5 in one list and shows that none of them can be omitted.
 
 Read each result with its hypotheses. Written arguments, executable checks, machine-checked statements, and closure from physical premises are different kinds of evidence.
 
