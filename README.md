@@ -20,7 +20,7 @@ The public website for the Admissibility Physics research programme by Ethan Bro
 
 **Start reading** [Reading guide](https://admissibilityphysics.com/start-here.html) · [Topics](https://admissibilityphysics.com/topics.html) · [Reading Room](https://admissibilityphysics.com/reading-room.html)
 
-The Reading Room connects published papers, technical supplements, and an application note to abstracts, PDFs, and exact-edition DOI citations. Its reviewed catalog contains 75 publications verified against Zenodo on December 28, 2026.
+The Reading Room connects published papers, technical supplements, and an application note to abstracts, PDFs, and exact-edition DOI citations. Its reviewed catalog contains 75 publications verified against Zenodo on December 29, 2026.
 
 ## Research scope
 

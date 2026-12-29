@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-29T07:54:27+00:00",
-  "publication_manifest_reviewed": "2026-12-28",
-  "publication_manifest_sha256": "dd5999991881500f90f0c4a7e52d514e1c2335ec2f06f946807da7372e13ccca",
+  "generated": "2026-12-29T08:31:09+00:00",
+  "publication_manifest_reviewed": "2026-12-29",
+  "publication_manifest_sha256": "917356e928412a95ccac05c6e77ee8f32825512b20cb7ba6a6a5020fb35a5b64",
   "scope": "Public document routes only; no internal cards or wiki bodies",
   "papers": [
     {
@@ -1173,22 +1173,22 @@
         {
           "family": "main",
           "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
-          "version": "1.0",
-          "publication_date": "2026-12-28",
+          "version": "1.1",
+          "publication_date": "2026-12-29",
           "concept_doi": "10.5281/zenodo.25728551",
-          "version_doi": "10.5281/zenodo.25728552",
+          "version_doi": "10.5281/zenodo.25746186",
           "url": "https://admissibilityphysics.com/papers/paper-50/",
-          "landing_page_url": "https://zenodo.org/records/25728552"
+          "landing_page_url": "https://zenodo.org/records/25746186"
         },
         {
           "family": "supp",
           "title": "A Finite Foundation for Quantum Mechanics from Bits and Records (Technical Supplement)",
-          "version": "1.0",
-          "publication_date": "2026-12-28",
+          "version": "1.1",
+          "publication_date": "2026-12-29",
           "concept_doi": "10.5281/zenodo.25729580",
-          "version_doi": "10.5281/zenodo.25729581",
+          "version_doi": "10.5281/zenodo.25746326",
           "url": "https://admissibilityphysics.com/papers/paper-50-supplement/",
-          "landing_page_url": "https://zenodo.org/records/25729581"
+          "landing_page_url": "https://zenodo.org/records/25746326"
         }
       ]
     }

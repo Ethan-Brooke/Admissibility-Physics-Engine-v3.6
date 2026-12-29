@@ -1,6 +1,6 @@
 {
   "title": "Admissibility Physics published corpus",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "author": "Ethan Brooke",
   "orcid": "https://orcid.org/0009-0001-2261-4682",
   "publication_count": 75,
@@ -2745,11 +2745,11 @@
       "paper": 50,
       "family": "main",
       "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
-      "version": "1.0",
-      "publication_date": "2026-12-28",
+      "version": "1.1",
+      "publication_date": "2026-12-29",
       "concept_doi": "10.5281/zenodo.25728551",
-      "version_doi": "10.5281/zenodo.25728552",
-      "landing_page_url": "https://zenodo.org/records/25728552",
+      "version_doi": "10.5281/zenodo.25746186",
+      "landing_page_url": "https://zenodo.org/records/25746186",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -2772,21 +2772,21 @@
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_v1.0.pdf",
-        "source_url": "https://zenodo.org/api/records/25728552/files/Paper_50_Finite_Foundation_Quantum_Mechanics_v1.0.pdf/content",
-        "checksum": "md5:bfdb5b235356a8d92ab30a45acc0e492",
-        "size": 1044094
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_v1.1.pdf",
+        "source_url": "https://zenodo.org/api/records/25746186/files/Paper_50_Finite_Foundation_Quantum_Mechanics_v1.1.pdf/content",
+        "checksum": "md5:fb862b0ca6012447cb802629d8acb387",
+        "size": 1044865
       }
     },
     {
       "paper": 50,
       "family": "supp",
       "title": "A Finite Foundation for Quantum Mechanics from Bits and Records (Technical Supplement)",
-      "version": "1.0",
-      "publication_date": "2026-12-28",
+      "version": "1.1",
+      "publication_date": "2026-12-29",
       "concept_doi": "10.5281/zenodo.25729580",
-      "version_doi": "10.5281/zenodo.25729581",
-      "landing_page_url": "https://zenodo.org/records/25729581",
+      "version_doi": "10.5281/zenodo.25746326",
+      "landing_page_url": "https://zenodo.org/records/25746326",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -2813,10 +2813,10 @@
       ],
       "abstract_source": "Zenodo record",
       "pdf": {
-        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.0.pdf",
-        "source_url": "https://zenodo.org/api/records/25729581/files/Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.0.pdf/content",
-        "checksum": "md5:170450cdd9d781b2a57dd1961a40d949",
-        "size": 915866
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.1.pdf",
+        "source_url": "https://zenodo.org/api/records/25746326/files/Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.1.pdf/content",
+        "checksum": "md5:03487f8f5366b3d567aeec77f79c58f5",
+        "size": 929811
       }
     }
   ]
