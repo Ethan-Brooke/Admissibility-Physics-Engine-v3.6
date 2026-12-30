@@ -19,7 +19,15 @@ const deviation = g => { const o = target.reduce((t, v, a) => add(t, mul(conj(v)
 const minor = k => { const a = turn(k[0] + k[3]), b = turn(k[1] + k[2]); return [a[0] - b[0], a[1] - b[1]] }
 const cut = (a, b) => { let x = a, y = b; while (y) [x, y] = [y, x % y]; return x }
 const share = (a, b) => { const t = a * a + b * b, d = cut(a * a, t); return a ? (d === t ? '1' : a * a / d + '/' + t / d) : '0' }
-const model = {step, z, agree, inner, rounded, deviation, minor, share, abs2, add}
+// a run: the word of steps and exchanges, and the sum of the numbers z over the moments at each place.
+// Every place that an operation moves has a moment after it
+const start = [[0, 0], [0, 0], [0, 1]], words3 = ['CCBXXBBB', 'CCAXBBXA']
+const amplitudes = word => { const x = start.map(s => [...s]), t = [[0, 0], [0, 0], [0, 0]]
+  for (const o of word) { const moved = o === 'X' ? [0, 1] : ['ABC'.indexOf(o)]
+    if (o === 'X') [x[0], x[1]] = [x[1], x[0]]; else x[moved[0]] = step(x[moved[0]])
+    for (const a of moved) t[a] = add(t[a], z(x[a])) }
+  return {end: x, amp: t} }
+const model = {step, z, agree, inner, rounded, deviation, minor, share, abs2, add, amplitudes, words3}
 if (typeof module !== 'undefined') { module.exports = model; return }
 
 const num = ([a, b]) => { const m = v => String(Math.abs(v)), s = v => v < 0 ? '−' : ''
@@ -222,7 +230,34 @@ if (at('b6')) {
   draw()
 }
 
-// 7. equal pieces
+// 7. three places, one of them left alone. The two runs of AStripLeftAlone.lean
+if (at('b7n')) {
+  const box = at('b7n'), pic = box.querySelector('svg'), say = box.querySelector('.ch-say'), band = box.querySelector('.ch-shares')
+  const runs = words3.map(w => amplitudes(w).amp), names = ['A', 'B', 'C']
+  let run = 0, by = 1
+  const draw = () => {
+    const amp = runs[run], sq = amp.map(abs2), w = sq.map(v => v ** by), all = w[0] + w[1] + w[2], C = cut(w[2], all), u = 30
+    pic.innerHTML = amp.map((v, a) => { const cx = 70 + a * 140, cy = 74, col = a === 2 ? B : G
+      // the square stands on the amplitude and is centered in its field
+      const [p, q] = v, pts = [[0, 0], [p, q], [p - q, q + p], [-q, p]], mx = (p - q) / 2, my = (q + p) / 2, X = ([s, t]) => [cx + (s - mx) * u, cy - (t - my) * u]
+      const o = X([0, 0]), e = X(v)
+      return (sq[a] ? `<polygon points="${pts.map(t => X(t).join()).join(' ')}" fill="${col}" fill-opacity=".26" stroke="${col}" stroke-opacity=".6" stroke-width="1.4" stroke-linejoin="round"/>` + arrow(o[0], o[1], e[0] - o[0], e[1] - o[1], col, 3.2)
+        : `<circle cx="${cx}" cy="${cy}" r="4.5" fill="none" stroke="${col}" stroke-width="1.8"/>`) + words(cx, 164, `${names[a]}: square ${sq[a]}`, 'text-anchor="middle"') }).join('')
+    pic.setAttribute('aria-label', `The squares on the amplitudes: A ${sq[0]}, B ${sq[1]}, C ${sq[2]}`)
+    const [c, a, b] = band.children; [[c, 2], [a, 0], [b, 1]].forEach(([el, k]) => { el.style.flexGrow = w[k] / all; if (k < 2) el.style.marginLeft = w[k] ? '3px' : '0' })
+    c.textContent = `C ${w[2] / C}/${all / C}`
+    say.textContent = by === 1
+      ? (run ? 'A now has 8 and B has nothing. C still has 4 of 12 and is found one time in three.' : 'C has 4 of 12. Counted by the squares, the system is found at C one time in three.')
+      : (run ? 'C now has 16 of 80 and would be found one time in five, although nothing was done to it. This is what the condition excludes.' : 'Counted by fourth powers, C has 16 of 48. That is also one time in three. Now try the second run.')
+    press([...box.querySelectorAll('[data-run]')], t => +t.dataset.run === run); press([...box.querySelectorAll('[data-by]')], t => +t.dataset.by === by)
+  }
+  box.addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return
+    if (t.dataset.run) run = +t.dataset.run; else by = +t.dataset.by
+    draw() })
+  draw()
+}
+
+// 7, the second way. equal pieces
 if (at('b7')) {
   const box = at('b7'), pic = box.querySelector('svg'), say = box.querySelector('.ch-say')
   let a = 2, b = 1

@@ -292,3 +292,13 @@ html.wave #main .home-hero.hero a#apf-open{font-size:18px}
  .got svg{width:100px;margin:2px 0 0 -4px}
 }
 @media(prefers-reduced-motion:reduce){.six-pages img{transition:none}}
+.ch-shares{position:relative;display:flex;height:38px;margin:14px 0 4px}
+.ch-shares>*{flex:1 1 0;min-width:0;border-radius:5px;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.ch-shares b{background:var(--blue);color:#09101c;font:600 16px/38px var(--sans);text-indent:10px;white-space:nowrap}
+.ch-shares i{background:#ffb84666}
+.ch-shares u{position:absolute;left:33.333%;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:0;flex:none}
+.ch-duo{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;margin-top:20px;font-size:16px;color:var(--soft)}
+.ch-duo div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-duo button{padding-inline:6px}
+#b7n .ch-say{min-height:4.6em}
+@media(prefers-reduced-motion:reduce){.ch-shares>*{transition:none}}

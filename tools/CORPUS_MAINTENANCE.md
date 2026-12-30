@@ -2,7 +2,7 @@
 
 The website is served from the root of this repository by GitHub Pages. The custom domain is recorded in `CNAME`. The public engine source remains in its separate APF-Engine repository.
 
-`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The catalog verified against Zenodo on 2026-12-29 contains 44 main works, 30 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
+`corpus.json` is the reviewed public publication manifest. It includes exact Zenodo version and concept DOIs, publication dates, filenames, and source checksums. The catalog verified against Zenodo on 2026-12-30 contains 44 main works, 30 technical supplements, and one application note. Numbering follows the published series and is intentionally not consecutive.
 
 For a new edition, resolve the concept DOI to the current published Zenodo record, verify the title, date, version, creators and license, and download the published PDF into the corresponding `papers/paper-N/` directory. Verify its MD5 against the repository record. Do not substitute an unpublished local PDF. Update the abstract from that exact published PDF, preserving scope and corrections. Nine supplements in this snapshot have no separate abstract; their pages link directly to the complete published text.
 
