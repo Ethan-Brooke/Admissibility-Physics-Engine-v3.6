@@ -46,6 +46,31 @@
 .ch-eq{padding:2px 0 2px 24px}
 .ch-src{padding-top:6px;color:var(--soft);font-size:16px}
 .ch-src b{font-weight:600;margin-right:16px}
+
+/* Paper 50. Keep the mission link beside its theorem and Lean source. */
+.ch .ch-mission{border-left:2px solid #486589;padding:0 0 0 16px;font-size:16px;color:var(--soft);line-height:1.45}
+.ch .ch-mission a,.ch .ch-missions a{color:var(--blue)}
+.ch .ch-mission a:hover,.ch .ch-missions a:hover{color:#fff}
+.ch .ch-mission>a{display:inline-block;padding:4px 0;font-size:17px;font-weight:600;text-decoration:none}
+.ch-mission>a:hover .mission-title,.ch-missions li a:hover .mission-title{text-decoration:underline}
+.ch-mission .mission-part{display:block;color:var(--soft);font-size:14px;font-weight:500;letter-spacing:.03em}
+.ch-mission .mission-note{display:block;margin-top:4px;text-wrap:pretty}
+.ch-missions{scroll-margin-top:92px;margin-bottom:clamp(40px,5vw,64px)}
+.ch-missions p{max-width:72ch;color:var(--soft);margin:0 0 20px;text-wrap:pretty}
+.ch-missions ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,52px);margin:0 0 18px;padding:0;list-style:none}
+.ch-missions li{display:flex;border-top:1px solid var(--line)}
+.ch-missions li a{display:flex;flex:1;align-items:baseline;gap:8px 16px;padding:16px 0;text-decoration:none;font-weight:600;line-height:1.35}
+.ch-missions li .mission-part{flex:none;min-width:5.1em;font-size:15px;color:var(--soft);font-weight:400}
+.ch-missions li .mission-title{flex:1}
+.ch-missions .mission-go{font-size:16px;color:var(--gold)}
+@media(max-width:880px){
+ .ch-missions ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:540px){
+ .ch-missions li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:17px;padding:12px 0}
+ .ch-missions li .mission-part{grid-column:1/-1}
+}
+
 .ch-put{font-size:1.16em;color:var(--gold);padding:4px 0}
 .ch-cond{margin:0 0 18px;padding-left:1.35em}
 .ch-cond li{margin-bottom:9px;padding-left:4px}

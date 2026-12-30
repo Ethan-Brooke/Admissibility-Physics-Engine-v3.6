@@ -61,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Quantum Mechanics from Bits and Records in Eight Steps | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "The argument of Paper 50 in eight steps: pairs of bits and lasting records, counting and the inner product, superposition, two systems, and Born’s rule from one condition. With examples and Lean statements.",
+      "description": "Follow Paper 50 v1.2 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore the related Prove2Me missions for v1.1.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -70,7 +70,7 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "The argument of Paper 50 in eight steps: pairs of bits and lasting records, counting and the inner product, superposition, two systems, and Born’s rule from one condition. With examples and Lean statements.",
+            "description": "Follow Paper 50 v1.2 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore the related Prove2Me missions for v1.1.",
             "dateModified": "2026-12-30",
             "inLanguage": "en",
             "isPartOf": {
@@ -89,42 +89,82 @@
               {
                 "@type": "WebPageElement",
                 "name": "The system",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-1"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-1",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part I · Bits, Records and Superposition",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_I%C2%A0of%C2%A0VI_%C2%B7_Bits%2C_Records_and_Superposition"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "Counting gives an inner product",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-2"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-2",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part I · Bits, Records and Superposition",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_I%C2%A0of%C2%A0VI_%C2%B7_Bits%2C_Records_and_Superposition"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "Four conditions lead to the system",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-3"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-3",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part II · Emergence of Quantum Structure",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_II%C2%A0of%C2%A0VI_%C2%B7_Emergence_of_Quantum_Structure"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "Superposition",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-4"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-4",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part I · Bits, Records and Superposition",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_I%C2%A0of%C2%A0VI_%C2%B7_Bits%2C_Records_and_Superposition"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "States, measurements and transformations",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-5"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-5",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part II · Emergence of Quantum Structure",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_II%C2%A0of%C2%A0VI_%C2%B7_Emergence_of_Quantum_Structure"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "Two systems",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-6"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-6",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part III · Composite Systems and Entanglement",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_III%C2%A0of%C2%A0VI_%C2%B7_Composite_Systems_and_Entanglement"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "Born’s rule",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-7"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-7",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part IV · Born’s Rule and Relative Frequencies",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_IV%C2%A0of%C2%A0VI_%C2%B7_Born%E2%80%99s_Rule_and_Relative_Frequencies"
+                }
               },
               {
                 "@type": "WebPageElement",
                 "name": "What is put in, and what is not shown",
-                "url": "https://admissibilityphysics.com/quantum-chain/#step-8"
+                "url": "https://admissibilityphysics.com/quantum-chain/#step-8",
+                "mentions": {
+                  "@type": "CreativeWork",
+                  "name": "Paper 50 v1.1 on Prove2Me · Part IV · Born’s Rule and Relative Frequencies",
+                  "url": "https://prove2.me/missions/A_Finite_Foundation_for_Quantum_Mechanics_from_Bits_and_Records_%E2%80%94_IV%C2%A0of%C2%A0VI_%C2%B7_Born%E2%80%99s_Rule_and_Relative_Frequencies"
+                }
               },
               {
                 "@type": "WebPage",
@@ -132,7 +172,8 @@
                 "url": "https://admissibilityphysics.com/quantum-chain/v1-9.html",
                 "name": "The earlier construction, V1.9"
               }
-            ]
+            ],
+            "relatedLink": "https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records"
           },
           {
             "@type": "BreadcrumbList",
