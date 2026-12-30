@@ -71,7 +71,7 @@
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
             "description": "The argument of Paper 50 in eight steps: pairs of bits and lasting records, counting and the inner product, superposition, two systems, and Born’s rule from one condition. With examples and Lean statements.",
-            "dateModified": "2026-12-29",
+            "dateModified": "2026-12-30",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
