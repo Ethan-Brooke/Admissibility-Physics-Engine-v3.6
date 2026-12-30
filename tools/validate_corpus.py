@@ -39,7 +39,7 @@ assert {ROOT/'quantum-chain/figures.html',ROOT/'quantum-chain/illustrated/index.
 pages+=sorted(quantum_pages)
 docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
 
-# Paper 50 v1.1 on Prove2Me. The walkthrough uses the v1.2 numbering.
+# Paper 50 on Prove2Me uses v1.0 for Parts I–VI and v1.1 for the two companions. The walkthrough uses the v1.2 numbering.
 chain_path = ROOT/'quantum-chain/index.html'
 chain_html = chain_path.read_text(encoding='utf-8')
 missions = Document(chain_html.split('id="missions"',1)[1].split('</ol>',1)[0]).links
@@ -52,6 +52,7 @@ for step, part in [('1',1), ('2',1), ('3',2), ('4',1), ('5',2), ('6',3),
                    ('7',4), ('7-symmetry',4), ('8',4)]:
     section = chain_html.split(f'id="step-{step}"',1)[1].split('</section>',1)[0]
     assert missions[part-1] in Document(section).links, step
+    assert 'Prove2Me · v1.0 · Part' in section, step
     if step == '8': assert missions[7] in Document(section).links
 collection = 'https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records'
 for n in ('index.html','quantum-chain/index.html','start-here.html',

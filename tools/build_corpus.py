@@ -123,7 +123,7 @@ def write_paper(item):
         related_html += (
             '<li><a href="https://admissibilityphysics.com/papers/paper-50/Paper_50_Formal_Statement_of_the_Main_Results_v1.2.pdf">Formal Statement of the Main Results: eight results with all their definitions, in Lean and in words (PDF)</a> <span class="muted">· v1.2</span></li>'
             '<li><a href="https://doi.org/10.5281/zenodo.25728918">Lean files: the formal proofs, with instructions for building them ↗</a> <span class="muted">· <a href="https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics">repository ↗</a></span></li>'
-            '<li><a href="https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records">Paper 50 on Prove2Me ↗</a> <span class="muted">· Eight missions covering v1.1</span> · <a href="/quantum-chain/#missions">Missions in reading order</a></li>'
+            '<li><a href="https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records">Paper 50 on Prove2Me ↗</a> <span class="muted">· Six parts from v1.0 and two companions from v1.1</span> · <a href="/quantum-chain/#missions">Missions in reading order</a></li>'
         )
     abstract = ('<h2>Abstract</h2><div class="abstract">'+''.join('<p>'+e(p)+'</p>' for p in item['abstract'])+'</div><p class="small muted">Text transcribed from the published edition. The PDF preserves the original mathematical notation and layout.</p>') if item['abstract'] else '<h2>Read the technical supplement</h2><p>This edition opens with its purpose and formal content rather than a separate abstract. The complete published text is freely available in the PDF.</p>'
     if item['slug']=='paper-50-supplement' and item.get('abstract_source')=='Zenodo record':

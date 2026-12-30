@@ -2,6 +2,12 @@
 
 The public website for the Admissibility Physics research programme by Ethan Brooke.
 
+## Paper 50 and the Quantum Chain
+
+[Explore the eight steps](https://admissibilityphysics.com/quantum-chain/) from pairs of bits and permanent records to quantum states, measurement and Born’s rule. Each step links to the current Lean statement and a related [Prove2Me mission](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records).
+
+The [Reading Room](https://admissibilityphysics.com/papers/paper-50/), [Zenodo preprint](https://doi.org/10.5281/zenodo.25806138) and [Lean source](https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics/tree/v1.2) are at v1.2. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists six parts from v1.0 and two Appendix B companions from v1.1.
+
 ## Quantum Chain · V1.9
 
 [Try recording an output](https://admissibilityphysics.com/walkthrough.html#record-test) in the walkthrough. We specify the lines a record blocks and the unit price. Lean proves that saved answers persist under every allowed continuation and that the cost of a run counts the distinct marks remaining at its end. The [two comparison runs](https://admissibilityphysics.com/quantum-chain/k3.html#try-overlap) use a fixed reference and separate fresh preparations.
