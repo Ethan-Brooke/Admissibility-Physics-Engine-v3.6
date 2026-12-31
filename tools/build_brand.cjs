@@ -128,16 +128,34 @@ async function previews(page) {
     '<footer class="byline">admissibilityphysics.com</footer>')
 }
 
+// Keep the mark inside the middle 600 × 600 for square and 2:1 crops.
+// This is the same artwork as the large header mark and the page background.
+async function interiorPreview(page) {
+  const field = data('quantum-chain/assets/lof_equations.svg')
+  await page.setContent(`<!doctype html><style>
+    body { margin:0; height:630px; display:grid; place-items:center; background:${navy} }
+    body::before { content:""; position:fixed; inset:0; background:url("${field}") center 14% / 1210px auto;
+      mask-image:linear-gradient(90deg,#000 12%,transparent 37% 63%,#000 88%) }
+    body::after { content:""; position:fixed; inset:0;
+      background:radial-gradient(ellipse 550px 440px at center,#112747,transparent) }
+    img { position:relative; z-index:1; width:492px; height:492px }
+    </style><img alt="" src="${data(woven)}">`)
+  await page.locator('img').evaluate(img => img.decode())
+  await page.screenshot({path:file('assets/apf-symbol-share.png')})
+}
+
 async function renderBrand() {
   const browser = await chromium.launch({headless:true, executablePath:process.env.APF_BROWSER})
   try {
     const page = await browser.newPage({viewport:{width:1200,height:630}})
     await page.route('**/*', route => route.abort())
+    await interiorPreview(page)
+    if (process.argv.includes('--interior-only')) return
     vectorAssets()
     await icons(page)
     versionIcons()
     await previews(page)
-    console.log('Rendered the APF symbol, browser and mobile icons, and both share cards.')
+    console.log('Rendered the APF symbol, browser and mobile icons, and the share cards.')
   } finally { await browser.close() }
 }
 renderBrand().catch(error => {console.error(error); process.exitCode = 1})

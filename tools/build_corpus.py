@@ -4,6 +4,7 @@ from datetime import date
 import hashlib, html, json, re, xml.etree.ElementTree as ET
 from urllib.parse import quote
 from modulator_assets import MODULATOR_ALIASES
+from share_card import share_tags
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://admissibilityphysics.com'
@@ -73,13 +74,12 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
         nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
         nav = nav.replace('href="#top"', 'href="/"').replace('href="#about"', 'href="/#about"')
         nav = nav.replace('href="/start-here.html"', 'href="/start-here.html" aria-current="page"')
-    image = WALK_IMAGE if is_home else BASE+'/assets/corpus-share.png'
-    alt = WALK_ALT if is_home else 'Admissibility Physics — research by Ethan Brooke'
+    preview = share_tags(page_title, description, canonical)
     if is_home:
         nav = (ROOT/'tools/home_navigation.html').read_text(encoding='utf-8').strip()
         body_tag = '<body id="top">'
-        extra += meta('og:site_name','Admissibility Physics',True) + meta('author','Ethan Brooke')
-        extra += ''.join(meta('twitter:'+k,v) for k,v in [('title',page_title),('description',description),('image',image),('image:alt',alt)])
+        preview = share_tags(page_title, description, canonical, WALK_IMAGE, WALK_ALT)
+        extra += meta('author','Ethan Brooke')
         extra += '<link rel="alternate" type="application/json" href="/walkthrough.json" title="APF walkthrough and experiment index">'
         css = hashlib.sha256((ROOT/'assets/apf-home.css').read_bytes()).hexdigest()[:12]
         js = hashlib.sha256((ROOT/'assets/apf-home.js').read_bytes()).hexdigest()[:12]
@@ -94,8 +94,7 @@ def page(page_title, description, canonical, body, schema, extra='', script=''):
 <html lang="en" class="wave"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title)}</title>{meta('description',description)}
 <link rel="canonical" href="{e(canonical)}">{meta('theme-color','#070c16')}
-{meta('og:type','website',True)}{meta('og:title',page_title,True)}{meta('og:description',description,True)}{meta('og:url',canonical,True)}
-{meta('og:image',image,True)}{meta('og:image:width','1200',True)}{meta('og:image:height','630',True)}{meta('og:image:alt',alt,True)}{meta('twitter:card','summary_large_image')}
+{''.join(preview)}
 {meta('google-site-verification','6KBIcwg6eXbbDcDEM0nbGjV3O8TIHdGMN2r_5wrJUMw')}{meta('msvalidate.01','7C144E0AFEAFA2F003808B7793DA8586') if canonical == BASE+'/' else ''}
 {ICONS}{FONT_HINTS}{CORPUS_CSS}{extra}{WAVE_CSS}{WAVE_HOME_CSS if is_home else ''}{ld(schema)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S7SQM5X1V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5S7SQM5X1V');</script>

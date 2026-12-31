@@ -3,6 +3,7 @@ import hashlib, json, pathlib, re, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 from modulator_assets import MODULATOR_ALIASES
+from share_card import SYMBOL, ALT
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE='https://admissibilityphysics.com'
 data=json.loads((ROOT/'corpus.json').read_text(encoding='utf-8'))
@@ -17,7 +18,11 @@ class Document(HTMLParser):
             self.links.append(a['href'])
             if self.in_main_nav: self.main_nav.append(a['href'])
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a['href'])
-        if tag=='meta': self.meta[a.get('name',a.get('property'))]=a.get('content')
+        if tag=='meta':
+            key=a.get('name') or a.get('property') or ''
+            if key.startswith(('og:', 'twitter:')):
+                assert key not in self.meta, ('Duplicate preview tag',key)
+            self.meta[key]=a.get('content')
         if tag=='h1': self.h1+=1
         if tag=='script' and a.get('type')=='application/ld+json': self.current_ld=''
     def handle_data(self,value):
@@ -38,6 +43,26 @@ assert len({p['url'] for p in quantum['pages']})==len(quantum_pages)
 assert {ROOT/'quantum-chain/figures.html',ROOT/'quantum-chain/illustrated/index.html'} <= quantum_pages
 pages+=sorted(quantum_pages)
 docs={p:Document(p.read_text(encoding='utf-8')) for p in pages}
+
+# A preview must be present in the initial HTML, including on the old Reading Room redirect.
+for path in [*pages, ROOT/'engine.html']:
+    head = Document(path.read_text(encoding='utf-8').split('</head>', 1)[0])
+    tags = head.meta
+    home = path == ROOT/'index.html'
+    expected = BASE+'/assets/apf-distinction-share.png' if home else SYMBOL
+    assert tags['og:image'] == tags['twitter:image'] == expected, path
+    assert tags['og:image:alt'] == tags['twitter:image:alt'] and tags['og:image:alt'], path
+    assert tags['twitter:card'] == 'summary_large_image', path
+    assert tags['og:title'] == tags['twitter:title'] and tags['og:title'], path
+    assert tags['og:description'] == tags['twitter:description'] == tags['description'], path
+    assert [tags['og:url']] == head.canonical, path
+    assert (tags['og:image:width'], tags['og:image:height']) == ('1200','630'), path
+    if not home:
+        assert tags['og:image:alt'] == ALT and tags['og:image:type'] == 'image/png', path
+for image_url in (SYMBOL, BASE+'/assets/apf-distinction-share.png'):
+    header=(ROOT/urlparse(image_url).path.lstrip('/')).read_bytes()[:24]
+    assert header.startswith(b'\x89PNG\r\n\x1a\n'), image_url
+    assert (int.from_bytes(header[16:20],'big'), int.from_bytes(header[20:24],'big')) == (1200,630), image_url
 
 # Paper 50 on Prove2Me uses v1.0 for Parts I–VI and v1.1 for the two companions. The walkthrough uses the v1.2 numbering.
 chain_path = ROOT/'quantum-chain/index.html'
@@ -147,12 +172,6 @@ assert tour['quantumChain']['summary']==quantum['software']['description']
 assert len(tour['ring']['E4']['sources']) == 6
 for page in [front,resource]:
     assert {'memory','two-memories','why-eight','ring-transcript'} <= page.ids
-    assert page.meta['twitter:card']=='summary_large_image'
-    assert page.meta['twitter:image']==page.meta['og:image']
-    image=ROOT/urlparse(page.meta['og:image']).path.lstrip('/')
-    header=image.read_bytes()[:24]
-    assert header[1:4]==b'PNG' and int.from_bytes(header[16:20],'big')==1200 and int.from_bytes(header[20:24],'big')==630
-    assert page.meta['og:image:alt'] == page.meta['twitter:image:alt']
     for link in tour['ring']['E4']['sources']: assert link['url'] in page.links
     assert '#why-eight' in page.links
     assert '#two-memories' in page.links

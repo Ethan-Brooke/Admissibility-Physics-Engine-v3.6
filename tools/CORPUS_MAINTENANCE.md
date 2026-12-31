@@ -27,7 +27,7 @@ When the public manifest or topic routes change, run the canonical wiki `gen_cor
 
 Use `/assets/apf-mark.svg` as an image in each header. At widths under 96 CSS pixels it shows the compact white line. At 96 pixels and above it shows the woven artwork. Use `assets/apf-compact.svg` and `assets/apf-woven.svg` as the fixed masters. Tab icons use the compact version on navy. Apple and Android icons use the woven version on opaque navy, with extra space for the Android mask.
 
-The assets are committed. To export them again after changing the artwork, run `node tools/build_brand.cjs` with Playwright and Chromium installed. Set `APF_BROWSER` to use an installed Chromium browser. This regenerates the responsive SVG, browser and mobile icons, icon revisions in `tools/home_icons.html` and `site.webmanifest`, and the two APF share cards. Then run the ordinary corpus build and validation. The page builder also updates the icon links in the static Quantum Chain pages and historical dashboard.
+The assets are committed. To export them again after changing the artwork, run `node tools/build_brand.cjs` with Playwright and Chromium installed. Set `APF_BROWSER` to use an installed Chromium browser. This regenerates the responsive SVG, browser and mobile icons, icon revisions in `tools/home_icons.html` and `site.webmanifest`, and the APF share cards. Then run the ordinary corpus build and validation. The page builder also updates the icon links in the static Quantum Chain pages and historical dashboard.
 
 ## The Quantum Chain
 
@@ -61,3 +61,9 @@ The V1.9 results share row 5683 and record 284. Preserve a distinct Lean line li
 The shared palette and reading-page backgrounds live in `assets/wave.css`. The homepage adds `assets/wave-home.css` and draws the interactive waves in `assets/apf-home.js`. The equation background uses the original `quantum-chain/assets/lof_equations.svg`. Keep the single existing background layer on the proof boards.
 
 When adding a static Quantum Chain page, copy the current root class, theme color, icons and versioned Wave stylesheet link from its neighbor. Register the route in `quantum-chain/metadata.json`. Running `tools/build_corpus.py` updates that stylesheet revision on the registered pages and `engine.html` as well as generating the corpus. Run `tools/validate_corpus.py` to check coverage. Keep historical snapshots and published PDFs intact.
+
+## Link previews
+
+The homepage keeps its Möbius strip at /assets/apf-distinction-share.png. The other HTML pages share /assets/apf-symbol-share.png. The white woven mark stays inside the center square when a messaging app crops the card. To export only that card, run `node tools/build_brand.cjs --interior-only` with the same dependencies as the icon build. The ordinary corpus build uses the committed PNG.
+
+`tools/share_card.py` supplies the Open Graph and X tags for generated pages and the Quantum Chain. When changing the card, keep the static walkthrough.html and engine.html tags in sync. Run the corpus validator to check both card types. Keep page titles, URLs and descriptions specific to the destination. Preserve content images in the structured data.

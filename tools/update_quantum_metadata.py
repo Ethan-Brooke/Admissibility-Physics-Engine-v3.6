@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from share_card import share_tags
 
 ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- quantum-seo:start -->'
@@ -17,22 +18,9 @@ def metadata_block(p):
         '<meta name="author" content="Ethan Brooke">',
         f'<link rel="canonical" href="{p["url"]}">',
         '<link rel="alternate" type="application/json" href="https://admissibilityphysics.com/quantum-chain/metadata.json" title="The Quantum Chain metadata">',
-        '<meta property="og:type" content="website">',
-        f'<meta property="og:title" content="{esc(p["title"])}">',
-        f'<meta property="og:description" content="{esc(p["description"])}">',
-        f'<meta property="og:url" content="{p["url"]}">',
-        '<meta property="og:site_name" content="Admissibility Physics">',
-        '<meta name="twitter:card" content="summary">',
-        f'<meta name="twitter:title" content="{esc(p["title"])}">',
-        f'<meta name="twitter:description" content="{esc(p["description"])}">',
+        *share_tags(p['title'], p['description'], p['url']),
         '<script type="application/ld+json">' + json.dumps(p['jsonld'], ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + '</script>',
     ]
-    image = p['jsonld'].get('image')
-    if image and image.get('@type') == 'ImageObject':
-        tags[tags.index('<meta name="twitter:card" content="summary">')] = '<meta name="twitter:card" content="summary_large_image">'
-        for key,field in [('og:image','url'),('og:image:width','width'),('og:image:height','height'),('og:image:alt','caption'),('twitter:image','url'),('twitter:image:alt','caption')]:
-            attr = 'property' if key.startswith('og:') else 'name'
-            tags.append(f'<meta {attr}="{key}" content="{esc(str(image[field]))}">')
     return START + '\n' + '\n'.join(tags) + '\n' + END
 
 def update_pages(check=False):
