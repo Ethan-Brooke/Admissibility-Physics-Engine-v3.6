@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-30T19:37:46+00:00",
+  "generated": "2026-12-31T07:02:12+00:00",
   "publication_manifest_reviewed": "2026-12-30",
-  "publication_manifest_sha256": "be04e38463f103864a0b8ec0ce6f2450df6b3543b7b5fa2bd79f4e7b763bab63",
+  "publication_manifest_sha256": "397888dd6889d23a90c2bc9e70ddfc6a8c90cf4a7c664a965f965fe3e066f739",
   "scope": "Public document routes only; no internal cards or wiki bodies",
   "papers": [
     {
@@ -56,7 +56,7 @@
     },
     {
       "paper": 2,
-      "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description",
+      "title": "APF Paper 2 — The Standard Model as the Least Theory of Its Kind",
       "topics": [
         "gauge",
         "foundational"
@@ -64,23 +64,23 @@
       "documents": [
         {
           "family": "main",
-          "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description",
-          "version": "7.5",
-          "publication_date": "2026-09-17",
+          "title": "APF Paper 2 — The Standard Model as the Least Theory of Its Kind",
+          "version": "8.3",
+          "publication_date": "2026-12-30",
           "concept_doi": "10.5281/zenodo.18439274",
-          "version_doi": "10.5281/zenodo.22819524",
+          "version_doi": "10.5281/zenodo.25824119",
           "url": "https://admissibilityphysics.com/papers/paper-2/",
-          "landing_page_url": "https://zenodo.org/records/22819524"
+          "landing_page_url": "https://zenodo.org/records/25824119"
         },
         {
           "family": "supp",
-          "title": "APF Paper 2 — Finite Admissibility and the Failure of Global Description (Technical Supplement)",
-          "version": "5.5",
-          "publication_date": "2026-09-17",
+          "title": "APF Paper 2 — The Standard Model as the Least Theory of Its Kind (Technical Supplement)",
+          "version": "9.6",
+          "publication_date": "2026-12-30",
           "concept_doi": "10.5281/zenodo.19714959",
-          "version_doi": "10.5281/zenodo.22819527",
+          "version_doi": "10.5281/zenodo.25824131",
           "url": "https://admissibilityphysics.com/papers/paper-2-supplement/",
-          "landing_page_url": "https://zenodo.org/records/22819527"
+          "landing_page_url": "https://zenodo.org/records/25824131"
         }
       ]
     },
