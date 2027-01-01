@@ -6,7 +6,7 @@ The public website for the Admissibility Physics research programme by Ethan Bro
 
 [Explore the eight steps](https://admissibilityphysics.com/quantum-chain/) from pairs of bits and permanent records to quantum states, measurement and Born’s rule. Each step links to the current Lean statement and a related [Prove2Me mission](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records).
 
-The [Reading Room](https://admissibilityphysics.com/papers/paper-50/), [Zenodo preprint](https://doi.org/10.5281/zenodo.25806138) and [Lean source](https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics/tree/v1.2) are at v1.2. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists six parts from v1.0 and two Appendix B companions from v1.1.
+The [Reading Room](https://admissibilityphysics.com/papers/paper-50/), [Zenodo preprint](https://doi.org/10.5281/zenodo.25873610) and [Lean source](https://github.com/Ethan-Brooke/The-Quantum-Chain/tree/V2.0) are at version 2.0. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists six parts from v1.0 and two Appendix B companions from v1.1.
 
 ## Quantum Chain · V1.9
 

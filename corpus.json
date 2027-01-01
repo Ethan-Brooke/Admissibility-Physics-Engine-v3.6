@@ -2748,11 +2748,11 @@
       "paper": 50,
       "family": "main",
       "title": "A Finite Foundation for Quantum Mechanics from Bits and Records",
-      "version": "1.2",
-      "publication_date": "2026-12-30",
+      "version": "2.0",
+      "publication_date": "2027-01-01",
       "concept_doi": "10.5281/zenodo.25728551",
-      "version_doi": "10.5281/zenodo.25806138",
-      "landing_page_url": "https://zenodo.org/records/25806138",
+      "version_doi": "10.5281/zenodo.25873610",
+      "landing_page_url": "https://zenodo.org/records/25873610",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -2771,25 +2771,25 @@
       "slug": "paper-50",
       "url": "https://admissibilityphysics.com/papers/paper-50/",
       "abstract": [
-        "Superposition, measurement, entanglement, the order of time and the comparison of phases that underlies gauge theory are usually introduced separately. We show that in one finite model they have a common origin: pairs of bits that run through a cycle of four states and can be exchanged, and one act of a different kind, the making of a record. While nothing is recorded, a system passes through many configurations, and each contributes an amplitude that one step of the cycle multiplies by i. The operations themselves only permute a finite set. The sums of the amplitudes over a run, however, approximate all states, measurements and transformations of finite-dimensional quantum mechanics to arbitrary accuracy. The operations of the model do not undo a record, and this gives events an order in time. Two systems taken together as one can be entangled by a single step of one pair of bits. Phases that refer to local references are compared by links that follow the rules of a lattice gauge field with the group ℤ₄. Born’s rule follows if what happens among the other places makes no difference to how often a system is found at this one, a condition that interference experiments can test. The numbered theorems have formal counterparts verified in the proof assistant Lean 4. We put the model forward as a possible description of nature."
+        "Superposition, measurement, entanglement, the order of time and the comparison of phases that underlies gauge theory are usually introduced separately. We show that in one finite model they have a common origin: pairs of bits that run through a cycle of four states and can be exchanged, and one act of a different kind, the making of a record. While nothing is recorded, a system passes through many configurations, and each contributes an amplitude that one step of the cycle multiplies by i. The operations themselves only permute a finite set. The sums of the amplitudes over a run, however, approximate all states, measurements and transformations of finite-dimensional quantum mechanics to arbitrary accuracy. The operations of the model do not undo a record, and this gives the events of an experiment an order in time. Two systems taken together as one can be entangled by a single step of one pair of bits. Phases that refer to local references are compared by links that follow the rules of a lattice gauge field with the group ℤ₄. We call the one thing of which the world consists the occupant, and add one statement: the occupant is everything, there is only one, and it is finite. The word “everything” is given an exact meaning, and it carries the weight. It follows that what happens among the other places makes no difference to how often a system is found at this one, and from this Born’s rule for the place at which a system is found. Interference experiments can test this consequence. Quantum mechanics predicts the same outcome, and we know of no experiment within reach that could distinguish the statement from quantum mechanics. The numbered theorems have formal counterparts verified in the proof assistant Lean 4. We put the model forward as a possible description of nature."
       ],
       "abstract_source": "Published PDF",
       "pdf": {
-        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_v1.2.pdf",
-        "source_url": "https://zenodo.org/api/records/25806138/files/Paper_50_Finite_Foundation_Quantum_Mechanics_v1.2.pdf/content",
-        "checksum": "md5:a07edf5729927f3060972ed9f0f21c2a",
-        "size": 1038133
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_v2.0.pdf",
+        "source_url": "https://zenodo.org/api/records/25873610/files/Paper_50_Finite_Foundation_Quantum_Mechanics_v2.0.pdf/content",
+        "checksum": "md5:52d4aeff9cf1f1e1d2cc582e280542f7",
+        "size": 1054228
       }
     },
     {
       "paper": 50,
       "family": "supp",
       "title": "A Finite Foundation for Quantum Mechanics from Bits and Records (Technical Supplement)",
-      "version": "1.2",
-      "publication_date": "2026-12-30",
+      "version": "2.0",
+      "publication_date": "2027-01-01",
       "concept_doi": "10.5281/zenodo.25729580",
-      "version_doi": "10.5281/zenodo.25806174",
-      "landing_page_url": "https://zenodo.org/records/25806174",
+      "version_doi": "10.5281/zenodo.25873639",
+      "landing_page_url": "https://zenodo.org/records/25873639",
       "creators": [
         {
           "name": "Brooke, Ethan",
@@ -2810,17 +2810,18 @@
       "abstract": [
         "We give the definitions, complete statements and proofs for a finite model of quantum mechanics that consists of pairs of bits and records. A strip is a pair of bits with the step t(p, q) = (1 − q, p), which has order four. A system consists of n strips, each described relative to a further strip, the reference. Its operations are steps, exchanges of strips, and queries. A query of a bit with value 1 records the bit, which is then fixed, at a cost ε > 0.",
         "A sequence of operations can be undone if and only if it adds no record. Its cost is ε log₂(W/W′), where W and W′ count the configurations compatible with the records before and after it. Comparing two configurations e and x makes n + ½ Re⟨ψₑ, ψₓ⟩ records, where the amplitudes ψ ∈ ℂⁿ are multiplied by i when all strips are stepped. Let every two strips be exchangeable. Then the model approximates every density matrix, every measurement and every trace-preserving completely positive map on ℂⁿ to arbitrary accuracy. If subsystems of m and n strips are contained in a larger system and their processes commute, they act, up to a unitary map, on the first two factors of ℂᵐ ⊗ ℂⁿ ⊗ ℂᵏ for some k ≥ 1. A Bell–CHSH comparison attains S = 14/5, whereas |S| ≤ 2 for all product states and |S| ≤ 2√2 for all superpositions. Conversely, a machine with finitely many two-valued elements that satisfies four independent conditions acts on such strips by steps and permutations alone.",
-        "For every run without records, the relative frequency with which the system is found at strip a converges to the share |ψₐ|²/‖ψ‖² if and only if what happens among the other strips makes no difference to how often it is found at a given one. Three things can happen there: something is done without loss, the system passes through one more cycle at one of them, or a strip is added at which the system has not been. None of the three can be omitted. Under this condition two runs with the same final configuration give equal frequencies after every common continuation if and only if their amplitudes agree.",
-        "The relative frequency of every outcome of every experiment converges to its weight under Born’s rule if and only if outcomes that leave the same state behind occur equally often in the long run, whatever is asked afterwards. For experiments with at most three outcomes it is sufficient to require this of these alone. For two outcomes it is not. The condition and the symmetry are hypotheses. By themselves, the rules of the model permit every sequence of outcomes of positive weight.",
+        "The system, the apparatus that questions it and whatever reads the answer are parts of one whole, the occupant. We assume that it is everything, that there is only one, and that it is finite. In exact terms, it has finitely many states and one rule that leads from each to the next, every state occurs again and again, and what has been answered is not correlated with what is done next. For an occupant that performs a finite list of experiments again and again it follows that what happens among the other strips makes no difference to how often a system is found at a given one, and that it is found at strip a with the relative frequency |ψₐ|²/‖ψ‖². Every question that is put by an operation without loss has the relative frequencies of a quantum measurement. Any number of successive answers have those of quantum mechanics to arbitrary accuracy. In general no finite list makes them exact.",
+        "For series of outcomes of any origin, the relative frequencies converge to these shares if and only if what happens among the other strips makes no difference. Three things can happen there: something is done without loss, the system passes through one more cycle at one of them, or a strip is added at which the system has not been. None of the three can be omitted. Under this condition two runs with the same final configuration give equal frequencies after every common continuation if and only if their amplitudes agree.",
+        "The relative frequency of every outcome of every experiment converges to its weight under Born’s rule if and only if outcomes that leave the same state behind occur equally often in the long run, whatever is asked afterwards. For experiments with at most three outcomes it is sufficient to require this of these alone. For two outcomes it is not. By themselves, the rules of the model permit every sequence of outcomes of positive weight.",
         "The relation “later”, defined by accessibility in one direction only, is a strict partial order, and every additive, nonnegative duration vanishes on reversible transitions. A wave with two amplitudes at each point of a finite-dimensional real vector space V admits a uniform motion whose velocity depends on the spin in every direction if and only if dim V ≤ 3. If each position has its own reference, the passage of charged systems between positions commutes with all changes of the references only if it is coupled to link variables in ℤ₄, whose fluxes satisfy a discrete form of Gauss’s law.",
-        "The theorems hold for everything that satisfies the definitions they name. That outcomes, runs and devices in nature do so is not derived."
+        "The theorems hold for everything that satisfies the definitions they name. That the world is such an occupant, and that runs and devices in nature satisfy the definitions, is not derived."
       ],
       "abstract_source": "Zenodo record",
       "pdf": {
-        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.2.pdf",
-        "source_url": "https://zenodo.org/api/records/25806174/files/Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v1.2.pdf/content",
-        "checksum": "md5:db630248cbbe4a41d25bd6b9c3919aa9",
-        "size": 970389
+        "filename": "Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v2.0.pdf",
+        "source_url": "https://zenodo.org/api/records/25873639/files/Paper_50_Finite_Foundation_Quantum_Mechanics_Supplement_v2.0.pdf/content",
+        "checksum": "md5:f806b20a1d885cb229911dcdf421fb3e",
+        "size": 1061505
       }
     }
   ]

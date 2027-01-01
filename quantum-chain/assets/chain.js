@@ -248,7 +248,7 @@ if (at('b7n')) {
     c.textContent = `C ${w[2] / C}/${all / C}`
     say.textContent = by === 1
       ? (run ? 'A now has 8 and B has nothing. C still has 4 of 12 and is found one time in three.' : 'C has 4 of 12. Counted by the squares, the system is found at C one time in three.')
-      : (run ? 'C now has 16 of 80 and would be found one time in five, although nothing was done to it. This is what the condition excludes.' : 'Counted by fourth powers, C has 16 of 48. That is also one time in three. Now try the second run.')
+      : (run ? 'C now has 16 of 80 and would be found one time in five, although nothing was done to it. What happens at the other places cannot do that.' : 'Counted by fourth powers, C has 16 of 48. That is also one time in three. Now try the second run.')
     press([...box.querySelectorAll('[data-run]')], t => +t.dataset.run === run); press([...box.querySelectorAll('[data-by]')], t => +t.dataset.by === by)
   }
   box.addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return
@@ -257,7 +257,7 @@ if (at('b7n')) {
   draw()
 }
 
-// 7, the second way. equal pieces
+// 7, the example. equal pieces
 if (at('b7')) {
   const box = at('b7'), pic = box.querySelector('svg'), say = box.querySelector('.ch-say')
   let a = 2, b = 1
@@ -268,7 +268,7 @@ if (at('b7')) {
     at('b7a').textContent = a; at('b7b').textContent = b
     pic.innerHTML = block(12, a, G, `A: share ${share(a, b)}`) + block(232, b, B, `B: share ${share(b, a)}`)
     const t = a * a + b * b
-    say.textContent = (t > 1 ? `${t} outcomes leave the same and occur equally often: ${a * a} of them belong to A and ${b * b} to B.` : `Only ${a ? 'A' : 'B'} leaves something, and it always occurs.`) + (a && b ? '' : ' An outcome that leaves nothing has the share 0.')
+    say.textContent = (t > 1 ? `${t} equal places, each found equally often: ${a * a} of them belong to A and ${b * b} to B.` : `Only ${a ? 'A' : 'B'} has an amplitude, and the system is always found there.`) + (a && b ? '' : ' A place with the amplitude 0 has the share 0.')
   }
   box.addEventListener('click', ev => { const e = ev.target.closest('button'); if (!e) return
     const x = a + (+e.dataset.a || 0), y = b + (+e.dataset.b || 0)

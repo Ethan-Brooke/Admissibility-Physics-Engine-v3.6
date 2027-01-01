@@ -2,7 +2,7 @@
 
 For the present argument read [The Quantum Chain in eight steps](https://admissibilityphysics.com/quantum-chain/) and Paper 50. This guide concerns the pages and Lean files of V1.9.
 
-[Paper 50 on Prove2Me](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records) uses v1.0 for Parts I–VI and v1.1 for both Appendix B companions. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists Parts I–VI and both Appendix B companions in reading order. For the new v1.2 Claim 8 use [Step 7](https://admissibilityphysics.com/quantum-chain/#step-7) and its Lean source.
+[Paper 50 on Prove2Me](https://prove2.me/collections/a-finite-foundation-for-quantum-mechanics-from-bits-and-records) uses v1.0 for Parts I–VI and v1.1 for both Appendix B companions. The [mission guide](https://admissibilityphysics.com/quantum-chain/#missions) lists Parts I–VI and both Appendix B companions in reading order. For Born’s rule from the statement about the occupant use [Step 7](https://admissibilityphysics.com/quantum-chain/#step-7) and its Lean source.
 
 > The Quantum Chain V1.9 proves five stages and the closing theorem for one drawn example in Spencer-Brown’s calculus. We specify the wiring, unit record cost and tests. Lean verifies reversible motion before recording and persistence of recorded answers in this system. The 31 readings document the choices and interpretation. The trace gives cost shares. Their interpretation as probabilities and the composition of independently prepared systems remain open. The public Lean 4 formalization is by Ethan Brooke. The source reports no sorry and at most Lean’s three standard axioms (propext, Classical.choice, Quot.sound).
 

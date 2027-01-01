@@ -61,7 +61,7 @@
       "url": "https://admissibilityphysics.com/quantum-chain/",
       "title": "The Quantum Chain: Quantum Mechanics from Bits and Records in Eight Steps | Admissibility Physics",
       "name": "The Quantum Chain",
-      "description": "Follow Paper 50 v1.2 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore Prove2Me missions for v1.0 and v1.1.",
+      "description": "Follow Paper 50 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore Prove2Me missions for v1.0 and v1.1.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -70,8 +70,8 @@
             "@id": "https://admissibilityphysics.com/quantum-chain/",
             "url": "https://admissibilityphysics.com/quantum-chain/",
             "name": "The Quantum Chain",
-            "description": "Follow Paper 50 v1.2 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore Prove2Me missions for v1.0 and v1.1.",
-            "dateModified": "2026-12-30",
+            "description": "Follow Paper 50 from bit pairs and records to superposition, entanglement and Born’s rule in eight interactive steps. Explore Prove2Me missions for v1.0 and v1.1.",
+            "dateModified": "2027-01-01",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://admissibilityphysics.com/#website"
